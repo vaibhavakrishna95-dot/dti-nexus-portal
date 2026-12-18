@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DTI Nexus — Engineering & Career Intelligence Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <!-- Animated Technical Canvas + Precision Grid Overlay -->
+  <canvas id="tech-bg-canvas" aria-hidden="true"></canvas>
+  <div class="tech-grid-overlay" aria-hidden="true"></div>
+  <div class="radial-vignette" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header & Live Flash Ticker -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">DTI</div>
+        <div>
+          <h1>DTI Nexus <span class="badge-gold">v2.0</span></h1>
+          <p class="subtitle">Student, Academic &amp; Career Intelligence Command Center</p>
+        </div>
+      </div>
+
+      <div class="telemetry-strip" id="system-telemetry">
+        <span class="pill pill-cyan">Flask + Adv. Python</span>
+        <span class="pill pill-emerald" id="sql-pill">SQLite: Connecting</span>
+        <span class="pill pill-violet" id="doc-pill">DocStore: Connecting</span>
+        <span class="pill pill-amber" id="java-pill">Engine: Checking</span>
+      </div>
+    </header>
+
+    <!-- Live Flash News Marquee Bar -->
+    <section class="flash-ticker-bar" aria-label="Flash News Ticker">
+      <span class="ticker-label">FLASH NEWS</span>
+      <div class="ticker-viewport">
+        <div class="ticker-track" id="flash-ticker-track">
+          Loading latest engineering &amp; placement updates...
+        </div>
+      </div>
+    </section>
+
+    <div class="workspace-layout">
+      <!-- Sticky Sidebar Navigation covering all 14 DTI Topics -->
+      <aside class="sidebar">
+        <div class="sidebar-group-title">Overview &amp; Discovery</div>
+        <button class="nav-btn active" data-section="sec-overview">Command Overview</button>
+        <button class="nav-btn" data-section="sec-news">1. Flash News</button>
+        <button class="nav-btn" data-section="sec-future">2. Future Scope</button>
+        <button class="nav-btn" data-section="sec-branch-select">3. Selecting Branch</button>
+        <button class="nav-btn" data-section="sec-branch-idea">4. Idea About Branch</button>
+
+        <div class="sidebar-group-title">Academics &amp; Learning</div>
+        <button class="nav-btn" data-section="sec-roadmap">5. 4-Year Roadmap</button>
+        <button class="nav-btn" data-section="sec-learning">6. Free Learning Apps</button>
+        <button class="nav-btn" data-section="sec-exam">7. Exam Conduction</button>
+        <button class="nav-btn" data-section="sec-cgpa">8. CGPA &amp; SQL Ledger</button>
+
+        <div class="sidebar-group-title">Build &amp; Credentials</div>
+        <button class="nav-btn" data-section="sec-hackathon">9. Hackathon Ideas</button>
+        <button class="nav-btn" data-section="sec-projects">10. Project Building</button>
+        <button class="nav-btn" data-section="sec-certifications">11. Certifications</button>
+
+        <div class="sidebar-group-title">Placements &amp; Beyond</div>
+        <button class="nav-btn" data-section="sec-companies">12. Companies &amp; Skills</button>
+        <button class="nav-btn" data-section="sec-interviews">13. Interview Levels</button>
+        <button class="nav-btn" data-section="sec-higher">14. Higher Studies</button>
+      </aside>
+
+      <!-- Main Dynamic Content -->
+      <main class="main-panel">
+        <!-- OVERVIEW -->
+        <section id="sec-overview" class="panel-section active">
+          <div class="hero-card">
+            <div>
+              <span class="eyebrow">Polyglot Architecture • Live Full-Stack Platform</span>
+              <h2>Your Complete 4-Year Engineering Blueprint</h2>
+              <p>
+                Powered by <strong>Advanced Python &amp; Flask</strong>, an <strong>Advanced Java Analytics Engine</strong>,
+                <strong>SQLite</strong> for structured student/subject/grade ledgers, and a flexible
+                <strong>MongoDB-compatible Document Store</strong> for dynamic career intelligence.
+              </p>
+              <div class="hero-actions">
+                <button class="btn-primary" data-jump="sec-cgpa">Launch CGPA &amp; SQL Ledger</button>
+                <button class="btn-secondary" data-jump="sec-exam">Take Live Mock Exam</button>
+                <button class="btn-ghost" data-jump="sec-branch-select">Branch Selector Wizard</button>
+              </div>
+            </div>
+            <div class="hero-metrics" id="overview-metrics"></div>
+          </div>
+
+          <div class="section-header">
+            <h3>All 14 DTI Modules at a Glance</h3>
+            <span class="muted">Click any module card to jump directly</span>
+          </div>
+          <div class="bento-grid" id="overview-module-grid"></div>
+        </section>
+
+        <!-- 1. FLASH NEWS -->
+        <section id="sec-news" class="panel-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Document Store Collection • Real-Time Feed</span>
+              <h2>Flash News &amp; Campus Alerts</h2>
+            </div>
+            <div class="filter-pills" id="news-filter-pills"></div>
+          </div>
+          <div class="two-col-asymmetric">
+            <div class="cards-stack" id="news-list"></div>
+            <form class="glass-card form-card" id="news-form">
+              <h3>Publish Flash Update</h3>
+              <label>Category Tag
+                <select name="tag" required>
+                  <option value="HACKATHON">HACKATHON</option>
+                  <option value="CAREER">CAREER</option>
+                  <option value="EXAM">EXAM</option>
+                  <option value="TECH">TECH</option>
+                </select>
+              </label>
+              <label>Headline
+                <input type="text" name="title" placeholder="e.g., Google STEP Internship Window Live" required />
+              </label>
+              <label>Brief Summary
+                <textarea name="summary" rows="3" placeholder="Key deadline, eligibility, or action item..." required></textarea>
+              </label>
+              <button type="submit" class="btn-primary">Post to Document Store</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 2. FUTURE SCOPE -->
+        <section id="sec-future" class="panel-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">2026–2034 Industry Trajectory</span>
+              <h2>Future Scope &amp; High-Growth Domains</h2>
+            </div>
+          </div>
+          <div class="cards-grid-2" id="future-scope-grid"></div>
+        </section>
+
+        <!-- 3. SELECTING BRANCH -->
+        <section id="sec-branch-select" class="panel-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Weighted Decision Matrix • Python Scorer</span>
+              <h2>Selecting Your Engineering Branch</h2>
+            </div>
+          </div>
+          <div class="two-col-equal">
+            <form class="glass-card form-card" id="branch-wizard-form">
+              <h3>Rate Your Interest Profile (1 – 5)</h3>
+              <div class="slider-group">
+                <label>Software Coding &amp; Algorithms <span id="val-coding" class="mono-accent">5</span></label>
+                <input type="range" name="coding" min="1" max="5" value="5" />
+              </div>
+              <div class="slider-group">
+                <label>Mathematics, Probability &amp; Data <span id="val-math" class="mono-accent">4</span></label>
+                <input type="range" name="math" min="1" max="5" value="4" />
+              </div>
+              <div class="slider-group">
+                <label>Hardware, Chips &amp; Electronics <span id="val-hardware" class="mono-accent">2</span></label>
+                <input type="range" name="hardware" min="1" max="5" value="2" />
+              </div>
+              <div class="slider-group">
+                <label>Large-Scale Systems &amp; Architecture <span id="val-systems" class="mono-accent">4</span></label>
+                <input type="range" name="systems" min="1" max="5" value="4" />
+              </div>
+              <div class="slider-group">
+                <label>Physical / Product 3D Design <span id="val-design" class="mono-accent">3</span></label>
+                <input type="range" name="design" min="1" max="5" value="3" />
+              </div>
+              <button type="submit" class="btn-primary">Compute Branch Compatibility</button>
+            </form>
+            <div class="glass-card">
+              <h3>Recommended Branch Fit</h3>
+              <div id="branch-recommendations" class="cards-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. IDEA ABOUT BRANCH -->
+        <section id="sec-branch-idea" class="panel-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">SQLite + Document Store Blueprints</span>
+              <h2>Idea About Every Branch</h2>
+            </div>
+          </div>
+          <div class="cards-grid-2" id="branch-idea-grid"></div>
+        </section>
+
+        <!-- 5. 4-YEAR ROADMAP -->
+        <section id="sec-roadmap" class="panel-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Semester 1 to Semester 8 Execution</span>
+              <h2>4-Year Engineering Roadmap</h2>
+            </div>
+          </div>
+          <div class="roadmap-timeline" id="roadmap-timeline"></div>
+        </section>
+
+        <!-- 6. FREE LEARNING APPS -->
+        <section id="sec-learning" class="panel-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Zero-Cost High-ROI Resources</span>
+              <h2>Free Learning Apps &amp; Platforms</h2>
+            </div>
+          </div>
+          <div class="cards-grid-3" id="learning-apps-grid"></div>
+        </section>
+
+        <!-- 7. EXAM CONDUCTION -->
+        <section id="sec-exam" class="panel-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">SQLite Question Bank • Timed Evaluation</span>
+              <h2>Exam Conduction &amp; Mock Test Simulator</h2>
+            </div>
+          </div>
+          <div class="glass-card exam-controls">
+            <label>Topic
+              <select id="exam-topic">
+                <option value="All">All Technical Topics</option>
+                <option value="DSA & Algorithms">DSA &amp; Algorithms</option>
+                <option value="Advanced Python">Advanced Python</option>
+                <option value="Advanced Java">Advanced Java</option>
+                <option value="SQL & Databases">SQL &amp; Databases</option>
+                <option value="Web & System Design">Web &amp; System Design</option>
+              </select>
+            </label>
+            <label>Candidate (SQLite Student)
+              <select id="exam-student-select"></select>
+            </label>
+            <button id="start-exam-btn" class="btn-primary">Start Timed Exam</button>
+            <div class="exam-timer" id="exam-timer">00:00</div>
+          </div>
+
+          <div id="exam-stage" class="exam-stage"></div>
+
+          <div class="glass-card mt-20">
+            <h3>Recent SQLite Exam Attempts</h3>
+            <div id="exam-attempts-table"></div>
+          </div>
+        </section>
+
+        <!-- 8. CGPA CALCULATION & SQL LEDGER -->
+        <section id="sec-cgpa" class="panel-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">SQLite Relational Tables • Python/Java Analytics</span>
+              <h2>CGPA Calculation &amp; Student Grade Ledger</h2>
+            </div>
+          </div>
+
+          <div class="two-col-asymmetric">
+            <div class="glass-card">
+              <div class="toolbar-row">
+                <label class="inline-label">Active Student
+                  <select id="cgpa-student-select"></select>
+                </label>
+                <button class="btn-secondary" id="toggle-new-student-btn">+ Register Student</button>
+              </div>
+
+              <form id="new-student-form" class="sub-form hidden">
+                <div class="form-grid-3">
+                  <input type="text" name="roll_number" placeholder="Roll No (e.g. DTI25CS099)" required />
+                  <input type="text" name="full_name" placeholder="Full Name" required />
+                  <input type="email" name="email" placeholder="Email" required />
+                  <select name="branch_code" id="new-student-branch"></select>
+                  <input type="number" name="current_semester" min="1" max="8" value="3" required />
+                  <input type="text" name="target_track" placeholder="Target Track" value="Full-Stack & AI" />
+                </div>
+                <button type="submit" class="btn-primary">Save Student to SQLite</button>
+              </form>
+
+              <div class="cgpa-kpi-row" id="cgpa-kpi-row"></div>
+              <div id="semester-sgpa-bars" class="sgpa-bars"></div>
+
+              <div class="toolbar-row mt-20" style="margin-bottom:10px;">
+                <div>
+                  <h3>Semester-Wise Course, SGPA &amp; CGPA Blocks</h3>
+                  <p class="form-hint">Each semester displays its courses, semester SGPA, and running cumulative CGPA in a dedicated block.</p>
+                </div>
+                <span class="chip chip-gold" id="semester-count-pill">0 Semesters</span>
+              </div>
+              <div id="semester-blocks-grid" class="semester-blocks-grid"></div>
+            </div>
+
+            <form class="glass-card form-card" id="add-grade-form">
+              <h3>Add / Update Subject Grade</h3>
+              <label>Subject Code
+                <input type="text" name="subject_code" placeholder="e.g., CS502" required />
+              </label>
+              <label>Subject Name
+                <input type="text" name="subject_name" placeholder="e.g., Distributed Java & Microservices" required />
+              </label>
+              <div class="form-grid-2">
+                <label>Semester
+                  <input type="number" name="semester" min="1" max="8" value="5" required />
+                </label>
+                <label>Credits
+                  <input type="number" name="credits" min="1" max="6" step="0.5" value="4" required />
+                </label>
+              </div>
+              <label>Grade
+                <select name="grade" required>
+                  <option value="O">O (10.0)</option>
+                  <option value="A+">A+ (9.0)</option>
+                  <option value="A">A (8.0)</option>
+                  <option value="B+">B+ (7.0)</option>
+                  <option value="B">B (6.0)</option>
+                  <option value="C">C (5.0)</option>
+                  <option value="P">P (4.0)</option>
+                  <option value="F">F (0.0)</option>
+                </select>
+              </label>
+              <button type="submit" class="btn-primary">Save &amp; Recalculate CGPA</button>
+              <p class="form-hint">Persists to SQLite <code>subjects</code> &amp; <code>grades</code> tables and recalculates via the active Analytics Engine.</p>
+            </form>
+          </div>
+        </section>
+
+        <!-- 9. HACKATHONS -->
+        <section id="sec-hackathon" class="panel-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">24–48 Hour Build Playbook</span>
+              <h2>Idea About Hackathon</h2>
+            </div>
+          </div>
+          <div class="two-col-asymmetric">
+            <div class="cards-grid-2" id="hackathon-grid"></div>
+            <form class="glass-card form-card" id="hackathon-form">
+              <h3>Pitch a New Hackathon Idea</h3>
+              <label>Project Title
+                <input type="text" name="title" placeholder="e.g., PulseGrid AI" required />
+              </label>
+              <label>Theme
+                <input type="text" name="theme" placeholder="e.g., EdTech / HealthTech / FinTech" required />
+              </label>
+              <label>24-Hour MVP Scope
+                <textarea name="mvp_scope" rows="3" placeholder="What working demo will you ship before judging?" required></textarea>
+              </label>
+              <label>Judging Edge
+                <input type="text" name="judging_edge" placeholder="e.g., Live SQL + Java scoring benchmark" />
+              </label>
+              <button type="submit" class="btn-primary">Save Hackathon Blueprint</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 10. PROJECT BUILDING -->
+        <section id="sec-projects" class="panel-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Beginner → Intermediate → Capstone</span>
+              <h2>Structured Project Building</h2>
+            </div>
+          </div>
+          <div class="two-col-asymmetric">
+            <div class="cards-stack" id="projects-list"></div>
+            <form class="glass-card form-card" id="project-form">
+              <h3>Add Portfolio Project</h3>
+              <label>Project Name
+                <input type="text" name="name" placeholder="e.g., Distributed SQL Query Visualizer" required />
+              </label>
+              <label>Level
+                <select name="level">
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Capstone">Capstone</option>
+                </select>
+              </label>
+              <label>Status
+                <select name="status">
+                  <option value="Planned">Planned</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Shipped">Shipped</option>
+                </select>
+              </label>
+              <label>Tech Stack (comma separated)
+                <input type="text" name="stack" value="Python, Java, SQLite, JavaScript" />
+              </label>
+              <button type="submit" class="btn-primary">Add to Build Queue</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 11. CERTIFICATIONS -->
+        <section id="sec-certifications" class="panel-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Industry-Verified Credentials</span>
+              <h2>Certifications Tracker</h2>
+            </div>
+          </div>
+          <div class="cards-grid-2" id="certifications-grid"></div>
+        </section>
+
+        <!-- 12. COMPANIES (SKILLS) -->
+        <section id="sec-companies" class="panel-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Role-Based Skill Matrix &amp; CGPA Eligibility</span>
+              <h2>Companies &amp; Required Skills</h2>
+            </div>
+          </div>
+          <div class="cards-grid-2" id="companies-grid"></div>
+        </section>
+
+        <!-- 13. INTERVIEW LEVELS -->
+        <section id="sec-interviews" class="panel-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">4-Stage Selection Pipeline</span>
+              <h2>Interview Levels Breakdown</h2>
+            </div>
+          </div>
+          <div class="cards-grid-2" id="interviews-grid"></div>
+        </section>
+
+        <!-- 14. HIGHER STUDIES -->
+        <section id="sec-higher" class="panel-section">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">GATE • GRE • CAT • Research</span>
+              <h2>Higher Studies Pathways</h2>
+            </div>
+          </div>
+          <div class="cards-grid-2" id="higher-studies-grid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/background.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
