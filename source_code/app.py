@@ -1,0 +1,304 @@
+"""
+DTI Engineering & Career Intelligence Portal — Flask Server.
+Combines:
+  - Advanced Python (dataclasses, decorators, concurrent aggregation)
+  - Advanced Java Analytics Bridge (DtiAnalyticsServer)
+  - SQLite Relational Database (students, branches, subjects, grades, exams)
+  - MongoDB-compatible Document Store (news, roadmaps, hackathons, companies, etc.)
+"""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+from typing import Any
+
+from flask import Flask, jsonify, render_template, request
+
+from core.advanced_python import (
+    GRADE_POINTS,
+    JavaEngineBridge,
+    SubjectGrade,
+    classify_cgpa,
+    measure_latency,
+    require_json_fields,
+    run_concurrent_tasks,
+)
+from core.doc_store import MongoDocumentStore
+from core.sql_db import SQLAcademicDB
+
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data"
+
+
+def create_app(data_dir: Path | None = None) -> Flask:
+    app = Flask(__name__, template_folder=str(BASE_DIR / "templates"), static_folder=str(BASE_DIR / "static"))
+    target_data = data_dir or DATA_DIR
+
+    sql_db = SQLAcademicDB(target_data / "dti_academic.db")
+    doc_store = MongoDocumentStore(target_data / "docstore")
+    java_bridge = JavaEngineBridge(BASE_DIR / "java_engine")
+
+    app.config["SQL_DB"] = sql_db
+    app.config["DOC_STORE"] = doc_store
+    app.config["JAVA_BRIDGE"] = java_bridge
+
+    @app.get("/")
+    def index() -> str:
+        return render_template("index.html")
+
+    @app.get("/api/health")
+    @measure_latency
+    def health() -> Any:
+        telemetry = run_concurrent_tasks(
+            {
+                "sql": sql_db.health_check,
+                "docstore": doc_store.health_check,
+                "java": java_bridge.status,
+            }
+        )
+        return jsonify({"ok": True, "server": "Flask + Python 3.14", **telemetry})
+
+    @app.get("/api/bootstrap")
+    @measure_latency
+    def bootstrap() -> Any:
+        """Concurrently fetch all 14 DTI modules for initial dashboard render."""
+        data = run_concurrent_tasks(
+            {
+                "branches": sql_db.list_branches,
+                "students": sql_db.list_students,
+                "subjects": sql_db.list_subjects,
+                "exam_attempts": lambda: sql_db.list_exam_attempts(10),
+                "flash_news": lambda: doc_store.collection("flash_news").find(),
+                "future_scope": lambda: doc_store.collection("future_scope").find(),
+                "branch_blueprints": lambda: doc_store.collection("branch_blueprints").find(),
+                "roadmaps": lambda: doc_store.collection("roadmaps").find(),
+                "learning_apps": lambda: doc_store.collection("learning_apps").find(),
+                "hackathons": lambda: doc_store.collection("hackathons").find(),
+                "projects": lambda: doc_store.collection("projects").find(),
+                "certifications": lambda: doc_store.collection("certifications").find(),
+                "companies": lambda: doc_store.collection("companies").find(),
+                "interview_levels": lambda: doc_store.collection("interview_levels").find(),
+                "higher_studies": lambda: doc_store.collection("higher_studies").find(),
+                "system": lambda: {
+                    "sql": sql_db.health_check(),
+                    "docstore": doc_store.health_check(),
+                    "java": java_bridge.status(),
+                    "grade_scale": GRADE_POINTS,
+                },
+            }
+        )
+        return jsonify({"ok": True, "data": data})
+
+    # --- Flash News (Document Store) ---
+    @app.post("/api/news")
+    @require_json_fields("tag", "title", "summary")
+    def add_news() -> Any:
+        payload = request.get_json()
+        doc = doc_store.collection("flash_news").insert_one(
+            {
+                "tag": str(payload["tag"]).upper()[:18],
+                "title": str(payload["title"]).strip(),
+                "summary": str(payload["summary"]).strip(),
+                "date": str(payload.get("date", "2026-12-17")),
+                "priority": str(payload.get("priority", "high")),
+            }
+        )
+        return jsonify({"ok": True, "item": doc}), 201
+
+    # --- Branch Selector Scorer (Python + Document Store) ---
+    @app.post("/api/branch/recommend")
+    @require_json_fields("coding", "math", "hardware", "systems", "design")
+    def recommend_branch() -> Any:
+        prefs = request.get_json()
+        blueprints = doc_store.collection("branch_blueprints").find()
+        scored = []
+        for bp in blueprints:
+            w = bp.get("weights", {})
+            raw_score = sum(float(prefs.get(k, 3)) * float(w.get(k, 3)) for k in ("coding", "math", "hardware", "systems", "design"))
+            max_possible = sum(5.0 * float(w.get(k, 3)) for k in ("coding", "math", "hardware", "systems", "design"))
+            match_pct = round((raw_score / max_possible) * 100.0, 1) if max_possible > 0 else 0.0
+            scored.append({"code": bp["code"], "title": bp["title"], "match_percent": match_pct, "ideal_for": bp["ideal_for"]})
+        scored.sort(key=lambda x: x["match_percent"], reverse=True)
+        return jsonify({"ok": True, "recommendations": scored})
+
+    # --- Students & SQL CGPA Engine ---
+    @app.post("/api/students")
+    @require_json_fields("roll_number", "full_name", "email", "branch_code", "current_semester")
+    def create_student() -> Any:
+        p = request.get_json()
+        try:
+            student = sql_db.create_student(
+                roll_number=p["roll_number"],
+                full_name=p["full_name"],
+                email=p["email"],
+                branch_code=p["branch_code"],
+                current_semester=int(p["current_semester"]),
+                target_track=p.get("target_track", "Product Engineering"),
+            )
+            return jsonify({"ok": True, "student": student}), 201
+        except Exception as exc:
+            return jsonify({"ok": False, "error": str(exc)}), 400
+
+    @app.get("/api/students/<int:student_id>/cgpa")
+    def student_cgpa(student_id: int) -> Any:
+        student = sql_db.get_student(student_id)
+        if not student:
+            return jsonify({"ok": False, "error": "Student not found"}), 404
+        records = sql_db.get_student_grade_records(student_id)
+        report = java_bridge.compute_cgpa_via_java_or_python(
+            student_id=student_id,
+            student_name=student["full_name"],
+            branch_code=student["branch_code"],
+            records=records,
+        )
+        return jsonify({"ok": True, "student": student, "report": report.to_dict()})
+
+    @app.post("/api/students/<int:student_id>/grades")
+    @require_json_fields("subject_code", "subject_name", "semester", "credits", "grade")
+    def upsert_grade(student_id: int) -> Any:
+        student = sql_db.get_student(student_id)
+        if not student:
+            return jsonify({"ok": False, "error": "Student not found"}), 404
+        p = request.get_json()
+        try:
+            sql_db.upsert_subject_and_grade(
+                student_id=student_id,
+                subject_code=p["subject_code"],
+                subject_name=p["subject_name"],
+                branch_code=p.get("branch_code", student["branch_code"]),
+                semester=int(p["semester"]),
+                credits=float(p["credits"]),
+                grade=p["grade"],
+            )
+            records = sql_db.get_student_grade_records(student_id)
+            report = java_bridge.compute_cgpa_via_java_or_python(
+                student_id=student_id,
+                student_name=student["full_name"],
+                branch_code=student["branch_code"],
+                records=records,
+            )
+            return jsonify({"ok": True, "report": report.to_dict()})
+        except ValueError as exc:
+            return jsonify({"ok": False, "error": str(exc)}), 400
+
+    @app.delete("/api/students/<int:student_id>/grades/<subject_code>")
+    def delete_grade(student_id: int, subject_code: str) -> Any:
+        student = sql_db.get_student(student_id)
+        if not student:
+            return jsonify({"ok": False, "error": "Student not found"}), 404
+        deleted = sql_db.delete_student_grade(student_id, subject_code)
+        records = sql_db.get_student_grade_records(student_id)
+        report = java_bridge.compute_cgpa_via_java_or_python(
+            student_id=student_id,
+            student_name=student["full_name"],
+            branch_code=student["branch_code"],
+            records=records,
+        )
+        return jsonify({"ok": True, "deleted": deleted, "report": report.to_dict()})
+
+    @app.post("/api/cgpa/simulate")
+    @require_json_fields("subjects")
+    def simulate_cgpa() -> Any:
+        items = [
+            SubjectGrade(
+                subject_code=str(s.get("subject_code", f"SUB{idx+1}")),
+                subject_name=str(s.get("subject_name", f"Subject {idx+1}")),
+                semester=int(s.get("semester", 1)),
+                credits=float(s.get("credits", 3.0)),
+                grade=str(s.get("grade", "A")),
+            )
+            for idx, s in enumerate(request.get_json()["subjects"])
+        ]
+        report = java_bridge.compute_cgpa_via_java_or_python(0, "Simulation", "ALL", items)
+        return jsonify({"ok": True, "report": report.to_dict(), "classification": classify_cgpa(report.cgpa)})
+
+    # --- Exam Conduction (SQLite) ---
+    @app.get("/api/exam/questions")
+    def get_exam_questions() -> Any:
+        topic = request.args.get("topic", "All")
+        limit = min(20, max(1, int(request.args.get("limit", 6))))
+        raw = sql_db.list_exam_questions(topic=topic, limit=limit)
+        safe_questions = [
+            {
+                "id": q["id"],
+                "topic": q["topic"],
+                "difficulty": q["difficulty"],
+                "question": q["question"],
+                "options": {
+                    "A": q["option_a"],
+                    "B": q["option_b"],
+                    "C": q["option_c"],
+                    "D": q["option_d"],
+                },
+            }
+            for q in raw
+        ]
+        return jsonify({"ok": True, "questions": safe_questions})
+
+    @app.post("/api/exam/submit")
+    @require_json_fields("answers")
+    def submit_exam() -> Any:
+        p = request.get_json()
+        try:
+            result = sql_db.grade_and_save_exam(
+                student_id=p.get("student_id"),
+                topic=str(p.get("topic", "Mixed Technical")),
+                answers=p["answers"],
+                duration_seconds=int(p.get("duration_seconds", 0)),
+            )
+            return jsonify({"ok": True, "result": result, "recent_attempts": sql_db.list_exam_attempts(10)})
+        except ValueError as exc:
+            return jsonify({"ok": False, "error": str(exc)}), 400
+
+    # --- Hackathon Idea & Project Tracker & Certifications (Document Store) ---
+    @app.post("/api/hackathons")
+    @require_json_fields("title", "theme", "mvp_scope")
+    def add_hackathon() -> Any:
+        p = request.get_json()
+        doc = doc_store.collection("hackathons").insert_one(
+            {
+                "title": str(p["title"]).strip(),
+                "theme": str(p["theme"]).strip(),
+                "difficulty": str(p.get("difficulty", "Intermediate")),
+                "stack": p.get("stack", ["Python Flask", "SQLite", "JavaScript"]),
+                "mvp_scope": str(p["mvp_scope"]).strip(),
+                "judging_edge": str(p.get("judging_edge", "Working end-to-end prototype with clean UX.")),
+            }
+        )
+        return jsonify({"ok": True, "item": doc}), 201
+
+    @app.post("/api/projects")
+    @require_json_fields("name", "level")
+    def add_project() -> Any:
+        p = request.get_json()
+        doc = doc_store.collection("projects").insert_one(
+            {
+                "name": str(p["name"]).strip(),
+                "level": str(p["level"]).strip(),
+                "stack": p.get("stack", ["Python", "SQLite", "CSS/JS"]),
+                "outcomes": p.get("outcomes", ["Production architecture", "Automated tests"]),
+                "status": str(p.get("status", "In Progress")),
+            }
+        )
+        return jsonify({"ok": True, "item": doc}), 201
+
+    @app.post("/api/certifications/toggle")
+    @require_json_fields("name", "completed")
+    def toggle_certification() -> Any:
+        p = request.get_json()
+        updated = doc_store.collection("certifications").update_one(
+            {"name": p["name"]},
+            {"$set": {"completed": bool(p["completed"])}},
+        )
+        return jsonify({"ok": updated, "certifications": doc_store.collection("certifications").find()})
+
+    return app
+
+
+app = create_app()
+
+if __name__ == "__main__":
+    host = os.environ.get("HOST", "0.0.0.0")
+    port = int(os.environ.get("PORT", "5050"))
+    app.run(host=host, port=port, debug=False)
