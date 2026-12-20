@@ -6,7 +6,7 @@ Combines:
   - SQLite Relational Database (students, branches, subjects, grades, exams)
   - MongoDB-compatible Document Store (news, roadmaps, hackathons, companies, etc.)
 """
- 
+
 from __future__ import annotations
 
 import os
