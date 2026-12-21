@@ -31,6 +31,8 @@
         <span class="pill pill-emerald" id="sql-pill">SQLite: Connecting</span>
         <span class="pill pill-violet" id="doc-pill">DocStore: Connecting</span>
         <span class="pill pill-amber" id="java-pill">Engine: Checking</span>
+        <span class="pill pill-cyan">User: {{ username }}</span>
+        <a class="pill logout-pill" href="{{ url_for('logout') }}">Logout</a>
       </div>
     </header>
 

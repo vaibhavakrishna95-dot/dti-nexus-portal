@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — DTI Nexus Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <canvas id="tech-bg-canvas" aria-hidden="true"></canvas>
+  <div class="tech-grid-overlay" aria-hidden="true"></div>
+  <div class="radial-vignette" aria-hidden="true"></div>
+
+  <main class="login-shell">
+    <section class="glass-card login-card" aria-label="DTI Nexus Login">
+      <div class="login-header">
+        <div class="brand">
+          <div class="brand-mark">DTI</div>
+          <div>
+            <h1>DTI Nexus <span class="badge-gold">v2.0</span></h1>
+            <p class="subtitle">Engineering &amp; Career Intelligence Portal</p>
+          </div>
+        </div>
+        <span class="eyebrow">Secure Portal Access</span>
+      </div>
+
+      {% if error %}
+      <div class="login-alert" role="alert">{{ error }}</div>
+      {% endif %}
+
+      <form class="form-card login-form" method="post" action="{{ url_for('login') }}">
+        <input type="hidden" name="next" value="{{ request.args.get('next', '/') }}" />
+
+        <label for="username">Username
+          <input
+            id="username"
+            name="username"
+            type="text"
+            value="{{ username or '' }}"
+            placeholder="Enter username"
+            autocomplete="username"
+            required
+            autofocus
+          />
+        </label>
+
+        <label for="password">Password
+          <div class="password-wrap">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="Enter password"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" class="password-toggle" id="toggle-password" aria-label="Show password">
+              Show
+            </button>
+          </div>
+        </label>
+
+        <button type="submit" class="btn-primary login-submit">Sign In to DTI Nexus</button>
+      </form>
+
+      <div class="login-footer">
+        <span>&copy; 2026 Vaibhav Krishna S K</span>
+        <span class="mono-accent">Flask &bull; SQLite &bull; Java 21</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/background.js') }}"></script>
+  <script>
+    const pwdInput = document.getElementById("password");
+    const toggleBtn = document.getElementById("toggle-password");
+    if (pwdInput && toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        const isHidden = pwdInput.type === "password";
+        pwdInput.type = isHidden ? "text" : "password";
+        toggleBtn.textContent = isHidden ? "Hide" : "Show";
+        toggleBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+      });
+    }
+  </script>
+</body>
+</html>
