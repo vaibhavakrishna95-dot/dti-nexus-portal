@@ -53,6 +53,10 @@
       headers: { "Content-Type": "application/json" },
       ...options,
     });
+    if (resp.status === 401) {
+      window.location.href = "/login";
+      throw new Error("Authentication required");
+    }
     const json = await resp.json();
     if (!resp.ok || json.ok === false) {
       throw new Error(json.error || `Request failed (${resp.status})`);

@@ -488,7 +488,7 @@ html, body {
   color: var(--text-secondary);
 }
 
-input[type="text"], input[type="email"], input[type="number"], select, textarea {
+input[type="text"], input[type="email"], input[type="number"], input[type="password"], select, textarea {
   width: 100%;
   padding: 9px 12px;
   border-radius: 9px;
@@ -859,4 +859,95 @@ input[type="range"] { accent-color: var(--accent-cyan); }
   .sgpa-bar-row { grid-template-columns: 58px 1fr; }
   .sgpa-bar-row .mono-accent { grid-column: 1 / -1; }
   .site-footer { text-align: center; justify-content: center; }
+}
+
+/* Login Page & Session Controls */
+.logout-pill {
+  text-decoration: none;
+  color: var(--accent-rose);
+  border-color: rgba(251, 113, 133, 0.35);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.logout-pill:hover {
+  background: rgba(251, 113, 133, 0.16);
+  border-color: rgba(251, 113, 133, 0.65);
+}
+
+.login-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.login-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-alert {
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  background: rgba(251, 113, 133, 0.14);
+  border: 1px solid rgba(251, 113, 133, 0.4);
+  color: #fecdd3;
+  font-size: 0.85rem;
+}
+
+.password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrap input {
+  padding-right: 64px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: var(--accent-cyan);
+  border-color: var(--border-glow);
+}
+
+.login-submit {
+  margin-top: 4px;
+  width: 100%;
+  padding: 11px 16px;
+}
+
+.login-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.76rem;
+  color: var(--text-muted);
 }

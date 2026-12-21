@@ -18,7 +18,38 @@ class DtiPortalTestCase(unittest.TestCase):
     def tearDown(self) -> None:
         self.tmp.cleanup()
 
+    def _login(self, username: str = "vsk", password: str = "vsk"):
+        return self.client.post("/login", data={"username": username, "password": password})
+
+    def test_login_protection_and_auth_flow(self) -> None:
+        unauth_home = self.client.get("/")
+        self.assertEqual(unauth_home.status_code, 302)
+        self.assertIn("/login", unauth_home.headers["Location"])
+
+        unauth_api = self.client.get("/api/bootstrap")
+        self.assertEqual(unauth_api.status_code, 401)
+
+        login_page = self.client.get("/login")
+        self.assertEqual(login_page.status_code, 200)
+        self.assertIn(b"Sign In", login_page.data)
+
+        bad = self._login("vsk", "wrong")
+        self.assertEqual(bad.status_code, 401)
+        self.assertIn(b"Invalid username or password", bad.data)
+
+        ok = self._login("vsk", "vsk")
+        self.assertEqual(ok.status_code, 302)
+
+        home = self.client.get("/")
+        self.assertEqual(home.status_code, 200)
+        self.assertIn(b"DTI Nexus", home.data)
+
+        out = self.client.get("/logout")
+        self.assertEqual(out.status_code, 302)
+        self.assertEqual(self.client.get("/").status_code, 302)
+
     def test_index_and_health(self) -> None:
+        self._login()
         res = self.client.get("/")
         self.assertEqual(res.status_code, 200)
         self.assertIn(b"DTI Nexus", res.data)
@@ -29,6 +60,7 @@ class DtiPortalTestCase(unittest.TestCase):
         self.assertGreaterEqual(health["docstore"]["total_documents"], 30)
 
     def test_bootstrap_contains_all_modules(self) -> None:
+        self._login()
         boot = self.client.get("/api/bootstrap").get_json()
         self.assertTrue(boot["ok"])
         data = boot["data"]
@@ -51,6 +83,7 @@ class DtiPortalTestCase(unittest.TestCase):
             self.assertGreater(len(data[key]), 0)
 
     def test_student_cgpa_crud(self) -> None:
+        self._login()
         created = self.client.post(
             "/api/students",
             json={
@@ -103,6 +136,7 @@ class DtiPortalTestCase(unittest.TestCase):
         self.assertEqual(deleted["report"]["cgpa"], 0.0)
 
     def test_exam_flow(self) -> None:
+        self._login()
         q_res = self.client.get("/api/exam/questions?limit=3").get_json()
         self.assertTrue(q_res["ok"])
         answers = {str(q["id"]): "B" for q in q_res["questions"]}
@@ -114,6 +148,7 @@ class DtiPortalTestCase(unittest.TestCase):
         self.assertEqual(sub["result"]["total_questions"], len(q_res["questions"]))
 
     def test_branch_wizard_and_docstore_writes(self) -> None:
+        self._login()
         rec = self.client.post(
             "/api/branch/recommend",
             json={"coding": 5, "math": 5, "hardware": 1, "systems": 4, "design": 2},

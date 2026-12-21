@@ -9,11 +9,12 @@ Combines:
 
 from __future__ import annotations
 
+import hmac
 import os
 from pathlib import Path
 from typing import Any
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, redirect, render_template, request, session, url_for
 
 from core.advanced_python import (
     GRADE_POINTS,
@@ -29,10 +30,15 @@ from core.sql_db import SQLAcademicDB
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
+AUTH_USERNAME = os.environ.get("PORTAL_USERNAME", "vsk")
+AUTH_PASSWORD = os.environ.get("PORTAL_PASSWORD", "vsk")
 
 
 def create_app(data_dir: Path | None = None) -> Flask:
     app = Flask(__name__, template_folder=str(BASE_DIR / "templates"), static_folder=str(BASE_DIR / "static"))
+    app.secret_key = os.environ.get("SECRET_KEY", "dti-nexus-portal-secret-vsk-2026")
+    app.config["SESSION_COOKIE_HTTPONLY"] = True
+    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
     target_data = data_dir or DATA_DIR
 
     sql_db = SQLAcademicDB(target_data / "dti_academic.db")
@@ -43,9 +49,54 @@ def create_app(data_dir: Path | None = None) -> Flask:
     app.config["DOC_STORE"] = doc_store
     app.config["JAVA_BRIDGE"] = java_bridge
 
+    @app.before_request
+    def require_login() -> Any:
+        if request.path.startswith("/static/") or request.path in ("/login", "/logout", "/api/health"):
+            return None
+        if session.get("logged_in"):
+            return None
+        if request.path.startswith("/api/"):
+            return jsonify({"ok": False, "error": "Authentication required"}), 401
+        return redirect(url_for("login", next=request.path))
+
+    @app.route("/login", methods=["GET", "POST"])
+    def login() -> Any:
+        if request.method == "GET":
+            if session.get("logged_in"):
+                return redirect(url_for("index"))
+            return render_template("login.html", error=None, username="")
+
+        payload = request.get_json(silent=True) if request.is_json else request.form
+        username = str((payload or {}).get("username", "")).strip()
+        password = str((payload or {}).get("password", ""))
+
+        valid_user = hmac.compare_digest(username, AUTH_USERNAME)
+        valid_pass = hmac.compare_digest(password, AUTH_PASSWORD)
+        if valid_user and valid_pass:
+            session["logged_in"] = True
+            session["username"] = AUTH_USERNAME
+            next_url = str((payload or {}).get("next") or request.args.get("next") or "/")
+            if not next_url.startswith("/") or next_url.startswith("//"):
+                next_url = "/"
+            if request.is_json:
+                return jsonify({"ok": True, "redirect": next_url})
+            return redirect(next_url)
+
+        err = "Invalid username or password."
+        if request.is_json:
+            return jsonify({"ok": False, "error": err}), 401
+        return render_template("login.html", error=err, username=username), 401
+
+    @app.route("/logout", methods=["GET", "POST"])
+    def logout() -> Any:
+        session.clear()
+        if request.is_json:
+            return jsonify({"ok": True, "redirect": url_for("login")})
+        return redirect(url_for("login"))
+
     @app.get("/")
     def index() -> str:
-        return render_template("index.html")
+        return render_template("index.html", username=session.get("username", AUTH_USERNAME))
 
     @app.get("/api/health")
     @measure_latency
