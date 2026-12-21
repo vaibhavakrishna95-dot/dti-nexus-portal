@@ -30,8 +30,14 @@ from core.sql_db import SQLAcademicDB
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
-AUTH_USERNAME = os.environ.get("PORTAL_USERNAME", "vsk")
-AUTH_PASSWORD = os.environ.get("PORTAL_PASSWORD", "vsk")
+AUTH_USERS: dict[str, tuple[str, str]] = {
+    "vsk": ("vsk", os.environ.get("PORTAL_PASSWORD", "vsk")),
+    "vaishnavi": ("Vaishnavi", os.environ.get("PORTAL_VAISHNAVI_PASSWORD", "vaishnavi@28")),
+}
+if os.environ.get("PORTAL_USERNAME") and os.environ.get("PORTAL_PASSWORD"):
+    custom_user = os.environ["PORTAL_USERNAME"].strip()
+    if custom_user:
+        AUTH_USERS[custom_user.lower()] = (custom_user, os.environ["PORTAL_PASSWORD"])
 
 
 def create_app(data_dir: Path | None = None) -> Flask:
@@ -70,11 +76,13 @@ def create_app(data_dir: Path | None = None) -> Flask:
         username = str((payload or {}).get("username", "")).strip()
         password = str((payload or {}).get("password", ""))
 
-        valid_user = hmac.compare_digest(username, AUTH_USERNAME)
-        valid_pass = hmac.compare_digest(password, AUTH_PASSWORD)
+        user_entry = AUTH_USERS.get(username.lower())
+        expected_name, expected_pass = user_entry if user_entry else ("", "")
+        valid_user = bool(user_entry)
+        valid_pass = hmac.compare_digest(password, expected_pass) if valid_user else hmac.compare_digest(password, "__invalid__")
         if valid_user and valid_pass:
             session["logged_in"] = True
-            session["username"] = AUTH_USERNAME
+            session["username"] = expected_name
             next_url = str((payload or {}).get("next") or request.args.get("next") or "/")
             if not next_url.startswith("/") or next_url.startswith("//"):
                 next_url = "/"
@@ -96,7 +104,7 @@ def create_app(data_dir: Path | None = None) -> Flask:
 
     @app.get("/")
     def index() -> str:
-        return render_template("index.html", username=session.get("username", AUTH_USERNAME))
+        return render_template("index.html", username=session.get("username", "User"))
 
     @app.get("/api/health")
     @measure_latency

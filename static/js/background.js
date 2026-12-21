@@ -51,7 +51,7 @@
         const dist = Math.hypot(dx, dy);
         if (dist < 145) {
           const alpha = (1 - dist / 145) * 0.16;
-          ctx.strokeStyle = n.gold || m.gold ? `rgba(245, 158, 11, ${alpha})` : `rgba(34, 211, 238, ${alpha})`;
+          ctx.strokeStyle = n.gold || m.gold ? `rgba(251, 146, 60, ${alpha})` : `rgba(52, 211, 153, ${alpha})`;
           ctx.lineWidth = 0.85;
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
@@ -65,7 +65,7 @@
         const md = Math.hypot(n.x - mouse.x, n.y - mouse.y);
         if (md < 170) {
           const alpha = (1 - md / 170) * 0.28;
-          ctx.strokeStyle = `rgba(34, 211, 238, ${alpha})`;
+          ctx.strokeStyle = `rgba(192, 132, 252, ${alpha})`;
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
@@ -74,7 +74,7 @@
         }
       }
 
-      ctx.fillStyle = n.gold ? "rgba(245, 158, 11, 0.72)" : "rgba(34, 211, 238, 0.65)";
+      ctx.fillStyle = n.gold ? "rgba(251, 146, 60, 0.78)" : "rgba(52, 211, 153, 0.72)";
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
       ctx.fill();

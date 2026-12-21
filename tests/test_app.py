@@ -48,6 +48,16 @@ class DtiPortalTestCase(unittest.TestCase):
         self.assertEqual(out.status_code, 302)
         self.assertEqual(self.client.get("/").status_code, 302)
 
+        bad_vaishnavi = self._login("Vaishnavi", "wrongpass")
+        self.assertEqual(bad_vaishnavi.status_code, 401)
+
+        ok_vaishnavi = self._login("Vaishnavi", "vaishnavi@28")
+        self.assertEqual(ok_vaishnavi.status_code, 302)
+
+        home_vaishnavi = self.client.get("/")
+        self.assertEqual(home_vaishnavi.status_code, 200)
+        self.assertIn(b"User: Vaishnavi", home_vaishnavi.data)
+
     def test_index_and_health(self) -> None:
         self._login()
         res = self.client.get("/")
