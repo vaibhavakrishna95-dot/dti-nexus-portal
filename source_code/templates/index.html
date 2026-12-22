@@ -1,121 +1,142 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DTI Nexus — Engineering & Career Intelligence Portal</title>
+  <title>DTI Nexus — BE Career Compass &amp; Student Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
 </head>
 <body>
-  <!-- Animated Technical Canvas + Precision Grid Overlay -->
-  <canvas id="tech-bg-canvas" aria-hidden="true"></canvas>
-  <div class="tech-grid-overlay" aria-hidden="true"></div>
-  <div class="radial-vignette" aria-hidden="true"></div>
-
   <div class="app-shell">
-    <!-- Top Header & Live Flash Ticker -->
+    <!-- Clean Top Header -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark">DTI</div>
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
         <div>
-          <h1>DTI Nexus <span class="badge-gold">v2.0</span></h1>
-          <p class="subtitle">Student, Academic &amp; Career Intelligence Command Center</p>
+          <h1>DTI Nexus</h1>
+          <p class="subtitle">IA exams &middot; CGPA &middot; placements &middot; salaries &middot; 4-year roadmap &middot; higher studies</p>
         </div>
       </div>
 
-      <div class="telemetry-strip" id="system-telemetry">
-        <span class="pill pill-cyan">Flask + Adv. Python</span>
-        <span class="pill pill-emerald" id="sql-pill">SQLite: Connecting</span>
-        <span class="pill pill-violet" id="doc-pill">DocStore: Connecting</span>
-        <span class="pill pill-amber" id="java-pill">Engine: Checking</span>
-        <span class="pill pill-cyan">User: {{ username }}</span>
-        <a class="pill logout-pill" href="{{ url_for('logout') }}">Logout</a>
+      <div class="header-controls">
+        <details class="status-dropdown">
+          <summary class="status-summary">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Database &amp; Engine</span>
+          </summary>
+          <div class="status-popover" id="system-telemetry">
+            <div class="status-line"><span>Backend</span><span>Flask + Python</span></div>
+            <div class="status-line"><span>SQL</span><span id="sql-pill">SQLite: Connecting</span></div>
+            <div class="status-line"><span>Store</span><span id="doc-pill">DocStore: Connecting</span></div>
+            <div class="status-line"><span>Calc</span><span id="java-pill">Engine: Checking</span></div>
+          </div>
+        </details>
+
+        <button type="button" class="btn-ghost btn-sm" id="theme-toggle-btn">Light mode</button>
+        <span class="user-badge">User: {{ username }}</span>
+        <a class="btn-ghost btn-sm logout-link" href="{{ url_for('logout') }}">Logout</a>
       </div>
     </header>
 
-    <!-- Live Flash News Marquee Bar -->
-    <section class="flash-ticker-bar" aria-label="Flash News Ticker">
-      <span class="ticker-label">FLASH NEWS</span>
-      <div class="ticker-viewport">
-        <div class="ticker-track" id="flash-ticker-track">
-          Loading latest engineering &amp; placement updates...
-        </div>
-      </div>
+    <!-- Calm Latest Update Strip (no auto-scrolling marquee) -->
+    <section class="notice-strip" aria-label="Latest Notice">
+      <span class="notice-tag">Latest</span>
+      <div class="notice-text" id="flash-ticker-track">Loading recent campus &amp; placement updates...</div>
+      <button type="button" class="notice-link" data-jump="sec-news">All updates &rarr;</button>
     </section>
 
     <div class="workspace-layout">
-      <!-- Sticky Sidebar Navigation covering all 14 DTI Topics -->
-      <aside class="sidebar">
-        <div class="sidebar-group-title">Overview &amp; Discovery</div>
-        <button class="nav-btn active" data-section="sec-overview">Command Overview</button>
-        <button class="nav-btn" data-section="sec-news">1. Flash News</button>
-        <button class="nav-btn" data-section="sec-future">2. Future Scope</button>
-        <button class="nav-btn" data-section="sec-branch-select">3. Selecting Branch</button>
-        <button class="nav-btn" data-section="sec-branch-idea">4. Idea About Branch</button>
+      <!-- Navigation: clean vertical rail on desktop, horizontal pill strip on mobile/tablet -->
+      <aside class="sidebar" aria-label="Dashboard sections">
+        <div class="sidebar-group-title">Start</div>
+        <button class="nav-btn active" data-section="sec-overview">Overview</button>
+        <button class="nav-btn" data-section="sec-news">News &amp; Events</button>
+        <button class="nav-btn" data-section="sec-future">Future Scope</button>
+        <button class="nav-btn" data-section="sec-branch-select">Branch Finder</button>
+        <button class="nav-btn" data-section="sec-branch-idea">Branches &amp; Bio</button>
 
-        <div class="sidebar-group-title">Academics &amp; Learning</div>
-        <button class="nav-btn" data-section="sec-roadmap">5. 4-Year Roadmap</button>
-        <button class="nav-btn" data-section="sec-learning">6. Free Learning Apps</button>
-        <button class="nav-btn" data-section="sec-exam">7. Exam Conduction</button>
-        <button class="nav-btn" data-section="sec-cgpa">8. CGPA &amp; SQL Ledger</button>
+        <div class="sidebar-group-title">Academics</div>
+        <button class="nav-btn" data-section="sec-cgpa">CGPA &amp; Grades</button>
+        <button class="nav-btn" data-section="sec-exam">IA &amp; Mock Exams</button>
+        <button class="nav-btn" data-section="sec-roadmap">4-Yr Roadmap</button>
+        <button class="nav-btn" data-section="sec-learning">Free Learning</button>
 
-        <div class="sidebar-group-title">Build &amp; Credentials</div>
-        <button class="nav-btn" data-section="sec-hackathon">9. Hackathon Ideas</button>
-        <button class="nav-btn" data-section="sec-projects">10. Project Building</button>
-        <button class="nav-btn" data-section="sec-certifications">11. Certifications</button>
+        <div class="sidebar-group-title">Build</div>
+        <button class="nav-btn" data-section="sec-hackathon">Hackathons</button>
+        <button class="nav-btn" data-section="sec-projects">Projects</button>
+        <button class="nav-btn" data-section="sec-certifications">Certificates</button>
 
-        <div class="sidebar-group-title">Placements &amp; Beyond</div>
-        <button class="nav-btn" data-section="sec-companies">12. Companies &amp; Skills</button>
-        <button class="nav-btn" data-section="sec-interviews">13. Interview Levels</button>
-        <button class="nav-btn" data-section="sec-higher">14. Higher Studies</button>
+        <div class="sidebar-group-title">Career</div>
+        <button class="nav-btn" data-section="sec-companies">Companies &amp; Pay</button>
+        <button class="nav-btn" data-section="sec-interviews">Interviews</button>
+        <button class="nav-btn" data-section="sec-higher">Higher Studies</button>
       </aside>
 
-      <!-- Main Dynamic Content -->
+      <!-- Main Panel -->
       <main class="main-panel">
         <!-- OVERVIEW -->
         <section id="sec-overview" class="panel-section active">
-          <div class="hero-card">
-            <div>
-              <span class="eyebrow">Polyglot Architecture • Live Full-Stack Platform</span>
-              <h2>Your Complete 4-Year Engineering Blueprint</h2>
+          <div class="surface-card overview-banner">
+            <div class="overview-copy">
+              <h2>BE Career &amp; Academic Compass</h2>
               <p>
-                Powered by <strong>Advanced Python &amp; Flask</strong>, an <strong>Advanced Java Analytics Engine</strong>,
-                <strong>SQLite</strong> for structured student/subject/grade ledgers, and a flexible
-                <strong>MongoDB-compatible Document Store</strong> for dynamic career intelligence.
+                A practical workspace for B.E. / B.Tech students to track semester SGPA and CGPA, check company eligibility,
+                practice mock tests, plan projects and certifications, and compare post-graduation options.
               </p>
               <div class="hero-actions">
-                <button class="btn-primary" data-jump="sec-cgpa">Launch CGPA &amp; SQL Ledger</button>
-                <button class="btn-secondary" data-jump="sec-exam">Take Live Mock Exam</button>
-                <button class="btn-ghost" data-jump="sec-branch-select">Branch Selector Wizard</button>
+                <button class="btn-primary" data-jump="sec-cgpa">Open CGPA &amp; Grade Ledger</button>
+                <button class="btn-secondary" data-jump="sec-companies">Check Company Eligibility</button>
+                <button class="btn-ghost" data-jump="sec-exam">Start Mock Test</button>
               </div>
             </div>
             <div class="hero-metrics" id="overview-metrics"></div>
           </div>
 
           <div class="section-header">
-            <h3>All 14 DTI Modules at a Glance</h3>
-            <span class="muted">Click any module card to jump directly</span>
+            <h3>All Sections</h3>
+            <span class="muted">Select a topic to open it</span>
           </div>
           <div class="bento-grid" id="overview-module-grid"></div>
         </section>
 
-        <!-- 1. FLASH NEWS -->
+        <!-- 1. NEWS & EVENTS -->
         <section id="sec-news" class="panel-section">
           <div class="section-header">
             <div>
-              <span class="eyebrow">Document Store Collection • Real-Time Feed</span>
-              <h2>Flash News &amp; Campus Alerts</h2>
+              <h2>News, Events &amp; Alerts</h2>
+              <p class="muted">Recent exam, internship, and hackathon updates. Always verify deadlines on official portals.</p>
             </div>
             <div class="filter-pills" id="news-filter-pills"></div>
           </div>
+
           <div class="two-col-asymmetric">
-            <div class="cards-stack" id="news-list"></div>
-            <form class="glass-card form-card" id="news-form">
-              <h3>Publish Flash Update</h3>
-              <label>Category Tag
+            <div class="cards-stack">
+              <div class="cards-stack" id="news-list"></div>
+
+              <div class="surface-card">
+                <h3>Official Portals to Check Often</h3>
+                <ul class="link-list">
+                  <li><a href="https://www.aicte-india.org" target="_blank" rel="noopener noreferrer">AICTE</a> &mdash; Policy updates and approved courses</li>
+                  <li><a href="https://www.nta.ac.in" target="_blank" rel="noopener noreferrer">NTA</a> &mdash; JEE and national exam notices</li>
+                  <li><a href="https://internshala.com" target="_blank" rel="noopener noreferrer">Internshala</a> &mdash; Internships, trainings and fresher jobs</li>
+                  <li><a href="https://unstop.com" target="_blank" rel="noopener noreferrer">Unstop</a> &mdash; Campus jobs, contests and hiring challenges</li>
+                  <li><a href="https://nptel.ac.in" target="_blank" rel="noopener noreferrer">NPTEL</a> &mdash; Course enrolments and exam dates</li>
+                  <li><a href="https://education.github.com/pack" target="_blank" rel="noopener noreferrer">GitHub Student Developer Pack</a> &mdash; Free tools and cloud credits for students</li>
+                </ul>
+              </div>
+            </div>
+
+            <form class="surface-card form-card" id="news-form">
+              <h3>Post an Update</h3>
+              <label>Tag
                 <select name="tag" required>
                   <option value="HACKATHON">HACKATHON</option>
                   <option value="CAREER">CAREER</option>
@@ -124,12 +145,12 @@
                 </select>
               </label>
               <label>Headline
-                <input type="text" name="title" placeholder="e.g., Google STEP Internship Window Live" required />
+                <input type="text" name="title" placeholder="e.g., Summer Internship Portal Open" required />
               </label>
-              <label>Brief Summary
+              <label>Summary
                 <textarea name="summary" rows="3" placeholder="Key deadline, eligibility, or action item..." required></textarea>
               </label>
-              <button type="submit" class="btn-primary">Post to Document Store</button>
+              <button type="submit" class="btn-primary">Save Update</button>
             </form>
           </div>
         </section>
@@ -138,30 +159,49 @@
         <section id="sec-future" class="panel-section">
           <div class="section-header">
             <div>
-              <span class="eyebrow">2026–2034 Industry Trajectory</span>
-              <h2>Future Scope &amp; High-Growth Domains</h2>
+              <h2>Future Scope &amp; Growing Fields</h2>
+              <p class="muted">Engineering areas with steady long-term hiring across India and abroad.</p>
             </div>
           </div>
           <div class="cards-grid-2" id="future-scope-grid"></div>
         </section>
 
-        <!-- 3. SELECTING BRANCH -->
+        <!-- 3. BRANCH FINDER -->
         <section id="sec-branch-select" class="panel-section">
           <div class="section-header">
             <div>
-              <span class="eyebrow">Weighted Decision Matrix • Python Scorer</span>
-              <h2>Selecting Your Engineering Branch</h2>
+              <h2>Branch Finder</h2>
+              <p class="muted">Pick what you enjoy most, or adjust your interest sliders to compare engineering branches.</p>
             </div>
           </div>
+
+          <div class="surface-card mb-16">
+            <h3>Quick Interest Match</h3>
+            <p class="muted mb-12">Choose your primary interest to see best-fit branches and practical alternatives to a regular B.E.</p>
+            <div class="inline-tool-row">
+              <select id="quick-interest-select" aria-label="Choose your interest">
+                <option value="">Choose your interest</option>
+                <option value="coding">Coding and computers</option>
+                <option value="electronics">Electronics and gadgets</option>
+                <option value="machines">Machines and vehicles</option>
+                <option value="buildings">Buildings and infrastructure</option>
+                <option value="biology">Biology and health</option>
+                <option value="chemistry">Chemistry and materials</option>
+                <option value="maths">Maths and data</option>
+              </select>
+            </div>
+            <div id="quick-interest-result" class="mt-12"></div>
+          </div>
+
           <div class="two-col-equal">
-            <form class="glass-card form-card" id="branch-wizard-form">
-              <h3>Rate Your Interest Profile (1 – 5)</h3>
+            <form class="surface-card form-card" id="branch-wizard-form">
+              <h3>Rate Your Interests (1 &ndash; 5)</h3>
               <div class="slider-group">
-                <label>Software Coding &amp; Algorithms <span id="val-coding" class="mono-accent">5</span></label>
+                <label>Coding &amp; Software <span id="val-coding" class="mono-accent">5</span></label>
                 <input type="range" name="coding" min="1" max="5" value="5" />
               </div>
               <div class="slider-group">
-                <label>Mathematics, Probability &amp; Data <span id="val-math" class="mono-accent">4</span></label>
+                <label>Maths, Probability &amp; Data <span id="val-math" class="mono-accent">4</span></label>
                 <input type="range" name="math" min="1" max="5" value="4" />
               </div>
               <div class="slider-group">
@@ -169,64 +209,177 @@
                 <input type="range" name="hardware" min="1" max="5" value="2" />
               </div>
               <div class="slider-group">
-                <label>Large-Scale Systems &amp; Architecture <span id="val-systems" class="mono-accent">4</span></label>
+                <label>Large Systems &amp; Architecture <span id="val-systems" class="mono-accent">4</span></label>
                 <input type="range" name="systems" min="1" max="5" value="4" />
               </div>
               <div class="slider-group">
-                <label>Physical / Product 3D Design <span id="val-design" class="mono-accent">3</span></label>
+                <label>Physical &amp; 3D Product Design <span id="val-design" class="mono-accent">3</span></label>
                 <input type="range" name="design" min="1" max="5" value="3" />
               </div>
-              <button type="submit" class="btn-primary">Compute Branch Compatibility</button>
+              <button type="submit" class="btn-primary">Calculate Branch Fit</button>
             </form>
-            <div class="glass-card">
-              <h3>Recommended Branch Fit</h3>
+            <div class="surface-card">
+              <h3>Branch Match Breakdown</h3>
               <div id="branch-recommendations" class="cards-stack"></div>
             </div>
           </div>
         </section>
 
-        <!-- 4. IDEA ABOUT BRANCH -->
+        <!-- 4. IDEA ABOUT BRANCHES & BIO FIELDS -->
         <section id="sec-branch-idea" class="panel-section">
           <div class="section-header">
             <div>
-              <span class="eyebrow">SQLite + Document Store Blueprints</span>
-              <h2>Idea About Every Branch</h2>
+              <h2>Branch Overview &amp; Biology-Based Engineering</h2>
+              <p class="muted">Core subjects, everyday tools, and typical fresher salary bands across branches.</p>
             </div>
           </div>
           <div class="cards-grid-2" id="branch-idea-grid"></div>
+
+          <div class="surface-card mt-20">
+            <h3>For Biology-Background Engineering (Bio Fields)</h3>
+            <p class="muted mb-12">Biotechnology, Biomedical, Bioinformatics, Biochemical, Food Technology, Genetic and Agri Engineering. Pay figures are approximate (&#8377; LPA, India).</p>
+
+            <div class="accordion-stack">
+              <details class="accordion" open>
+                <summary>Fields you can work in</summary>
+                <ul class="clean-list">
+                  <li><strong>Biotechnology:</strong> drug discovery, vaccines, fermentation, genetic engineering</li>
+                  <li><strong>Biomedical:</strong> medical devices, imaging, diagnostics, hospital tech</li>
+                  <li><strong>Bioinformatics:</strong> genomics, protein analysis, computational biology</li>
+                  <li><strong>Biochemical / Food / Agri:</strong> process engineering, quality, food safety, crop biotech</li>
+                  <li><strong>Pharma &amp; clinical research:</strong> QC/QA, regulatory affairs, clinical trials</li>
+                </ul>
+              </details>
+              <details class="accordion">
+                <summary>Skills required &amp; 4-year roadmap</summary>
+                <ul class="clean-list">
+                  <li><strong>Lab &amp; regulatory:</strong> PCR, ELISA, cell culture, chromatography, GLP/GMP, ISO 13485</li>
+                  <li><strong>Computational:</strong> Python or R, SQL, BLAST, Biopython, MATLAB, signal &amp; image processing</li>
+                  <li><strong>Year 1&ndash;2:</strong> Strong biology, chemistry, maths, Python, biostatistics, one mini lab project</li>
+                  <li><strong>Year 3&ndash;4:</strong> Internship at lab/pharma/institute (IISc, IITs, CSIR, NCBS), research paper, GATE BT/XL/BM</li>
+                </ul>
+              </details>
+              <details class="accordion">
+                <summary>Free bio resources &amp; certificates</summary>
+                <ul class="clean-list">
+                  <li>NPTEL biotech and bioengineering courses</li>
+                  <li>Rosalind.info for bioinformatics practice</li>
+                  <li>Galaxy Training Network &amp; EMBL-EBI Train Online</li>
+                  <li>NIDA/NIH Good Clinical Practice (GCP) free training</li>
+                </ul>
+              </details>
+            </div>
+
+            <div class="table-wrap mt-16">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Area</th><th>Example Companies</th><th>Fresher (LPA)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Pharma QC/QA/R&amp;D</td><td>Biocon, Dr. Reddy's, Cipla, Sun Pharma, Syngene</td><td class="mono-num">2.5&ndash;5</td></tr>
+                  <tr><td>Vaccines / Biotech</td><td>Serum Institute, Bharat Biotech, Novartis, GSK</td><td class="mono-num">3&ndash;6</td></tr>
+                  <tr><td>Clinical Research</td><td>IQVIA, Parexel, Syneos, ICON</td><td class="mono-num">3&ndash;5</td></tr>
+                  <tr><td>Medical Devices</td><td>Siemens Healthineers, GE Healthcare, Philips, Medtronic</td><td class="mono-num">4&ndash;8</td></tr>
+                  <tr><td>Bioinformatics</td><td>Strand, Illumina, Thermo Fisher, TCS Life Sciences</td><td class="mono-num">4&ndash;10</td></tr>
+                  <tr><td>IT / Data Roles (with coding)</td><td>TCS, Infosys, Accenture, Cognizant</td><td class="mono-num">3.5&ndash;10</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </section>
 
         <!-- 5. 4-YEAR ROADMAP -->
         <section id="sec-roadmap" class="panel-section">
           <div class="section-header">
             <div>
-              <span class="eyebrow">Semester 1 to Semester 8 Execution</span>
               <h2>4-Year Engineering Roadmap</h2>
+              <p class="muted">A semester-by-semester checklist from foundation subjects to final-year placements.</p>
             </div>
           </div>
           <div class="roadmap-timeline" id="roadmap-timeline"></div>
+
+          <div class="surface-card mt-20">
+            <h3>CSE Subject &amp; Interview Focus</h3>
+            <div class="accordion-stack">
+              <details class="accordion">
+                <summary>Subjects that matter most for placements</summary>
+                <ul class="clean-list">
+                  <li>Data Structures and Algorithms (most important)</li>
+                  <li>DBMS and SQL</li>
+                  <li>Operating Systems</li>
+                  <li>Computer Networks</li>
+                  <li>OOP (Java/C++), Software Engineering</li>
+                  <li>Discrete Maths, TOC and Compiler Design (mainly for GATE)</li>
+                </ul>
+              </details>
+              <details class="accordion">
+                <summary>CSE interview must-revise checklist</summary>
+                <ul class="clean-list">
+                  <li>Arrays, strings, hashmaps, two pointers, recursion, trees, graphs, DP basics</li>
+                  <li>ACID properties, normalization, SQL joins, indexing</li>
+                  <li>Process vs thread, deadlock, paging, CPU scheduling</li>
+                  <li>OSI vs TCP/IP, HTTP/HTTPS, DNS</li>
+                  <li>OOP pillars, SOLID principles, basic design patterns</li>
+                </ul>
+              </details>
+            </div>
+          </div>
         </section>
 
-        <!-- 6. FREE LEARNING APPS -->
+        <!-- 6. FREE LEARNING -->
         <section id="sec-learning" class="panel-section">
           <div class="section-header">
             <div>
-              <span class="eyebrow">Zero-Cost High-ROI Resources</span>
-              <h2>Free Learning Apps &amp; Platforms</h2>
+              <h2>Free Learning Resources</h2>
+              <p class="muted">All listed sites have free learning tracks. Certificates on some platforms are optional and paid.</p>
             </div>
           </div>
           <div class="cards-grid-3" id="learning-apps-grid"></div>
+
+          <div class="surface-card mt-20">
+            <h3>Curated Study Channels &amp; Practice Sites</h3>
+            <div class="accordion-stack">
+              <details class="accordion" open>
+                <summary>Programming, DSA &amp; Web</summary>
+                <ul class="clean-list">
+                  <li><strong>freeCodeCamp:</strong> Web dev, Python, data, free certificates</li>
+                  <li><strong>CS50 (Harvard):</strong> Best intro to programming and CS</li>
+                  <li><strong>GeeksforGeeks / LeetCode / HackerRank:</strong> DSA, CS subjects, coding practice</li>
+                  <li><strong>MDN Web Docs &amp; The Odin Project:</strong> Full-stack HTML, CSS, JS path</li>
+                </ul>
+              </details>
+              <details class="accordion">
+                <summary>Core CS, Core Branches &amp; YouTube Channels</summary>
+                <ul class="clean-list">
+                  <li><strong>NPTEL / SWAYAM:</strong> IIT/IISc courses for every branch, helpful for GATE</li>
+                  <li><strong>Neso Academy &amp; Spoken Tutorial (IIT Bombay):</strong> Electronics, digital, OS, TOC, software tools</li>
+                  <li><strong>IndiaBIX &amp; PrepInsta:</strong> Aptitude, logical reasoning, company-wise prep</li>
+                  <li><strong>YouTube:</strong> Apna College, CodeWithHarry, take U forward (Striver), Gate Smashers</li>
+                </ul>
+              </details>
+            </div>
+          </div>
         </section>
 
-        <!-- 7. EXAM CONDUCTION -->
+        <!-- 7. EXAM CONDUCTION & IA BASICS -->
         <section id="sec-exam" class="panel-section">
           <div class="section-header">
             <div>
-              <span class="eyebrow">SQLite Question Bank • Timed Evaluation</span>
-              <h2>Exam Conduction &amp; Mock Test Simulator</h2>
+              <h2>IA Basics &amp; Timed Mock Exams</h2>
+              <p class="muted">Practice timed technical MCQs saved to your student history, plus quick IA exam rules.</p>
             </div>
           </div>
-          <div class="glass-card exam-controls">
+
+          <details class="accordion mb-16">
+            <summary>How Internal Assessment (IA) &amp; Semester Grading Usually Works</summary>
+            <ul class="clean-list">
+              <li>Most colleges split marks into <strong>Internal Assessment (20&ndash;40%)</strong> + <strong>End-Semester Exam (60&ndash;80%)</strong>.</li>
+              <li>IA covers mid-term tests, lab records, assignments, and attendance (usually 75&ndash;85% minimum required).</li>
+              <li>Never skip IA tests &mdash; strong IA marks protect your SGPA even if a final paper is tough.</li>
+            </ul>
+          </details>
+
+          <div class="surface-card exam-controls">
             <label>Topic
               <select id="exam-topic">
                 <option value="All">All Technical Topics</option>
@@ -237,7 +390,7 @@
                 <option value="Web & System Design">Web &amp; System Design</option>
               </select>
             </label>
-            <label>Candidate (SQLite Student)
+            <label>Candidate
               <select id="exam-student-select"></select>
             </label>
             <button id="start-exam-btn" class="btn-primary">Start Timed Exam</button>
@@ -246,23 +399,74 @@
 
           <div id="exam-stage" class="exam-stage"></div>
 
-          <div class="glass-card mt-20">
-            <h3>Recent SQLite Exam Attempts</h3>
+          <div class="surface-card mt-20">
+            <h3>Recent Exam Attempts</h3>
             <div id="exam-attempts-table"></div>
           </div>
         </section>
 
-        <!-- 8. CGPA CALCULATION & SQL LEDGER -->
+        <!-- 8. CGPA CALCULATION & GRADE LEDGER -->
         <section id="sec-cgpa" class="panel-section">
           <div class="section-header">
             <div>
-              <span class="eyebrow">SQLite Relational Tables • Python/Java Analytics</span>
-              <h2>CGPA Calculation &amp; Student Grade Ledger</h2>
+              <h2>CGPA &amp; Student Grade Ledger</h2>
+              <p class="muted">Track courses by semester, convert CGPA to percentage, and review the 10-point grading scale.</p>
+            </div>
+          </div>
+
+          <!-- Reference Formula + Converter Strip (from video) -->
+          <div class="two-col-equal mb-16">
+            <details class="surface-card accordion-card" open>
+              <summary class="accordion-card-summary">How CGPA is calculated (10-scale)</summary>
+              <div class="formula-box">
+                <p><strong>SGPA</strong> = &Sigma;(credit &times; grade point) &divide; &Sigma; credits, for one semester.</p>
+                <p><strong>CGPA</strong> = &Sigma;(credit &times; grade point, all semesters) &divide; &Sigma; credits, all semesters.</p>
+              </div>
+              <div class="table-wrap mt-12">
+                <table class="data-table compact-table">
+                  <thead>
+                    <tr><th>Marks</th><th>Grade</th><th>Points</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>90&ndash;100</td><td><strong>O</strong></td><td class="mono-num">10</td></tr>
+                    <tr><td>80&ndash;89</td><td><strong>A+</strong></td><td class="mono-num">9</td></tr>
+                    <tr><td>70&ndash;79</td><td><strong>A</strong></td><td class="mono-num">8</td></tr>
+                    <tr><td>60&ndash;69</td><td><strong>B+</strong></td><td class="mono-num">7</td></tr>
+                    <tr><td>55&ndash;59</td><td><strong>B</strong></td><td class="mono-num">6</td></tr>
+                    <tr><td>50&ndash;54</td><td><strong>C</strong></td><td class="mono-num">5</td></tr>
+                    <tr><td>40&ndash;49</td><td><strong>P</strong></td><td class="mono-num">4</td></tr>
+                    <tr><td>&lt;40</td><td><strong>F</strong></td><td class="mono-num">0</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="form-hint mt-8">Bands vary by university. Use your university's official table.</p>
+            </details>
+
+            <div class="surface-card">
+              <h3>CGPA &rarr; Percentage Converter</h3>
+              <p class="muted mb-12">Convert your 10-point CGPA using standard Indian university formulas.</p>
+              <div class="converter-grid">
+                <label>CGPA
+                  <input type="number" id="pct-cgpa-input" min="0" max="10" step="0.01" value="7.80" />
+                </label>
+                <label>Formula
+                  <select id="pct-formula-select">
+                    <option value="9.5">&times; 9.5 (Anna, CBSE, most universities)</option>
+                    <option value="vtu">(CGPA &minus; 0.75) &times; 10 (VTU / KTU)</option>
+                    <option value="10">&times; 10 (Direct 10-pt)</option>
+                    <option value="mumbai">7.1 &times; CGPA + 11 (Mumbai Univ)</option>
+                  </select>
+                </label>
+              </div>
+              <div class="converter-output-row mt-12">
+                <button type="button" class="btn-secondary" id="convert-pct-btn">Convert</button>
+                <div class="big-stat-value" id="pct-result">74.10%</div>
+              </div>
             </div>
           </div>
 
           <div class="two-col-asymmetric">
-            <div class="glass-card">
+            <div class="surface-card">
               <div class="toolbar-row">
                 <label class="inline-label">Active Student
                   <select id="cgpa-student-select"></select>
@@ -279,7 +483,7 @@
                   <input type="number" name="current_semester" min="1" max="8" value="3" required />
                   <input type="text" name="target_track" placeholder="Target Track" value="Full-Stack & AI" />
                 </div>
-                <button type="submit" class="btn-primary">Save Student to SQLite</button>
+                <button type="submit" class="btn-primary">Save Student</button>
               </form>
 
               <div class="cgpa-kpi-row" id="cgpa-kpi-row"></div>
@@ -287,21 +491,21 @@
 
               <div class="toolbar-row mt-20" style="margin-bottom:10px;">
                 <div>
-                  <h3>Semester-Wise Course, SGPA &amp; CGPA Blocks</h3>
-                  <p class="form-hint">Each semester displays its courses, semester SGPA, and running cumulative CGPA in a dedicated block.</p>
+                  <h3>Semester-Wise Courses, SGPA &amp; CGPA</h3>
+                  <p class="form-hint">Each semester displays its subjects, semester SGPA, and running cumulative CGPA.</p>
                 </div>
-                <span class="chip chip-gold" id="semester-count-pill">0 Semesters</span>
+                <span class="chip" id="semester-count-pill">0 Semesters</span>
               </div>
               <div id="semester-blocks-grid" class="semester-blocks-grid"></div>
             </div>
 
-            <form class="glass-card form-card" id="add-grade-form">
+            <form class="surface-card form-card" id="add-grade-form">
               <h3>Add / Update Subject Grade</h3>
               <label>Subject Code
                 <input type="text" name="subject_code" placeholder="e.g., CS502" required />
               </label>
               <label>Subject Name
-                <input type="text" name="subject_name" placeholder="e.g., Distributed Java & Microservices" required />
+                <input type="text" name="subject_name" placeholder="e.g., Operating Systems" required />
               </label>
               <div class="form-grid-2">
                 <label>Semester
@@ -324,7 +528,7 @@
                 </select>
               </label>
               <button type="submit" class="btn-primary">Save &amp; Recalculate CGPA</button>
-              <p class="form-hint">Persists to SQLite <code>subjects</code> &amp; <code>grades</code> tables and recalculates via the active Analytics Engine.</p>
+              <p class="form-hint">Saved to the student grade ledger and recalculated immediately.</p>
             </form>
           </div>
         </section>
@@ -333,16 +537,41 @@
         <section id="sec-hackathon" class="panel-section">
           <div class="section-header">
             <div>
-              <span class="eyebrow">24–48 Hour Build Playbook</span>
-              <h2>Idea About Hackathon</h2>
+              <h2>Hackathons &amp; Build Ideas</h2>
+              <p class="muted">Where to find active events and how to ship a clean 24-hour demo.</p>
             </div>
           </div>
+
+          <div class="two-col-equal mb-16">
+            <div class="surface-card">
+              <h3>Popular Platforms</h3>
+              <ul class="link-list">
+                <li><a href="https://sih.gov.in" target="_blank" rel="noopener noreferrer">Smart India Hackathon</a> &mdash; Government problem statements, national level</li>
+                <li><a href="https://devfolio.co" target="_blank" rel="noopener noreferrer">Devfolio</a> &mdash; Indian hackathons with applications</li>
+                <li><a href="https://unstop.com" target="_blank" rel="noopener noreferrer">Unstop</a> &mdash; Hackathons, quizzes and hiring contests</li>
+                <li><a href="https://devpost.com" target="_blank" rel="noopener noreferrer">Devpost</a> &mdash; Global online hackathons</li>
+                <li><a href="https://www.kaggle.com/competitions" target="_blank" rel="noopener noreferrer">Kaggle Competitions</a> &mdash; ML and data science contests</li>
+                <li><a href="https://summerofcode.withgoogle.com" target="_blank" rel="noopener noreferrer">Google Summer of Code</a> &mdash; Open source, paid stipend</li>
+              </ul>
+            </div>
+            <div class="surface-card">
+              <h3>How to Win &amp; Benefit</h3>
+              <ul class="clean-list">
+                <li>Start with college and inter-college events, then move to national ones.</li>
+                <li>Form a team of 3&ndash;4 with mixed skills (frontend, backend, design, presenter).</li>
+                <li>Build a working demo, not a huge unshipped idea. Practise a 3-minute pitch.</li>
+                <li>Add the project and certificate to your resume and GitHub.</li>
+                <li>Strong finalists often receive direct internship or interview calls.</li>
+              </ul>
+            </div>
+          </div>
+
           <div class="two-col-asymmetric">
             <div class="cards-grid-2" id="hackathon-grid"></div>
-            <form class="glass-card form-card" id="hackathon-form">
-              <h3>Pitch a New Hackathon Idea</h3>
+            <form class="surface-card form-card" id="hackathon-form">
+              <h3>Pitch a Hackathon Idea</h3>
               <label>Project Title
-                <input type="text" name="title" placeholder="e.g., PulseGrid AI" required />
+                <input type="text" name="title" placeholder="e.g., PulseGrid" required />
               </label>
               <label>Theme
                 <input type="text" name="theme" placeholder="e.g., EdTech / HealthTech / FinTech" required />
@@ -351,27 +580,27 @@
                 <textarea name="mvp_scope" rows="3" placeholder="What working demo will you ship before judging?" required></textarea>
               </label>
               <label>Judging Edge
-                <input type="text" name="judging_edge" placeholder="e.g., Live SQL + Java scoring benchmark" />
+                <input type="text" name="judging_edge" placeholder="e.g., Live working prototype with clear metrics" />
               </label>
-              <button type="submit" class="btn-primary">Save Hackathon Blueprint</button>
+              <button type="submit" class="btn-primary">Save Idea</button>
             </form>
           </div>
         </section>
 
-        <!-- 10. PROJECT BUILDING -->
+        <!-- 10. PROJECTS -->
         <section id="sec-projects" class="panel-section">
           <div class="section-header">
             <div>
-              <span class="eyebrow">Beginner → Intermediate → Capstone</span>
-              <h2>Structured Project Building</h2>
+              <h2>Project Building</h2>
+              <p class="muted">Track your Beginner, Intermediate, and Capstone builds with clear outcomes.</p>
             </div>
           </div>
           <div class="two-col-asymmetric">
             <div class="cards-stack" id="projects-list"></div>
-            <form class="glass-card form-card" id="project-form">
+            <form class="surface-card form-card" id="project-form">
               <h3>Add Portfolio Project</h3>
               <label>Project Name
-                <input type="text" name="name" placeholder="e.g., Distributed SQL Query Visualizer" required />
+                <input type="text" name="name" placeholder="e.g., Campus Expense Splitter" required />
               </label>
               <label>Level
                 <select name="level">
@@ -390,7 +619,7 @@
               <label>Tech Stack (comma separated)
                 <input type="text" name="stack" value="Python, Java, SQLite, JavaScript" />
               </label>
-              <button type="submit" class="btn-primary">Add to Build Queue</button>
+              <button type="submit" class="btn-primary">Add Project</button>
             </form>
           </div>
         </section>
@@ -399,56 +628,158 @@
         <section id="sec-certifications" class="panel-section">
           <div class="section-header">
             <div>
-              <span class="eyebrow">Industry-Verified Credentials</span>
-              <h2>Certifications Tracker</h2>
+              <h2>Certifications &amp; Semester Plan</h2>
+              <p class="muted">Recruiters value skills and projects first. 5&ndash;8 relevant certificates are plenty; quality beats quantity.</p>
             </div>
           </div>
           <div class="cards-grid-2" id="certifications-grid"></div>
+
+          <div class="surface-card mt-20">
+            <h3>Certificates, Semester by Semester (CSE / General)</h3>
+            <div class="accordion-stack mt-12">
+              <details class="accordion">
+                <summary>Sem 1 &ndash; Sem 2 (Foundations)</summary>
+                <ul class="clean-list">
+                  <li>Python or C basics (freeCodeCamp / NPTEL, free)</li>
+                  <li>Responsive Web Design (freeCodeCamp, free)</li>
+                  <li>Soft skills / English communication (NPTEL, low fee for exam)</li>
+                </ul>
+              </details>
+              <details class="accordion">
+                <summary>Sem 3 &ndash; Sem 4 (Core &amp; DSA)</summary>
+                <ul class="clean-list">
+                  <li>Java or C++ (NPTEL Programming in Java) &amp; Git/GitHub basics</li>
+                  <li>HackerRank SQL (Basic) and Problem Solving (Basic), free</li>
+                  <li>NPTEL Data Structures and Algorithms</li>
+                </ul>
+              </details>
+              <details class="accordion">
+                <summary>Sem 5 &ndash; Sem 6 (Cloud, Track &amp; Internship)</summary>
+                <ul class="clean-list">
+                  <li>Cloud: AWS Cloud Practitioner or Azure AZ-900 (watch for free student vouchers)</li>
+                  <li>Track course: React/Node, ML (Coursera audit), or Linux/Docker</li>
+                  <li>One track certificate (Google Data Analytics / Oracle OCI / Red Hat) + First internship letter</li>
+                </ul>
+              </details>
+              <details class="accordion">
+                <summary>Sem 7 &ndash; Sem 8 (Placement &amp; Final)</summary>
+                <ul class="clean-list">
+                  <li>Infosys Springboard certificates (free) &amp; TCS NQT / company test scorecards</li>
+                  <li>Hackathon or contest participation certificates &amp; Final internship certificate</li>
+                  <li>Optional: GATE or GRE/IELTS scorecard if going for higher studies</li>
+                </ul>
+              </details>
+            </div>
+          </div>
         </section>
 
-        <!-- 12. COMPANIES (SKILLS) -->
+        <!-- 12. COMPANIES & PAY -->
         <section id="sec-companies" class="panel-section">
           <div class="section-header">
             <div>
-              <span class="eyebrow">Role-Based Skill Matrix &amp; CGPA Eligibility</span>
-              <h2>Companies &amp; Required Skills</h2>
+              <h2>Companies, Eligibility &amp; Skills</h2>
+              <p class="muted">Most companies set a cut-off between 60% and 8.0 CGPA and require no active backlogs.</p>
             </div>
           </div>
+
+          <!-- Interactive Eligibility Checker from video -->
+          <div class="surface-card mb-16">
+            <h3>CGPA Needed by Companies</h3>
+            <p class="muted mb-12">Check which recruiter tiers your current CGPA and backlog status unlock.</p>
+            <div class="eligibility-form-row">
+              <label>Your CGPA (10-pt)
+                <input type="number" id="elig-cgpa-input" min="0" max="10" step="0.01" placeholder="e.g. 7.8" />
+              </label>
+              <label>Backlog Status
+                <select id="elig-backlog-select">
+                  <option value="none">No active backlog</option>
+                  <option value="active">Active backlog(s)</option>
+                </select>
+              </label>
+              <button type="button" class="btn-primary" id="check-elig-btn">Check my eligibility</button>
+            </div>
+            <div id="elig-results" class="elig-results mt-12"></div>
+          </div>
+
+          <!-- Recruiter Pay Reference Table from video -->
+          <div class="surface-card mb-16">
+            <h3>Top Recruiters &amp; Fresher Pay (India, approx. &#8377; LPA)</h3>
+            <div class="table-wrap mt-12">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Company / Category</th><th>Start (LPA)</th><th>Notes</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>TCS (Ninja &rarr; Digital &rarr; Prime)</td><td class="mono-num">3.4&ndash;9.0</td><td>NQT score &amp; interview tier</td></tr>
+                  <tr><td>Infosys (System Eng &rarr; DSE &rarr; SP)</td><td class="mono-num">3.6&ndash;9.5</td><td>InfyTQ / HackWithInfy upgrade</td></tr>
+                  <tr><td>Wipro (Elite &rarr; Turbo)</td><td class="mono-num">3.5&ndash;6.5</td><td>Coding &amp; assessment tier</td></tr>
+                  <tr><td>Cognizant (GenC &rarr; GenC Pro &rarr; Next)</td><td class="mono-num">4.0&ndash;6.7</td><td>Skill cluster based</td></tr>
+                  <tr><td>Accenture / Capgemini / Zoho</td><td class="mono-num">4.5&ndash;8.0</td><td>Zoho focuses heavily on coding over CGPA</td></tr>
+                  <tr><td>Amazon, Microsoft, Google, Adobe</td><td class="mono-num">20&ndash;45</td><td>Strong DSA + CS core + projects</td></tr>
+                  <tr><td>Core: L&amp;T, Tata Motors, Bosch, Siemens</td><td class="mono-num">4.0&ndash;12</td><td>Branch fundamentals + internships</td></tr>
+                  <tr><td>PSUs via GATE (ONGC, IOCL, BHEL)</td><td class="mono-num">12&ndash;18+</td><td>Top GATE rank + interview</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           <div class="cards-grid-2" id="companies-grid"></div>
         </section>
 
-        <!-- 13. INTERVIEW LEVELS -->
+        <!-- 13. INTERVIEWS -->
         <section id="sec-interviews" class="panel-section">
           <div class="section-header">
             <div>
-              <span class="eyebrow">4-Stage Selection Pipeline</span>
-              <h2>Interview Levels Breakdown</h2>
+              <h2>Interview Levels &amp; Resume Checklist</h2>
+              <p class="muted">How campus placement rounds typically work from online test to final HR.</p>
             </div>
           </div>
           <div class="cards-grid-2" id="interviews-grid"></div>
+
+          <div class="surface-card mt-20">
+            <h3>Resume Checklist Before Applying</h3>
+            <ul class="clean-list">
+              <li>Keep it to <strong>one page</strong> with clear CGPA, branch, and graduation year.</li>
+              <li>Include <strong>2&ndash;3 solid projects</strong> with live links or GitHub repos and measurable outcomes.</li>
+              <li>List verified internships and relevant certifications &mdash; zero false claims.</li>
+              <li>Be ready to explain every line, trade-off, and bug you solved in your listed projects.</li>
+            </ul>
+          </div>
         </section>
 
         <!-- 14. HIGHER STUDIES -->
         <section id="sec-higher" class="panel-section">
           <div class="section-header">
             <div>
-              <span class="eyebrow">GATE • GRE • CAT • Research</span>
-              <h2>Higher Studies Pathways</h2>
+              <h2>Higher Studies &amp; Career Fixes</h2>
+              <p class="muted">GATE, MS Abroad, MBA, Research/PhD, plus practical fixes for common academic setbacks.</p>
             </div>
           </div>
           <div class="cards-grid-2" id="higher-studies-grid"></div>
+
+          <div class="surface-card mt-20">
+            <h3>Common Complications &amp; Fixes</h3>
+            <ul class="clean-list">
+              <li><strong>Low CGPA (&lt;6):</strong> Build strong practical skills, apply off-campus, target startups, or use GATE/MS with strong GRE &amp; projects.</li>
+              <li><strong>Active backlogs:</strong> Clear them before placement season; most campus drives reject active backlogs outright.</li>
+              <li><strong>Gap years:</strong> Keep an honest, clear reason and show concrete upskilling or internships during that period.</li>
+              <li><strong>Funding for MS abroad:</strong> Look into education loans, merit scholarships, and TA/RA assistantships.</li>
+              <li><strong>Choosing between job and study:</strong> Decide by 6th semester; 1&ndash;2 years of work experience strengthens MBA and MS applications.</li>
+              <li><strong>Branch mismatch:</strong> Non-CS students can move into IT via DSA, full-stack/data projects, and open-source work.</li>
+            </ul>
+          </div>
         </section>
       </main>
     </div>
 
     <footer class="site-footer">
       <div>
-        <strong>&copy; 2026 Vaibhav Krishna S K</strong> &bull; DTI Nexus — Engineering &amp; Career Intelligence Portal. All Rights Reserved.
+        <strong>&copy; 2026 Vaibhav Krishna S K</strong> &middot; DTI Nexus
       </div>
       <div class="footer-meta">
         <span>MIT License</span>
-        <span>&bull;</span>
-        <span>Python Flask &bull; Java 21 &bull; SQLite &bull; MongoDB DocStore</span>
+        <span>&middot;</span>
+        <span>Flask &middot; SQLite &middot; Java 21</span>
       </div>
     </footer>
   </div>
