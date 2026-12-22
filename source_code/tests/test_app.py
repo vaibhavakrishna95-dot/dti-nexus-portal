@@ -43,6 +43,11 @@ class DtiPortalTestCase(unittest.TestCase):
         home = self.client.get("/")
         self.assertEqual(home.status_code, 200)
         self.assertIn(b"DTI Nexus", home.data)
+        # Verify redesigned UI tools and clean theme (no neural-grid canvas)
+        self.assertNotIn(b"tech-bg-canvas", home.data)
+        self.assertIn(b"pct-cgpa-input", home.data)
+        self.assertIn(b"elig-cgpa-input", home.data)
+        self.assertIn(b"quick-interest-select", home.data)
 
         out = self.client.get("/logout")
         self.assertEqual(out.status_code, 302)
