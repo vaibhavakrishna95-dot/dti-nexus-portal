@@ -3,77 +3,88 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sign In — DTI Nexus</title>
+  <title>Sign In — Sapthagiri NPS University Academic Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
 </head>
-<body>
-  <main class="login-shell">
-    <section class="surface-card login-card" aria-label="DTI Nexus Login">
-      <div class="login-header">
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-            </svg>
-          </div>
+<body class="university-login-body">
+  <main class="login-shell univ-login-shell">
+    <section class="univ-login-panel" aria-label="Sapthagiri NPS University Login">
+      <div class="univ-login-aside">
+        <div class="univ-crest-wrap">
+          <svg width="58" height="58" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M32 4L56 14V32C56 46 45 55 32 60C19 55 8 46 8 32V14L32 4Z" fill="#0F2557" stroke="#F59E0B" stroke-width="3"/>
+            <path d="M32 15L47 22L32 29L17 22L32 15Z" fill="#FBBF24"/>
+            <path d="M22 27V37C22 41 26.5 44 32 44C37.5 44 42 41 42 37V27" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
           <div>
-            <h1>DTI Nexus</h1>
-            <p class="subtitle">BE Career Compass &amp; Academic Portal</p>
+            <span class="univ-kicker">Academic &amp; Examination Portal</span>
+            <h1>Sapthagiri NPS University</h1>
           </div>
         </div>
+        <p class="univ-aside-sub">School of Engineering &amp; Technology (SET) &middot; Bengaluru</p>
+        <ul class="univ-aside-highlights">
+          <li><strong>Location:</strong> Chikkasandra, Hesaraghatta Main Road, Bengaluru - 560057</li>
+          <li><strong>Modules:</strong> Courses, Marks, Semester Grade Statements &amp; Career Hub</li>
+          <li><strong>Session:</strong> Academic Year 2025&ndash;26 &amp; Fall 2026&ndash;27</li>
+        </ul>
       </div>
 
-      {% if error %}
-      <div class="login-alert" role="alert">{{ error }}</div>
-      {% endif %}
+      <div class="univ-login-form-box">
+        <div class="login-header">
+          <h2>Student &amp; Faculty Sign In</h2>
+          <p class="subtitle">Access semester courses, marks, and grade statements</p>
+        </div>
 
-      <form class="form-card login-form" method="post" action="{{ url_for('login') }}">
-        <input type="hidden" name="next" value="{{ request.args.get('next', '/') }}" />
+        {% if error %}
+        <div class="login-alert" role="alert">{{ error }}</div>
+        {% endif %}
 
-        <label for="username">Username
-          <input
-            id="username"
-            name="username"
-            type="text"
-            value="{{ username or '' }}"
-            placeholder="Enter username"
-            autocomplete="username"
-            required
-            autofocus
-          />
-        </label>
+        <form class="form-card login-form" method="post" action="{{ url_for('login') }}">
+          <input type="hidden" name="next" value="{{ request.args.get('next', '/') }}" />
 
-        <label for="password">Password
-          <div class="password-wrap">
+          <label for="username">Username
             <input
-              id="password"
-              name="password"
-              type="password"
-              placeholder="Enter password"
-              autocomplete="current-password"
+              id="username"
+              name="username"
+              type="text"
+              value="{{ username or '' }}"
+              placeholder="Enter username"
+              autocomplete="username"
               required
+              autofocus
             />
-            <button type="button" class="password-toggle" id="toggle-password" aria-label="Show password">
-              Show
-            </button>
-          </div>
-        </label>
+          </label>
 
-        <button type="submit" class="btn-primary login-submit">Sign In</button>
-      </form>
+          <label for="password">Password
+            <div class="password-wrap">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Enter password"
+                autocomplete="current-password"
+                required
+              />
+              <button type="button" class="password-toggle" id="toggle-password" aria-label="Show password">
+                Show
+              </button>
+            </div>
+          </label>
 
-      <div class="login-footer">
-        <span>&copy; 2026 Vaibhav Krishna S K</span>
-        <span class="mono-muted">DTI Portal</span>
+          <button type="submit" class="btn-univ-primary login-submit">Sign In to Portal</button>
+        </form>
+
+        <div class="login-footer">
+          <span>Sapthagiri NPS University, Bengaluru</span>
+          <span class="mono-muted">DTI Nexus Portal</span>
+        </div>
       </div>
     </section>
   </main>
 
-  <script src="{{ url_for('static', filename='js/background.js') }}"></script>
   <script>
     const pwdInput = document.getElementById("password");
     const toggleBtn = document.getElementById("toggle-password");

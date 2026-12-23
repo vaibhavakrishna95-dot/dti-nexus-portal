@@ -28,6 +28,7 @@ F = TypeVar("F", bound=Callable[..., Any])
 # Grade Scale & Immutable Domain Models (Dataclasses with slots)
 # ---------------------------------------------------------------------------
 GRADE_POINTS: dict[str, float] = {
+    "S": 10.0,
     "O": 10.0,
     "A+": 9.0,
     "A": 8.0,

@@ -364,8 +364,13 @@ def get_semesters_and_marks_payload() -> dict[str, Any]:
         semesters[sem_name] = enriched
 
     return {
-        "student_profile": catalog["student_profile"],
+        "student_profile": {
+            **catalog["student_profile"],
+            "university": "Sapthagiri NPS University, Bengaluru",
+            "school": "School of Engineering & Technology (SET)",
+        },
         "semesters": semesters,
         "schemes": SCHEME_PRESETS,
         "sem1_benchmark": sem1,
+        "student_statements": sem1.get("student_statements", []),
     }

@@ -1410,3 +1410,270 @@ input[type="range"] { accent-color: var(--accent); }
 .btn-danger-sm:hover {
   border-color: var(--danger);
 }
+
+
+/* Sapthagiri NPS University Header, New Login Theme & Semester Grade Statement */
+.univ-topbar {
+  border-top: 3px solid #f59e0b;
+}
+
+.univ-logo-mark {
+  width: 44px;
+  height: 44px;
+  background: transparent !important;
+  border-radius: 10px;
+}
+
+.university-login-body {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.14), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(30, 58, 138, 0.28), transparent 50%),
+    linear-gradient(135deg, #09132b 0%, #0f172a 55%, #111827 100%);
+}
+
+.univ-login-shell {
+  padding: 28px 16px;
+}
+
+.univ-login-panel {
+  width: 100%;
+  max-width: 860px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  background: #111827;
+}
+
+.univ-login-aside {
+  background: linear-gradient(160deg, #0f2557 0%, #172554 65%, #1e3a8a 100%);
+  color: #f8fafc;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  border-right: 1px solid rgba(245, 158, 11, 0.28);
+}
+
+.univ-crest-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.univ-kicker {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fbbf24;
+  margin-bottom: 4px;
+}
+
+.univ-login-aside h1 {
+  font-size: 1.45rem;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.univ-aside-sub {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+}
+
+.univ-aside-highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #e2e8f0;
+}
+
+.univ-aside-highlights li {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.univ-login-form-box {
+  padding: 32px 28px;
+  background: #161b22;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.univ-login-form-box h2 {
+  font-size: 1.2rem;
+  color: #f8fafc;
+}
+
+.btn-univ-primary {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  color: #ffffff;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-univ-primary:hover {
+  background: linear-gradient(135deg, #1e40af, #1d4ed8);
+}
+
+@media (max-width: 760px) {
+  .univ-login-panel {
+    grid-template-columns: 1fr;
+  }
+  .univ-login-aside {
+    border-right: 0;
+    border-bottom: 1px solid rgba(245, 158, 11, 0.28);
+  }
+}
+
+.courses-tab-pane.hidden {
+  display: none;
+}
+
+/* Official Semester Grade Statement Paper Preview */
+.grade-statement-sheet {
+  overflow-x: auto;
+}
+
+.stmt-paper {
+  min-width: 680px;
+  background: #ffffff;
+  color: #111827;
+  border: 3px double #111827;
+  padding: 20px 24px 24px;
+  border-radius: 4px;
+  font-family: "Times New Roman", Times, Georgia, serif;
+}
+
+.stmt-serial {
+  text-align: right;
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-family: Arial, sans-serif;
+  margin-bottom: 6px;
+}
+
+.stmt-univ-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #0f2557;
+  margin-bottom: 12px;
+}
+
+.stmt-univ-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #0f2557;
+  letter-spacing: 0.03em;
+}
+
+.stmt-univ-sub {
+  font-size: 0.76rem;
+  color: #374151;
+  font-family: Arial, sans-serif;
+}
+
+.stmt-doc-title {
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: underline;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.stmt-meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  margin-bottom: 12px;
+}
+
+.stmt-meta-table td {
+  padding: 2px 6px;
+}
+
+.stmt-meta-table td:first-child {
+  width: 195px;
+  font-weight: 600;
+}
+
+.stmt-meta-table td:nth-child(2) {
+  width: 14px;
+  text-align: center;
+}
+
+.stmt-grades-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.stmt-grades-table th,
+.stmt-grades-table td {
+  border: 1px solid #111827;
+  padding: 6px 8px;
+}
+
+.stmt-grades-table th {
+  background: #f1f5f9;
+  text-align: center;
+  font-weight: 700;
+}
+
+.stmt-center {
+  text-align: center;
+}
+
+.stmt-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  margin-top: -1px;
+}
+
+.stmt-summary-table td {
+  border: 1px solid #111827;
+  padding: 10px 14px;
+  width: 50%;
+}
+
+.stmt-sum-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+
+.stmt-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 22px;
+  font-size: 0.8rem;
+}
+
+.stmt-sign-line {
+  border-top: 1px solid #111827;
+  padding-top: 4px;
+  margin-top: 24px;
+  min-width: 175px;
+  text-align: center;
+  font-weight: 700;
+}

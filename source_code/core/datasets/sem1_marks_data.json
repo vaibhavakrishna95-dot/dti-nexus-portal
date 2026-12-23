@@ -644,5 +644,1627 @@
         "rounded_100": 50
       }
     }
+  ],
+  "student_statements": [
+    {
+      "sl_no": "SNUWS25261420",
+      "name": "VAIBHAVA KRISHNA S K",
+      "enrolment_no": "A866109525019",
+      "school": "School of Engineering & Technology (SET)",
+      "program": "B.Tech. Computer Science Engineering (Data Analytics)",
+      "university": "SAPTHAGIRI NPS UNIVERSITY, BENGALURU",
+      "address": "Chikkasandra, Hesaraghatta Main Road, Bengaluru - 560 057, Karnataka, India.",
+      "semesters": [
+        {
+          "sem_key": "SEM1",
+          "semester_label": "Fall Semester 2025-26 (Semester 1)",
+          "results_declared": "January 2026",
+          "date": "22/01/2026",
+          "courses": [
+            {
+              "code": "CSE1017",
+              "title": "Programming in C and C++",
+              "type": "ETL",
+              "credits": 4,
+              "grade": "A"
+            },
+            {
+              "code": "ECE1001",
+              "title": "Fundamentals of Electrical and Electronics Engineering",
+              "type": "ETL",
+              "credits": 4,
+              "grade": "B"
+            },
+            {
+              "code": "MAT1001",
+              "title": "Linear Algebra and Calculus",
+              "type": "T",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "CHE1001",
+              "title": "Environmental Studies",
+              "type": "T",
+              "credits": 2,
+              "grade": "B"
+            },
+            {
+              "code": "ENG1002",
+              "title": "Communicative English",
+              "type": "L",
+              "credits": 1,
+              "grade": "C"
+            },
+            {
+              "code": "SSK1001",
+              "title": "Soft Skills & Communication",
+              "type": "L",
+              "credits": 1,
+              "grade": "C"
+            },
+            {
+              "code": "FRE1002",
+              "title": "Communicative Foreign Language",
+              "type": "L",
+              "credits": 2,
+              "grade": "B"
+            }
+          ],
+          "credits_registered": 17,
+          "credits_earned": 17,
+          "sgpa": 8.29,
+          "total_credits_registered": 17,
+          "total_credits_earned": 17,
+          "cgpa": 8.29,
+          "earned_points": 141,
+          "total_points": 141
+        },
+        {
+          "sem_key": "SEM2",
+          "semester_label": "Winter Semester 2025-26 (Semester 2)",
+          "results_declared": "August 2026",
+          "date": "19/08/2026",
+          "courses": [
+            {
+              "code": "BIT1002",
+              "title": "Basic Human Nutrition",
+              "type": "T",
+              "credits": 2,
+              "grade": "S"
+            },
+            {
+              "code": "CSE2002",
+              "title": "Web Technology",
+              "type": "ETL",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "ECE2006",
+              "title": "Computer Architecture and Organization",
+              "type": "T",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "ENG1003",
+              "title": "Professional English",
+              "type": "L",
+              "credits": 1,
+              "grade": "C"
+            },
+            {
+              "code": "KAN1005",
+              "title": "Kannada Kali",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "MAT1002",
+              "title": "Differential Equations and Transform Techniques",
+              "type": "T",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "MAT1013",
+              "title": "Statistics and Probability",
+              "type": "ETL",
+              "credits": 3,
+              "grade": "C"
+            },
+            {
+              "code": "PHY1004",
+              "title": "Engineering Physics",
+              "type": "T",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "PSY1001",
+              "title": "Understanding Self for Effectiveness",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "CSE2011",
+              "title": "SCM",
+              "type": "L",
+              "credits": 1,
+              "grade": "C"
+            }
+          ],
+          "credits_registered": 21,
+          "credits_earned": 21,
+          "sgpa": 8.62,
+          "total_credits_registered": 38,
+          "total_credits_earned": 38,
+          "cgpa": 8.47,
+          "earned_points": 181,
+          "total_points": 322
+        }
+      ]
+    },
+    {
+      "sl_no": "SNUWS25261421",
+      "name": "PHYTON",
+      "enrolment_no": "SNU25CS102",
+      "school": "School of Engineering & Technology (SET)",
+      "program": "B.Tech. Computer Science Engineering (Data Analytics)",
+      "university": "SAPTHAGIRI NPS UNIVERSITY, BENGALURU",
+      "address": "Chikkasandra, Hesaraghatta Main Road, Bengaluru - 560 057, Karnataka, India.",
+      "semesters": [
+        {
+          "sem_key": "SEM1",
+          "semester_label": "Fall Semester 2025-26 (Semester 1)",
+          "results_declared": "January 2026",
+          "date": "22/01/2026",
+          "courses": [
+            {
+              "code": "CSE1017",
+              "title": "Programming in C and C++",
+              "type": "ETL",
+              "credits": 4,
+              "grade": "A"
+            },
+            {
+              "code": "ECE1001",
+              "title": "Fundamentals of Electrical and Electronics Engineering",
+              "type": "ETL",
+              "credits": 4,
+              "grade": "A"
+            },
+            {
+              "code": "MAT1001",
+              "title": "Linear Algebra and Calculus",
+              "type": "T",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "CHE1001",
+              "title": "Environmental Studies",
+              "type": "T",
+              "credits": 2,
+              "grade": "A"
+            },
+            {
+              "code": "ENG1002",
+              "title": "Communicative English",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "SSK1001",
+              "title": "Soft Skills & Communication",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "FRE1002",
+              "title": "Communicative Foreign Language",
+              "type": "L",
+              "credits": 2,
+              "grade": "A"
+            }
+          ],
+          "credits_registered": 17,
+          "credits_earned": 17,
+          "sgpa": 9.0,
+          "total_credits_registered": 17,
+          "total_credits_earned": 17,
+          "cgpa": 9.0,
+          "earned_points": 153,
+          "total_points": 153
+        },
+        {
+          "sem_key": "SEM2",
+          "semester_label": "Winter Semester 2025-26 (Semester 2)",
+          "results_declared": "August 2026",
+          "date": "19/08/2026",
+          "courses": [
+            {
+              "code": "BIT1002",
+              "title": "Basic Human Nutrition",
+              "type": "T",
+              "credits": 2,
+              "grade": "A"
+            },
+            {
+              "code": "CSE2002",
+              "title": "Web Technology",
+              "type": "ETL",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "ECE2006",
+              "title": "Computer Architecture and Organization",
+              "type": "T",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "ENG1003",
+              "title": "Professional English",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "KAN1005",
+              "title": "Kannada Kali",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "MAT1002",
+              "title": "Differential Equations and Transform Techniques",
+              "type": "T",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "MAT1013",
+              "title": "Statistics and Probability",
+              "type": "ETL",
+              "credits": 3,
+              "grade": "B"
+            },
+            {
+              "code": "PHY1004",
+              "title": "Engineering Physics",
+              "type": "T",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "PSY1001",
+              "title": "Understanding Self for Effectiveness",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "CSE2011",
+              "title": "SCM",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            }
+          ],
+          "credits_registered": 21,
+          "credits_earned": 21,
+          "sgpa": 8.86,
+          "total_credits_registered": 38,
+          "total_credits_earned": 38,
+          "cgpa": 8.92,
+          "earned_points": 186,
+          "total_points": 339
+        }
+      ]
+    },
+    {
+      "sl_no": "SNUWS25261422",
+      "name": "MOON",
+      "enrolment_no": "SNU25CS103",
+      "school": "School of Engineering & Technology (SET)",
+      "program": "B.Tech. Computer Science Engineering (Data Analytics)",
+      "university": "SAPTHAGIRI NPS UNIVERSITY, BENGALURU",
+      "address": "Chikkasandra, Hesaraghatta Main Road, Bengaluru - 560 057, Karnataka, India.",
+      "semesters": [
+        {
+          "sem_key": "SEM1",
+          "semester_label": "Fall Semester 2025-26 (Semester 1)",
+          "results_declared": "January 2026",
+          "date": "22/01/2026",
+          "courses": [
+            {
+              "code": "CSE1017",
+              "title": "Programming in C and C++",
+              "type": "ETL",
+              "credits": 4,
+              "grade": "A"
+            },
+            {
+              "code": "ECE1001",
+              "title": "Fundamentals of Electrical and Electronics Engineering",
+              "type": "ETL",
+              "credits": 4,
+              "grade": "B"
+            },
+            {
+              "code": "MAT1001",
+              "title": "Linear Algebra and Calculus",
+              "type": "T",
+              "credits": 3,
+              "grade": "B"
+            },
+            {
+              "code": "CHE1001",
+              "title": "Environmental Studies",
+              "type": "T",
+              "credits": 2,
+              "grade": "A"
+            },
+            {
+              "code": "ENG1002",
+              "title": "Communicative English",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "SSK1001",
+              "title": "Soft Skills & Communication",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "FRE1002",
+              "title": "Communicative Foreign Language",
+              "type": "L",
+              "credits": 2,
+              "grade": "B"
+            }
+          ],
+          "credits_registered": 17,
+          "credits_earned": 17,
+          "sgpa": 8.47,
+          "total_credits_registered": 17,
+          "total_credits_earned": 17,
+          "cgpa": 8.47,
+          "earned_points": 144,
+          "total_points": 144
+        },
+        {
+          "sem_key": "SEM2",
+          "semester_label": "Winter Semester 2025-26 (Semester 2)",
+          "results_declared": "August 2026",
+          "date": "19/08/2026",
+          "courses": [
+            {
+              "code": "BIT1002",
+              "title": "Basic Human Nutrition",
+              "type": "T",
+              "credits": 2,
+              "grade": "A"
+            },
+            {
+              "code": "CSE2002",
+              "title": "Web Technology",
+              "type": "ETL",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "ECE2006",
+              "title": "Computer Architecture and Organization",
+              "type": "T",
+              "credits": 3,
+              "grade": "B"
+            },
+            {
+              "code": "ENG1003",
+              "title": "Professional English",
+              "type": "L",
+              "credits": 1,
+              "grade": "B"
+            },
+            {
+              "code": "KAN1005",
+              "title": "Kannada Kali",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "MAT1002",
+              "title": "Differential Equations and Transform Techniques",
+              "type": "T",
+              "credits": 3,
+              "grade": "B"
+            },
+            {
+              "code": "MAT1013",
+              "title": "Statistics and Probability",
+              "type": "ETL",
+              "credits": 3,
+              "grade": "B"
+            },
+            {
+              "code": "PHY1004",
+              "title": "Engineering Physics",
+              "type": "T",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "PSY1001",
+              "title": "Understanding Self for Effectiveness",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "CSE2011",
+              "title": "SCM",
+              "type": "L",
+              "credits": 1,
+              "grade": "B"
+            }
+          ],
+          "credits_registered": 21,
+          "credits_earned": 21,
+          "sgpa": 8.48,
+          "total_credits_registered": 38,
+          "total_credits_earned": 38,
+          "cgpa": 8.47,
+          "earned_points": 178,
+          "total_points": 322
+        }
+      ]
+    },
+    {
+      "sl_no": "SNUWS25261423",
+      "name": "TULASI",
+      "enrolment_no": "SNU25CS104",
+      "school": "School of Engineering & Technology (SET)",
+      "program": "B.Tech. Computer Science Engineering (Data Analytics)",
+      "university": "SAPTHAGIRI NPS UNIVERSITY, BENGALURU",
+      "address": "Chikkasandra, Hesaraghatta Main Road, Bengaluru - 560 057, Karnataka, India.",
+      "semesters": [
+        {
+          "sem_key": "SEM1",
+          "semester_label": "Fall Semester 2025-26 (Semester 1)",
+          "results_declared": "January 2026",
+          "date": "22/01/2026",
+          "courses": [
+            {
+              "code": "CSE1017",
+              "title": "Programming in C and C++",
+              "type": "ETL",
+              "credits": 4,
+              "grade": "A"
+            },
+            {
+              "code": "ECE1001",
+              "title": "Fundamentals of Electrical and Electronics Engineering",
+              "type": "ETL",
+              "credits": 4,
+              "grade": "C"
+            },
+            {
+              "code": "MAT1001",
+              "title": "Linear Algebra and Calculus",
+              "type": "T",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "CHE1001",
+              "title": "Environmental Studies",
+              "type": "T",
+              "credits": 2,
+              "grade": "A"
+            },
+            {
+              "code": "ENG1002",
+              "title": "Communicative English",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "SSK1001",
+              "title": "Soft Skills & Communication",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "FRE1002",
+              "title": "Communicative Foreign Language",
+              "type": "L",
+              "credits": 2,
+              "grade": "B"
+            }
+          ],
+          "credits_registered": 17,
+          "credits_earned": 17,
+          "sgpa": 8.41,
+          "total_credits_registered": 17,
+          "total_credits_earned": 17,
+          "cgpa": 8.41,
+          "earned_points": 143,
+          "total_points": 143
+        },
+        {
+          "sem_key": "SEM2",
+          "semester_label": "Winter Semester 2025-26 (Semester 2)",
+          "results_declared": "August 2026",
+          "date": "19/08/2026",
+          "courses": [
+            {
+              "code": "BIT1002",
+              "title": "Basic Human Nutrition",
+              "type": "T",
+              "credits": 2,
+              "grade": "A"
+            },
+            {
+              "code": "CSE2002",
+              "title": "Web Technology",
+              "type": "ETL",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "ECE2006",
+              "title": "Computer Architecture and Organization",
+              "type": "T",
+              "credits": 3,
+              "grade": "C"
+            },
+            {
+              "code": "ENG1003",
+              "title": "Professional English",
+              "type": "L",
+              "credits": 1,
+              "grade": "B"
+            },
+            {
+              "code": "KAN1005",
+              "title": "Kannada Kali",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "MAT1002",
+              "title": "Differential Equations and Transform Techniques",
+              "type": "T",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "MAT1013",
+              "title": "Statistics and Probability",
+              "type": "ETL",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "PHY1004",
+              "title": "Engineering Physics",
+              "type": "T",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "PSY1001",
+              "title": "Understanding Self for Effectiveness",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "CSE2011",
+              "title": "SCM",
+              "type": "L",
+              "credits": 1,
+              "grade": "B"
+            }
+          ],
+          "credits_registered": 21,
+          "credits_earned": 21,
+          "sgpa": 8.62,
+          "total_credits_registered": 38,
+          "total_credits_earned": 38,
+          "cgpa": 8.53,
+          "earned_points": 181,
+          "total_points": 324
+        }
+      ]
+    },
+    {
+      "sl_no": "SNUWS25261424",
+      "name": "ROHAN",
+      "enrolment_no": "SNU25CS105",
+      "school": "School of Engineering & Technology (SET)",
+      "program": "B.Tech. Computer Science Engineering (Data Analytics)",
+      "university": "SAPTHAGIRI NPS UNIVERSITY, BENGALURU",
+      "address": "Chikkasandra, Hesaraghatta Main Road, Bengaluru - 560 057, Karnataka, India.",
+      "semesters": [
+        {
+          "sem_key": "SEM1",
+          "semester_label": "Fall Semester 2025-26 (Semester 1)",
+          "results_declared": "January 2026",
+          "date": "22/01/2026",
+          "courses": [
+            {
+              "code": "CSE1017",
+              "title": "Programming in C and C++",
+              "type": "ETL",
+              "credits": 4,
+              "grade": "B"
+            },
+            {
+              "code": "ECE1001",
+              "title": "Fundamentals of Electrical and Electronics Engineering",
+              "type": "ETL",
+              "credits": 4,
+              "grade": "F"
+            },
+            {
+              "code": "MAT1001",
+              "title": "Linear Algebra and Calculus",
+              "type": "T",
+              "credits": 3,
+              "grade": "C"
+            },
+            {
+              "code": "CHE1001",
+              "title": "Environmental Studies",
+              "type": "T",
+              "credits": 2,
+              "grade": "C"
+            },
+            {
+              "code": "ENG1002",
+              "title": "Communicative English",
+              "type": "L",
+              "credits": 1,
+              "grade": "C"
+            },
+            {
+              "code": "SSK1001",
+              "title": "Soft Skills & Communication",
+              "type": "L",
+              "credits": 1,
+              "grade": "C"
+            },
+            {
+              "code": "FRE1002",
+              "title": "Communicative Foreign Language",
+              "type": "L",
+              "credits": 2,
+              "grade": "D"
+            }
+          ],
+          "credits_registered": 17,
+          "credits_earned": 13,
+          "sgpa": 5.47,
+          "total_credits_registered": 17,
+          "total_credits_earned": 13,
+          "cgpa": 5.47,
+          "earned_points": 93,
+          "total_points": 93
+        },
+        {
+          "sem_key": "SEM2",
+          "semester_label": "Winter Semester 2025-26 (Semester 2)",
+          "results_declared": "August 2026",
+          "date": "19/08/2026",
+          "courses": [
+            {
+              "code": "BIT1002",
+              "title": "Basic Human Nutrition",
+              "type": "T",
+              "credits": 2,
+              "grade": "C"
+            },
+            {
+              "code": "CSE2002",
+              "title": "Web Technology",
+              "type": "ETL",
+              "credits": 3,
+              "grade": "B"
+            },
+            {
+              "code": "ECE2006",
+              "title": "Computer Architecture and Organization",
+              "type": "T",
+              "credits": 3,
+              "grade": "F"
+            },
+            {
+              "code": "ENG1003",
+              "title": "Professional English",
+              "type": "L",
+              "credits": 1,
+              "grade": "D"
+            },
+            {
+              "code": "KAN1005",
+              "title": "Kannada Kali",
+              "type": "L",
+              "credits": 1,
+              "grade": "C"
+            },
+            {
+              "code": "MAT1002",
+              "title": "Differential Equations and Transform Techniques",
+              "type": "T",
+              "credits": 3,
+              "grade": "C"
+            },
+            {
+              "code": "MAT1013",
+              "title": "Statistics and Probability",
+              "type": "ETL",
+              "credits": 3,
+              "grade": "D"
+            },
+            {
+              "code": "PHY1004",
+              "title": "Engineering Physics",
+              "type": "T",
+              "credits": 3,
+              "grade": "C"
+            },
+            {
+              "code": "PSY1001",
+              "title": "Understanding Self for Effectiveness",
+              "type": "L",
+              "credits": 1,
+              "grade": "C"
+            },
+            {
+              "code": "CSE2011",
+              "title": "SCM",
+              "type": "L",
+              "credits": 1,
+              "grade": "B"
+            }
+          ],
+          "credits_registered": 21,
+          "credits_earned": 18,
+          "sgpa": 6.0,
+          "total_credits_registered": 38,
+          "total_credits_earned": 35,
+          "cgpa": 5.76,
+          "earned_points": 126,
+          "total_points": 219
+        }
+      ]
+    },
+    {
+      "sl_no": "SNUWS25261425",
+      "name": "R .L",
+      "enrolment_no": "SNU25CS106",
+      "school": "School of Engineering & Technology (SET)",
+      "program": "B.Tech. Computer Science Engineering (Data Analytics)",
+      "university": "SAPTHAGIRI NPS UNIVERSITY, BENGALURU",
+      "address": "Chikkasandra, Hesaraghatta Main Road, Bengaluru - 560 057, Karnataka, India.",
+      "semesters": [
+        {
+          "sem_key": "SEM1",
+          "semester_label": "Fall Semester 2025-26 (Semester 1)",
+          "results_declared": "January 2026",
+          "date": "22/01/2026",
+          "courses": [
+            {
+              "code": "CSE1017",
+              "title": "Programming in C and C++",
+              "type": "ETL",
+              "credits": 4,
+              "grade": "B"
+            },
+            {
+              "code": "ECE1001",
+              "title": "Fundamentals of Electrical and Electronics Engineering",
+              "type": "ETL",
+              "credits": 4,
+              "grade": "F"
+            },
+            {
+              "code": "MAT1001",
+              "title": "Linear Algebra and Calculus",
+              "type": "T",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "CHE1001",
+              "title": "Environmental Studies",
+              "type": "T",
+              "credits": 2,
+              "grade": "B"
+            },
+            {
+              "code": "ENG1002",
+              "title": "Communicative English",
+              "type": "L",
+              "credits": 1,
+              "grade": "B"
+            },
+            {
+              "code": "SSK1001",
+              "title": "Soft Skills & Communication",
+              "type": "L",
+              "credits": 1,
+              "grade": "B"
+            },
+            {
+              "code": "FRE1002",
+              "title": "Communicative Foreign Language",
+              "type": "L",
+              "credits": 2,
+              "grade": "B"
+            }
+          ],
+          "credits_registered": 17,
+          "credits_earned": 13,
+          "sgpa": 6.29,
+          "total_credits_registered": 17,
+          "total_credits_earned": 13,
+          "cgpa": 6.29,
+          "earned_points": 107,
+          "total_points": 107
+        },
+        {
+          "sem_key": "SEM2",
+          "semester_label": "Winter Semester 2025-26 (Semester 2)",
+          "results_declared": "August 2026",
+          "date": "19/08/2026",
+          "courses": [
+            {
+              "code": "BIT1002",
+              "title": "Basic Human Nutrition",
+              "type": "T",
+              "credits": 2,
+              "grade": "B"
+            },
+            {
+              "code": "CSE2002",
+              "title": "Web Technology",
+              "type": "ETL",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "ECE2006",
+              "title": "Computer Architecture and Organization",
+              "type": "T",
+              "credits": 3,
+              "grade": "F"
+            },
+            {
+              "code": "ENG1003",
+              "title": "Professional English",
+              "type": "L",
+              "credits": 1,
+              "grade": "B"
+            },
+            {
+              "code": "KAN1005",
+              "title": "Kannada Kali",
+              "type": "L",
+              "credits": 1,
+              "grade": "B"
+            },
+            {
+              "code": "MAT1002",
+              "title": "Differential Equations and Transform Techniques",
+              "type": "T",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "MAT1013",
+              "title": "Statistics and Probability",
+              "type": "ETL",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "PHY1004",
+              "title": "Engineering Physics",
+              "type": "T",
+              "credits": 3,
+              "grade": "B"
+            },
+            {
+              "code": "PSY1001",
+              "title": "Understanding Self for Effectiveness",
+              "type": "L",
+              "credits": 1,
+              "grade": "B"
+            },
+            {
+              "code": "CSE2011",
+              "title": "SCM",
+              "type": "L",
+              "credits": 1,
+              "grade": "B"
+            }
+          ],
+          "credits_registered": 21,
+          "credits_earned": 18,
+          "sgpa": 7.29,
+          "total_credits_registered": 38,
+          "total_credits_earned": 35,
+          "cgpa": 6.84,
+          "earned_points": 153,
+          "total_points": 260
+        }
+      ]
+    },
+    {
+      "sl_no": "SNUWS25261426",
+      "name": "PRANAV",
+      "enrolment_no": "SNU25CS107",
+      "school": "School of Engineering & Technology (SET)",
+      "program": "B.Tech. Computer Science Engineering (Data Analytics)",
+      "university": "SAPTHAGIRI NPS UNIVERSITY, BENGALURU",
+      "address": "Chikkasandra, Hesaraghatta Main Road, Bengaluru - 560 057, Karnataka, India.",
+      "semesters": [
+        {
+          "sem_key": "SEM1",
+          "semester_label": "Fall Semester 2025-26 (Semester 1)",
+          "results_declared": "January 2026",
+          "date": "22/01/2026",
+          "courses": [
+            {
+              "code": "CSE1017",
+              "title": "Programming in C and C++",
+              "type": "ETL",
+              "credits": 4,
+              "grade": "B"
+            },
+            {
+              "code": "ECE1001",
+              "title": "Fundamentals of Electrical and Electronics Engineering",
+              "type": "ETL",
+              "credits": 4,
+              "grade": "A"
+            },
+            {
+              "code": "MAT1001",
+              "title": "Linear Algebra and Calculus",
+              "type": "T",
+              "credits": 3,
+              "grade": "B"
+            },
+            {
+              "code": "CHE1001",
+              "title": "Environmental Studies",
+              "type": "T",
+              "credits": 2,
+              "grade": "A"
+            },
+            {
+              "code": "ENG1002",
+              "title": "Communicative English",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "SSK1001",
+              "title": "Soft Skills & Communication",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "FRE1002",
+              "title": "Communicative Foreign Language",
+              "type": "L",
+              "credits": 2,
+              "grade": "B"
+            }
+          ],
+          "credits_registered": 17,
+          "credits_earned": 17,
+          "sgpa": 8.47,
+          "total_credits_registered": 17,
+          "total_credits_earned": 17,
+          "cgpa": 8.47,
+          "earned_points": 144,
+          "total_points": 144
+        },
+        {
+          "sem_key": "SEM2",
+          "semester_label": "Winter Semester 2025-26 (Semester 2)",
+          "results_declared": "August 2026",
+          "date": "19/08/2026",
+          "courses": [
+            {
+              "code": "BIT1002",
+              "title": "Basic Human Nutrition",
+              "type": "T",
+              "credits": 2,
+              "grade": "A"
+            },
+            {
+              "code": "CSE2002",
+              "title": "Web Technology",
+              "type": "ETL",
+              "credits": 3,
+              "grade": "B"
+            },
+            {
+              "code": "ECE2006",
+              "title": "Computer Architecture and Organization",
+              "type": "T",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "ENG1003",
+              "title": "Professional English",
+              "type": "L",
+              "credits": 1,
+              "grade": "B"
+            },
+            {
+              "code": "KAN1005",
+              "title": "Kannada Kali",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "MAT1002",
+              "title": "Differential Equations and Transform Techniques",
+              "type": "T",
+              "credits": 3,
+              "grade": "B"
+            },
+            {
+              "code": "MAT1013",
+              "title": "Statistics and Probability",
+              "type": "ETL",
+              "credits": 3,
+              "grade": "B"
+            },
+            {
+              "code": "PHY1004",
+              "title": "Engineering Physics",
+              "type": "T",
+              "credits": 3,
+              "grade": "B"
+            },
+            {
+              "code": "PSY1001",
+              "title": "Understanding Self for Effectiveness",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "CSE2011",
+              "title": "SCM",
+              "type": "L",
+              "credits": 1,
+              "grade": "B"
+            }
+          ],
+          "credits_registered": 21,
+          "credits_earned": 21,
+          "sgpa": 8.33,
+          "total_credits_registered": 38,
+          "total_credits_earned": 38,
+          "cgpa": 8.39,
+          "earned_points": 175,
+          "total_points": 319
+        }
+      ]
+    },
+    {
+      "sl_no": "SNUWS25261427",
+      "name": "IRON",
+      "enrolment_no": "SNU25CS108",
+      "school": "School of Engineering & Technology (SET)",
+      "program": "B.Tech. Computer Science Engineering (Data Analytics)",
+      "university": "SAPTHAGIRI NPS UNIVERSITY, BENGALURU",
+      "address": "Chikkasandra, Hesaraghatta Main Road, Bengaluru - 560 057, Karnataka, India.",
+      "semesters": [
+        {
+          "sem_key": "SEM1",
+          "semester_label": "Fall Semester 2025-26 (Semester 1)",
+          "results_declared": "January 2026",
+          "date": "22/01/2026",
+          "courses": [
+            {
+              "code": "CSE1017",
+              "title": "Programming in C and C++",
+              "type": "ETL",
+              "credits": 4,
+              "grade": "B"
+            },
+            {
+              "code": "ECE1001",
+              "title": "Fundamentals of Electrical and Electronics Engineering",
+              "type": "ETL",
+              "credits": 4,
+              "grade": "B"
+            },
+            {
+              "code": "MAT1001",
+              "title": "Linear Algebra and Calculus",
+              "type": "T",
+              "credits": 3,
+              "grade": "B"
+            },
+            {
+              "code": "CHE1001",
+              "title": "Environmental Studies",
+              "type": "T",
+              "credits": 2,
+              "grade": "A"
+            },
+            {
+              "code": "ENG1002",
+              "title": "Communicative English",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "SSK1001",
+              "title": "Soft Skills & Communication",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "FRE1002",
+              "title": "Communicative Foreign Language",
+              "type": "L",
+              "credits": 2,
+              "grade": "B"
+            }
+          ],
+          "credits_registered": 17,
+          "credits_earned": 17,
+          "sgpa": 8.24,
+          "total_credits_registered": 17,
+          "total_credits_earned": 17,
+          "cgpa": 8.24,
+          "earned_points": 140,
+          "total_points": 140
+        },
+        {
+          "sem_key": "SEM2",
+          "semester_label": "Winter Semester 2025-26 (Semester 2)",
+          "results_declared": "August 2026",
+          "date": "19/08/2026",
+          "courses": [
+            {
+              "code": "BIT1002",
+              "title": "Basic Human Nutrition",
+              "type": "T",
+              "credits": 2,
+              "grade": "A"
+            },
+            {
+              "code": "CSE2002",
+              "title": "Web Technology",
+              "type": "ETL",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "ECE2006",
+              "title": "Computer Architecture and Organization",
+              "type": "T",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "ENG1003",
+              "title": "Professional English",
+              "type": "L",
+              "credits": 1,
+              "grade": "B"
+            },
+            {
+              "code": "KAN1005",
+              "title": "Kannada Kali",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "MAT1002",
+              "title": "Differential Equations and Transform Techniques",
+              "type": "T",
+              "credits": 3,
+              "grade": "B"
+            },
+            {
+              "code": "MAT1013",
+              "title": "Statistics and Probability",
+              "type": "ETL",
+              "credits": 3,
+              "grade": "B"
+            },
+            {
+              "code": "PHY1004",
+              "title": "Engineering Physics",
+              "type": "T",
+              "credits": 3,
+              "grade": "A"
+            },
+            {
+              "code": "PSY1001",
+              "title": "Understanding Self for Effectiveness",
+              "type": "L",
+              "credits": 1,
+              "grade": "A"
+            },
+            {
+              "code": "CSE2011",
+              "title": "SCM",
+              "type": "L",
+              "credits": 1,
+              "grade": "B"
+            }
+          ],
+          "credits_registered": 21,
+          "credits_earned": 21,
+          "sgpa": 8.62,
+          "total_credits_registered": 38,
+          "total_credits_earned": 38,
+          "cgpa": 8.45,
+          "earned_points": 181,
+          "total_points": 321
+        }
+      ]
+    },
+    {
+      "sl_no": "SNUWS25261428",
+      "name": "KITTEN",
+      "enrolment_no": "SNU25CS109",
+      "school": "School of Engineering & Technology (SET)",
+      "program": "B.Tech. Computer Science Engineering (Data Analytics)",
+      "university": "SAPTHAGIRI NPS UNIVERSITY, BENGALURU",
+      "address": "Chikkasandra, Hesaraghatta Main Road, Bengaluru - 560 057, Karnataka, India.",
+      "semesters": [
+        {
+          "sem_key": "SEM1",
+          "semester_label": "Fall Semester 2025-26 (Semester 1)",
+          "results_declared": "January 2026",
+          "date": "22/01/2026",
+          "courses": [
+            {
+              "code": "CSE1017",
+              "title": "Programming in C and C++",
+              "type": "ETL",
+              "credits": 4,
+              "grade": "B"
+            },
+            {
+              "code": "ECE1001",
+              "title": "Fundamentals of Electrical and Electronics Engineering",
+              "type": "ETL",
+              "credits": 4,
+              "grade": "F"
+            },
+            {
+              "code": "MAT1001",
+              "title": "Linear Algebra and Calculus",
+              "type": "T",
+              "credits": 3,
+              "grade": "D"
+            },
+            {
+              "code": "CHE1001",
+              "title": "Environmental Studies",
+              "type": "T",
+              "credits": 2,
+              "grade": "C"
+            },
+            {
+              "code": "ENG1002",
+              "title": "Communicative English",
+              "type": "L",
+              "credits": 1,
+              "grade": "C"
+            },
+            {
+              "code": "SSK1001",
+              "title": "Soft Skills & Communication",
+              "type": "L",
+              "credits": 1,
+              "grade": "C"
+            },
+            {
+              "code": "FRE1002",
+              "title": "Communicative Foreign Language",
+              "type": "L",
+              "credits": 2,
+              "grade": "D"
+            }
+          ],
+          "credits_registered": 17,
+          "credits_earned": 13,
+          "sgpa": 5.29,
+          "total_credits_registered": 17,
+          "total_credits_earned": 13,
+          "cgpa": 5.29,
+          "earned_points": 90,
+          "total_points": 90
+        },
+        {
+          "sem_key": "SEM2",
+          "semester_label": "Winter Semester 2025-26 (Semester 2)",
+          "results_declared": "August 2026",
+          "date": "19/08/2026",
+          "courses": [
+            {
+              "code": "BIT1002",
+              "title": "Basic Human Nutrition",
+              "type": "T",
+              "credits": 2,
+              "grade": "C"
+            },
+            {
+              "code": "CSE2002",
+              "title": "Web Technology",
+              "type": "ETL",
+              "credits": 3,
+              "grade": "B"
+            },
+            {
+              "code": "ECE2006",
+              "title": "Computer Architecture and Organization",
+              "type": "T",
+              "credits": 3,
+              "grade": "F"
+            },
+            {
+              "code": "ENG1003",
+              "title": "Professional English",
+              "type": "L",
+              "credits": 1,
+              "grade": "D"
+            },
+            {
+              "code": "KAN1005",
+              "title": "Kannada Kali",
+              "type": "L",
+              "credits": 1,
+              "grade": "C"
+            },
+            {
+              "code": "MAT1002",
+              "title": "Differential Equations and Transform Techniques",
+              "type": "T",
+              "credits": 3,
+              "grade": "D"
+            },
+            {
+              "code": "MAT1013",
+              "title": "Statistics and Probability",
+              "type": "ETL",
+              "credits": 3,
+              "grade": "F"
+            },
+            {
+              "code": "PHY1004",
+              "title": "Engineering Physics",
+              "type": "T",
+              "credits": 3,
+              "grade": "B"
+            },
+            {
+              "code": "PSY1001",
+              "title": "Understanding Self for Effectiveness",
+              "type": "L",
+              "credits": 1,
+              "grade": "C"
+            },
+            {
+              "code": "CSE2011",
+              "title": "SCM",
+              "type": "L",
+              "credits": 1,
+              "grade": "C"
+            }
+          ],
+          "credits_registered": 21,
+          "credits_earned": 15,
+          "sgpa": 5.1,
+          "total_credits_registered": 38,
+          "total_credits_earned": 32,
+          "cgpa": 5.18,
+          "earned_points": 107,
+          "total_points": 197
+        }
+      ]
+    },
+    {
+      "sl_no": "SNUWS25261429",
+      "name": "PANDA",
+      "enrolment_no": "SNU25CS110",
+      "school": "School of Engineering & Technology (SET)",
+      "program": "B.Tech. Computer Science Engineering (Data Analytics)",
+      "university": "SAPTHAGIRI NPS UNIVERSITY, BENGALURU",
+      "address": "Chikkasandra, Hesaraghatta Main Road, Bengaluru - 560 057, Karnataka, India.",
+      "semesters": [
+        {
+          "sem_key": "SEM1",
+          "semester_label": "Fall Semester 2025-26 (Semester 1)",
+          "results_declared": "January 2026",
+          "date": "22/01/2026",
+          "courses": [
+            {
+              "code": "CSE1017",
+              "title": "Programming in C and C++",
+              "type": "ETL",
+              "credits": 4,
+              "grade": "B"
+            },
+            {
+              "code": "ECE1001",
+              "title": "Fundamentals of Electrical and Electronics Engineering",
+              "type": "ETL",
+              "credits": 4,
+              "grade": "F"
+            },
+            {
+              "code": "MAT1001",
+              "title": "Linear Algebra and Calculus",
+              "type": "T",
+              "credits": 3,
+              "grade": "C"
+            },
+            {
+              "code": "CHE1001",
+              "title": "Environmental Studies",
+              "type": "T",
+              "credits": 2,
+              "grade": "C"
+            },
+            {
+              "code": "ENG1002",
+              "title": "Communicative English",
+              "type": "L",
+              "credits": 1,
+              "grade": "C"
+            },
+            {
+              "code": "SSK1001",
+              "title": "Soft Skills & Communication",
+              "type": "L",
+              "credits": 1,
+              "grade": "C"
+            },
+            {
+              "code": "FRE1002",
+              "title": "Communicative Foreign Language",
+              "type": "L",
+              "credits": 2,
+              "grade": "C"
+            }
+          ],
+          "credits_registered": 17,
+          "credits_earned": 13,
+          "sgpa": 5.59,
+          "total_credits_registered": 17,
+          "total_credits_earned": 13,
+          "cgpa": 5.59,
+          "earned_points": 95,
+          "total_points": 95
+        },
+        {
+          "sem_key": "SEM2",
+          "semester_label": "Winter Semester 2025-26 (Semester 2)",
+          "results_declared": "August 2026",
+          "date": "19/08/2026",
+          "courses": [
+            {
+              "code": "BIT1002",
+              "title": "Basic Human Nutrition",
+              "type": "T",
+              "credits": 2,
+              "grade": "C"
+            },
+            {
+              "code": "CSE2002",
+              "title": "Web Technology",
+              "type": "ETL",
+              "credits": 3,
+              "grade": "B"
+            },
+            {
+              "code": "ECE2006",
+              "title": "Computer Architecture and Organization",
+              "type": "T",
+              "credits": 3,
+              "grade": "F"
+            },
+            {
+              "code": "ENG1003",
+              "title": "Professional English",
+              "type": "L",
+              "credits": 1,
+              "grade": "C"
+            },
+            {
+              "code": "KAN1005",
+              "title": "Kannada Kali",
+              "type": "L",
+              "credits": 1,
+              "grade": "C"
+            },
+            {
+              "code": "MAT1002",
+              "title": "Differential Equations and Transform Techniques",
+              "type": "T",
+              "credits": 3,
+              "grade": "B"
+            },
+            {
+              "code": "MAT1013",
+              "title": "Statistics and Probability",
+              "type": "ETL",
+              "credits": 3,
+              "grade": "C"
+            },
+            {
+              "code": "PHY1004",
+              "title": "Engineering Physics",
+              "type": "T",
+              "credits": 3,
+              "grade": "C"
+            },
+            {
+              "code": "PSY1001",
+              "title": "Understanding Self for Effectiveness",
+              "type": "L",
+              "credits": 1,
+              "grade": "C"
+            },
+            {
+              "code": "CSE2011",
+              "title": "SCM",
+              "type": "L",
+              "credits": 1,
+              "grade": "C"
+            }
+          ],
+          "credits_registered": 21,
+          "credits_earned": 18,
+          "sgpa": 6.29,
+          "total_credits_registered": 38,
+          "total_credits_earned": 35,
+          "cgpa": 5.97,
+          "earned_points": 132,
+          "total_points": 227
+        }
+      ]
+    }
   ]
 }

@@ -182,8 +182,23 @@ class DtiPortalTestCase(unittest.TestCase):
 
         home = self.client.get("/")
         self.assertEqual(home.status_code, 200)
+        self.assertIn(b"Sapthagiri NPS University", home.data)
+        self.assertIn(b"sec-courses", home.data)
         self.assertIn(b"sec-marks", home.data)
-        self.assertIn(b"How CGPA &amp; Grades Are Calculated", home.data)
+        self.assertIn(b"grade-statement-sheet", home.data)
+        self.assertNotIn(b"How CGPA &amp; Grades Are Calculated", home.data)
+
+        # 0. Semester Grade Statements for all 10 students & per-semester download
+        stmts = self.client.get("/api/statements").get_json()
+        self.assertTrue(stmts["ok"])
+        self.assertEqual(len(stmts["statements"]), 10)
+        vaib = stmts["statements"][0]
+        self.assertEqual(vaib["enrolment_no"], "A866109525019")
+        self.assertEqual(vaib["semesters"][1]["sgpa"], 8.62)
+        dl = self.client.get("/api/statements/download?enrolment_no=A866109525019&sem=SEM2")
+        self.assertEqual(dl.status_code, 200)
+        self.assertIn(b"SAPTHAGIRI NPS UNIVERSITY", dl.data)
+        self.assertIn(b"8.62", dl.data)
 
         # 1. Courses catalog endpoint
         cat = self.client.get("/api/courses?q=CSE1035").get_json()

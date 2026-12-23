@@ -12,14 +12,17 @@
     examQuestions: [],
     examTimerId: null,
     examSeconds: 0,
-    marksTab: "semester-view",
+    marksTab: "report-view",
+    coursesTab: "registered-view",
     catalogMode: "unique",
     calcComponents: [],
+    activeCourseId: null,
   };
 
   const MODULE_CARDS = [
-    { id: "sec-marks", title: "Marks & Courses Portal", desc: "Consolidated marks report, component conversion, 115-course catalog & SEM1 benchmark" },
-    { id: "sec-cgpa", title: "CGPA & Grade Ledger", desc: "Semester SGPA/CGPA tracker, relative/absolute grade guide, and converter" },
+    { id: "sec-courses", title: "Courses", desc: "Registered semester courses and 115-course catalog" },
+    { id: "sec-marks", title: "Marks", desc: "Consolidated marks reports, component calculator, and SEM1 cohort" },
+    { id: "sec-cgpa", title: "CGPA & Grade Statement", desc: "10-student semester grade statements, downloads, and grade ledger" },
     { id: "sec-companies", title: "Companies & Pay", desc: "CGPA & backlog eligibility check plus fresher salary tiers" },
     { id: "sec-exam", title: "IA & Mock Exams", desc: "Timed technical MCQs with instant review and attempt history" },
     { id: "sec-branch-select", title: "Branch Finder", desc: "Interest-based branch match and alternatives to regular B.E." },
@@ -151,7 +154,9 @@
   function renderAll() {
     renderTelemetry();
     renderOverview();
+    renderCoursesModule();
     renderMarksPortal();
+    initGradeStatementModule();
     renderFlashNews();
     renderFutureScope();
     renderBranchIdeas();
@@ -307,13 +312,11 @@
       </div>`;
   }
 
-  // --- 7B. Marks Calculation, Registered Semesters, Course Catalog & SEM1 Benchmark ---
-  function renderMarksPortal() {
+  function renderCoursesModule() {
     const mp = state.data.marks_portal;
     const cat = state.data.course_catalog;
     if (!mp || !cat) return;
 
-    // Profile
     const prof = mp.student_profile;
     const profEl = document.getElementById("portal-student-profile");
     if (profEl && prof) {
@@ -326,12 +329,10 @@
       `;
     }
 
-    // Tabs
-    document.querySelectorAll("[data-marks-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => switchMarksTab(btn.dataset.marksTab));
+    document.querySelectorAll("[data-courses-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchCoursesTab(btn.dataset.coursesTab));
     });
 
-    // Semester selector
     const semSel = document.getElementById("portal-semester-select");
     const semKeys = Object.keys(mp.semesters || {});
     if (semSel && semKeys.length > 0) {
@@ -340,13 +341,48 @@
       renderRegisteredCourses(semSel.value);
     }
 
-    // Calculator
-    initMarksCalculator();
-
-    // Course Catalog
     initCourseCatalog();
+  }
 
-    // SEM1 Benchmark
+  function switchCoursesTab(tabId) {
+    state.coursesTab = tabId;
+    document.querySelectorAll("[data-courses-tab]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.coursesTab === tabId);
+    });
+    document.querySelectorAll(".courses-tab-pane").forEach((p) => {
+      const match = p.id === `courses-tab-${tabId}`;
+      p.classList.toggle("hidden", !match);
+      p.classList.toggle("active", match);
+    });
+  }
+
+  // --- 7C. Marks Module (Separate) ---
+  function renderMarksPortal() {
+    const mp = state.data.marks_portal;
+    if (!mp) return;
+
+    document.querySelectorAll("[data-marks-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchMarksTab(btn.dataset.marksTab));
+    });
+
+    const allCourses = Object.entries(mp.semesters || {}).flatMap(([sem, list]) =>
+      list.map((c) => ({ ...c, _sem: sem }))
+    );
+    const picker = document.getElementById("marks-course-picker");
+    if (picker && allCourses.length > 0) {
+      picker.innerHTML = allCourses
+        .map((c) => `<option value="${esc(c.id)}">${esc(c._sem)} &middot; ${esc(c.code)} (${esc(c.slot)}) &mdash; ${esc(c.title)}</option>`)
+        .join("");
+      picker.addEventListener("change", () => {
+        const chosen = allCourses.find((item) => item.id === picker.value);
+        if (chosen) openConsolidatedReport(chosen, false);
+      });
+      const defaultCourse = allCourses.find((c) => c.id === "cse1035-theory") || allCourses[0];
+      picker.value = defaultCourse.id;
+      openConsolidatedReport(defaultCourse, false);
+    }
+
+    initMarksCalculator();
     renderSem1Benchmark();
   }
 
@@ -366,14 +402,12 @@
     const mp = state.data.marks_portal;
     const list = (mp.semesters || {})[semesterName] || [];
     const panel = document.getElementById("registered-courses-panel");
-    const reportPanel = document.getElementById("consolidated-report-panel");
     if (!panel) return;
-    if (reportPanel) reportPanel.classList.add("hidden");
 
     panel.innerHTML = `
       <div class="toolbar-row" style="margin-bottom:10px;">
-        <h4>Registered Courses (${esc(semesterName)})</h4>
-        <span class="chip">${list.length} Course Entries</span>
+        <h4>${esc(semesterName)}</h4>
+        <span class="chip">${list.length} Courses</span>
       </div>
       <div class="reg-course-list">
         ${list
@@ -385,7 +419,6 @@
               <div class="reg-course-meta">${esc(c.slot)} | ${esc(c.room)} | ${esc(c.faculty)} &middot; <span class="chip">${esc(c.course_type)}</span> <span class="chip chip-blue">${esc(c.grading_type)}</span></div>
             </div>
             <div style="display:flex; gap:8px; align-items:center;">
-              <span class="mono-num" style="font-size:0.84rem;">${Number(c.report.grand_total).toFixed(2)} / 100</span>
               <button type="button" class="btn-primary btn-sm" data-view-course="${esc(c.id)}">View Marks</button>
             </div>
           </div>`
@@ -396,31 +429,31 @@
     panel.querySelectorAll("[data-view-course]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const course = list.find((item) => item.id === btn.dataset.viewCourse);
-        if (course) openConsolidatedReport(course);
+        if (course) openConsolidatedReport(course, true);
       });
     });
   }
 
-  function openConsolidatedReport(course) {
+  function openConsolidatedReport(course, jumpToMarks = true) {
     const panel = document.getElementById("consolidated-report-panel");
-    const regPanel = document.getElementById("registered-courses-panel");
+    const picker = document.getElementById("marks-course-picker");
     if (!panel) return;
 
+    if (picker) picker.value = course.id;
     const rep = course.report;
-    if (regPanel) regPanel.classList.add("hidden");
-    panel.classList.remove("hidden");
+    if (jumpToMarks) {
+      switchSection("sec-marks");
+      switchMarksTab("report-view");
+    }
 
     panel.innerHTML = `
       <div class="toolbar-row mb-12">
-        <button type="button" class="btn-secondary btn-sm" id="back-to-reg-courses-btn">&larr; Back to Courses</button>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="btn-primary btn-sm" id="edit-in-calc-btn">Customize in Calculator</button>
-        </div>
+        <h3>Consolidated Marks &amp; Grade Report</h3>
+        <button type="button" class="btn-primary btn-sm" id="edit-in-calc-btn">Open in Calculator</button>
       </div>
 
       <div class="report-banner-header">
-        <h3>Consolidated Marks &amp; Grade Report</h3>
-        <p style="font-size:0.83rem;">
+        <p style="font-size:0.84rem;">
           <strong>Course:</strong> ${esc(course.code)} &mdash; ${esc(course.title)} |
           <strong>Slot:</strong> ${esc(course.slot)} |
           <strong>Faculty:</strong> ${esc(course.faculty)} |
@@ -437,7 +470,6 @@
               <th>Actual</th>
               <th>Converted</th>
               <th>Weightage / Max</th>
-              <th>Conversion Formula</th>
             </tr>
           </thead>
           <tbody>
@@ -449,7 +481,6 @@
                 <td class="mono-num">${comp.actual}</td>
                 <td class="mono-accent">${Number(comp.converted).toFixed(2)}</td>
                 <td class="mono-num">${comp.weightage}</td>
-                <td><code>${esc(comp.formula)}</code></td>
               </tr>`
               )
               .join("")}
@@ -458,13 +489,11 @@
               <td>&mdash;</td>
               <td class="mono-num" style="font-size:1.05rem;">${Number(rep.grand_total).toFixed(2)}</td>
               <td class="mono-num">100</td>
-              <td>Pace: ${Number(rep.current_pace_percent).toFixed(1)}% (Projected: ${esc(rep.grading_type === "Relative" ? rep.relative.projected_grade : rep.absolute.projected_grade)})</td>
             </tr>
             <tr class="grade-summary-row">
               <td>GRADE</td>
-              <td colspan="4">
-                <span class="chip chip-blue">${rep.is_partial ? "[—] Pending full components" : `${esc(rep.active_grade)} (${rep.active_grade_point} pts)`}</span>
-                <span class="muted" style="margin-left:8px;">All ${rep.components.length} component${rep.components.length === 1 ? "" : "s"} entered &middot; Grand Total is out of 100.</span>
+              <td colspan="3">
+                <span class="chip chip-blue">${rep.is_partial ? "[—]" : `${esc(rep.active_grade)} (${rep.active_grade_point})`}</span>
               </td>
             </tr>
           </tbody>
@@ -472,7 +501,7 @@
       </div>
 
       <h4 style="margin-bottom:8px;">${esc(course.code)} &mdash; ${esc(course.title)} (${esc(course.slot)})</h4>
-      <div class="table-wrap mb-16">
+      <div class="table-wrap">
         <table class="data-table">
           <thead>
             <tr>
@@ -503,17 +532,7 @@
           </tbody>
         </table>
       </div>
-
-      <h4 style="margin-bottom:8px;">Step-by-Step Marks &amp; Grade Calculation</h4>
-      <ul class="step-list">
-        ${rep.explanation_steps.map((s) => `<li>${esc(s)}</li>`).join("")}
-      </ul>
     `;
-
-    document.getElementById("back-to-reg-courses-btn").addEventListener("click", () => {
-      panel.classList.add("hidden");
-      if (regPanel) regPanel.classList.remove("hidden");
-    });
 
     document.getElementById("edit-in-calc-btn").addEventListener("click", () => {
       loadComponentsIntoCalculator(course.components, course.grading_type, course.credits, course.scheme);
@@ -648,16 +667,12 @@
       });
       const r = res.report;
       out.innerHTML = `
-        <div class="cgpa-kpi-row" style="margin-bottom:12px;">
+        <div class="cgpa-kpi-row">
           <div class="metric-box"><div class="metric-val">${Number(r.grand_total).toFixed(2)}</div><div class="metric-lbl">Grand Total (/100)</div></div>
           <div class="metric-box"><div class="metric-val">${esc(r.active_grade)}</div><div class="metric-lbl">Active (${esc(r.grading_type)})</div></div>
-          <div class="metric-box"><div class="metric-val">${esc(r.absolute.grade)}</div><div class="metric-lbl">Absolute (${r.absolute.grade_point} pts)</div></div>
+          <div class="metric-box"><div class="metric-val">${esc(r.absolute.grade)}</div><div class="metric-lbl">Absolute (${r.absolute.grade_point})</div></div>
           <div class="metric-box"><div class="metric-val">${esc(r.relative.grade)}</div><div class="metric-lbl">Relative (z=${r.relative.z_score >= 0 ? "+" : ""}${r.relative.z_score})</div></div>
-        </div>
-        <h4 style="margin-bottom:8px;">Step-by-Step Calculation</h4>
-        <ul class="step-list">
-          ${r.explanation_steps.map((step) => `<li>${esc(step)}</li>`).join("")}
-        </ul>`;
+        </div>`;
     } catch (err) {
       out.innerHTML = `<p class="muted" style="color:var(--danger);">${esc(err.message)}</p>`;
     }
@@ -776,8 +791,9 @@
         const schemeKey = l === 0 && p > 0 ? "ug_lab" : p === 0 ? "ug_theory" : "ug_integrated";
         const preset = state.data.marks_portal.schemes[schemeKey];
         loadComponentsIntoCalculator(preset.components, "Relative", credits, schemeKey);
+        switchSection("sec-marks");
         switchMarksTab("calculator-view");
-        toast(`Loaded ${btn.dataset.catCalc} into Marks Calculator (${preset.course_type}).`);
+        toast(`Loaded ${btn.dataset.catCalc}.`);
       });
     });
 
@@ -798,28 +814,16 @@
   function renderSem1Benchmark() {
     const sem1 = state.data.marks_portal?.sem1_benchmark;
     const kpiEl = document.getElementById("sem1-avg-kpis");
-    const frmEl = document.getElementById("sem1-formula-cards");
     const tblEl = document.getElementById("sem1-cohort-table-wrap");
-    if (!sem1 || !kpiEl || !frmEl || !tblEl) return;
+    if (!sem1 || !kpiEl || !tblEl) return;
 
     const avgs = sem1.class_averages || {};
     kpiEl.innerHTML = `
-      <div class="metric-box"><div class="metric-val">${avgs.CSE}</div><div class="metric-lbl">CSE Class Avg (CLSAVG)</div></div>
-      <div class="metric-box"><div class="metric-val">${avgs.PHY}</div><div class="metric-lbl">PHY Class Avg (CLSAVG)</div></div>
-      <div class="metric-box"><div class="metric-val">${avgs.CSE_CA1_CA2_AVG_PCT}%</div><div class="metric-lbl">CSE CA1+CA2 Avg %</div></div>
-      <div class="metric-box"><div class="metric-val">${(sem1.cohort || []).length}</div><div class="metric-lbl">SEM1 Cohort Students</div></div>
+      <div class="metric-box"><div class="metric-val">${avgs.CSE}</div><div class="metric-lbl">CSE Class Avg</div></div>
+      <div class="metric-box"><div class="metric-val">${avgs.PHY}</div><div class="metric-lbl">PHY Class Avg</div></div>
+      <div class="metric-box"><div class="metric-val">${avgs.CSE_CA1_CA2_AVG_PCT}%</div><div class="metric-lbl">CSE CA1+CA2 Avg</div></div>
+      <div class="metric-box"><div class="metric-val">${(sem1.cohort || []).length}</div><div class="metric-lbl">Students</div></div>
     `;
-
-    frmEl.innerHTML = (sem1.formulas_observed || [])
-      .map(
-        (f) => `
-        <div class="surface-card" style="background:var(--bg-elevated);">
-          <h4>${esc(f.name)}</h4>
-          <p class="mt-8"><code>${esc(f.formula)}</code></p>
-          <p class="form-hint mt-8">Example: ${esc(f.example)}</p>
-        </div>`
-      )
-      .join("");
 
     tblEl.innerHTML = `
       <table class="data-table">
@@ -855,6 +859,135 @@
             .join("")}
         </tbody>
       </table>`;
+  }
+
+  // --- 8A. Semester Grade Statement (10 Students, Photo Layout + Download) ---
+  function initGradeStatementModule() {
+    const statements = state.data.marks_portal?.student_statements || [];
+    const stuSel = document.getElementById("stmt-student-select");
+    const semSel = document.getElementById("stmt-semester-select");
+    const printBtn = document.getElementById("print-sem-stmt-btn");
+    if (!stuSel || !semSel || statements.length === 0) return;
+
+    stuSel.innerHTML = statements
+      .map((s, idx) => `<option value="${esc(s.enrolment_no)}">${idx + 1}. ${esc(s.name)} (${esc(s.enrolment_no)})</option>`)
+      .join("");
+
+    const renderSelected = () => renderGradeStatementSheet(stuSel.value, semSel.value);
+    stuSel.addEventListener("change", renderSelected);
+    semSel.addEventListener("change", renderSelected);
+    if (printBtn) {
+      printBtn.addEventListener("click", () => {
+        const url = `/api/statements/download?enrolment_no=${encodeURIComponent(stuSel.value)}&sem=${encodeURIComponent(semSel.value)}`;
+        fetch(url)
+          .then((r) => r.text())
+          .then((html) => {
+            const win = window.open("", "_blank");
+            if (win) {
+              win.document.write(html);
+              win.document.close();
+              setTimeout(() => win.print(), 250);
+            }
+          });
+      });
+    }
+
+    renderSelected();
+  }
+
+  function renderGradeStatementSheet(enrolmentNo, semKey) {
+    const statements = state.data.marks_portal?.student_statements || [];
+    const student = statements.find((s) => s.enrolment_no === enrolmentNo) || statements[0];
+    const sheetEl = document.getElementById("grade-statement-sheet");
+    const dlBtn = document.getElementById("download-sem-stmt-btn");
+    if (!student || !sheetEl) return;
+
+    const sem = (student.semesters || []).find((sm) => sm.sem_key === semKey) || student.semesters[0];
+    if (!sem) return;
+
+    if (dlBtn) {
+      dlBtn.href = `/api/statements/download?enrolment_no=${encodeURIComponent(student.enrolment_no)}&sem=${encodeURIComponent(sem.sem_key)}`;
+      dlBtn.setAttribute("download", `${student.enrolment_no}_${sem.sem_key}_Grade_Statement.html`);
+    }
+
+    sheetEl.innerHTML = `
+      <div class="stmt-paper">
+        <div class="stmt-serial">Sl. No.: ${esc(student.sl_no)}</div>
+        <div class="stmt-univ-header">
+          <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M32 4L56 14V32C56 46 45 55 32 60C19 55 8 46 8 32V14L32 4Z" fill="#0F2557" stroke="#D97706" stroke-width="3"/>
+            <path d="M32 15L47 22L32 29L17 22L32 15Z" fill="#FBBF24"/>
+            <path d="M22 27V37C22 41 26.5 44 32 44C37.5 44 42 41 42 37V27" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div class="stmt-univ-title">${esc(student.university)}</div>
+            <div class="stmt-univ-sub">${esc(student.school)} &middot; ${esc(student.address)}</div>
+          </div>
+        </div>
+
+        <div class="stmt-doc-title">SEMESTER GRADE STATEMENT</div>
+
+        <table class="stmt-meta-table">
+          <tr><td>Name of the Candidate</td><td>:</td><td><strong>${esc(student.name)}</strong></td></tr>
+          <tr><td>Student Enrolment Number</td><td>:</td><td><strong>${esc(student.enrolment_no)}</strong></td></tr>
+          <tr><td>School / Institute</td><td>:</td><td>${esc(student.school)}</td></tr>
+          <tr><td>Program</td><td>:</td><td><strong>${esc(student.program)}</strong></td></tr>
+          <tr><td>Semester</td><td>:</td><td><strong>${esc(sem.semester_label)}</strong> &nbsp;&nbsp; Results Declared : <strong>${esc(sem.results_declared)}</strong></td></tr>
+        </table>
+
+        <table class="stmt-grades-table">
+          <thead>
+            <tr>
+              <th>Course Code</th>
+              <th>Course Title</th>
+              <th>Course Type</th>
+              <th>Course Credits</th>
+              <th>Course Grade</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${sem.courses
+              .map(
+                (c) => `
+              <tr>
+                <td class="stmt-center">${esc(c.code)}</td>
+                <td>${esc(c.title)}</td>
+                <td class="stmt-center">${esc(c.type)}</td>
+                <td class="stmt-center">${c.credits}</td>
+                <td class="stmt-center"><strong>${esc(c.grade)}</strong></td>
+              </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+
+        <table class="stmt-summary-table">
+          <tr>
+            <td>
+              <div class="stmt-sum-row"><span>Credits Registered :</span><strong>${sem.credits_registered}</strong></div>
+              <div class="stmt-sum-row"><span>Credits Earned :</span><strong>${sem.credits_earned}</strong></div>
+              <div class="stmt-sum-row"><span>SGPA :</span><strong>${Number(sem.sgpa).toFixed(2)}</strong></div>
+            </td>
+            <td>
+              <div class="stmt-sum-row"><span>Total Credits Registered :</span><strong>${sem.total_credits_registered}</strong></div>
+              <div class="stmt-sum-row"><span>Total Credits Earned :</span><strong>${sem.total_credits_earned}</strong></div>
+              <div class="stmt-sum-row"><span>CGPA :</span><strong>${Number(sem.cgpa).toFixed(2)}</strong></div>
+            </td>
+          </tr>
+        </table>
+
+        <div class="stmt-footer">
+          <div>
+            <p><strong>Date: ${esc(sem.date)}</strong></p>
+            <p style="margin-top:8px;"><strong>${esc(student.university)}</strong></p>
+            <p>${esc(student.address)}</p>
+          </div>
+          <div class="stmt-sign">
+            <div class="stmt-sign-line">Controller of Examinations</div>
+          </div>
+        </div>
+      </div>
+    `;
   }
 
   function evaluateEligibility() {

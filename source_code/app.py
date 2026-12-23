@@ -14,7 +14,7 @@ import os
 from pathlib import Path
 from typing import Any
 
-from flask import Flask, jsonify, redirect, render_template, request, session, url_for
+from flask import Flask, Response, jsonify, redirect, render_template, request, session, url_for
 
 from core.advanced_python import (
     GRADE_POINTS,
@@ -29,6 +29,7 @@ from core.doc_store import MongoDocumentStore
 from core.marks_engine import (
     calculate_course_marks,
     get_semesters_and_marks_payload,
+    load_sem1_benchmark,
     query_courses,
 )
 from core.sql_db import SQLAcademicDB
@@ -307,6 +308,29 @@ def create_app(data_dir: Path | None = None) -> Flask:
             return jsonify({"ok": True, "report": report})
         except (TypeError, ValueError) as exc:
             return jsonify({"ok": False, "error": str(exc)}), 400
+
+    @app.get("/api/statements")
+    def list_statements() -> Any:
+        sem1 = load_sem1_benchmark()
+        return jsonify({"ok": True, "statements": sem1.get("student_statements", [])})
+
+    @app.get("/api/statements/download")
+    def download_statement() -> Any:
+        enrol = request.args.get("enrolment_no", "A866109525019").strip().upper()
+        sem_key = request.args.get("sem", "SEM2").strip().upper()
+        sem1 = load_sem1_benchmark()
+        statements = sem1.get("student_statements", [])
+        student = next((s for s in statements if s["enrolment_no"].upper() == enrol), statements[0] if statements else None)
+        if not student:
+            return jsonify({"ok": False, "error": "Student statement not found"}), 404
+        sem = next((sm for sm in student["semesters"] if sm["sem_key"].upper() == sem_key), student["semesters"][-1])
+        html_doc = render_template("statement_download.html", student=student, sem=sem)
+        filename = f"{student['enrolment_no']}_{sem['sem_key']}_Grade_Statement.html"
+        return Response(
+            html_doc,
+            mimetype="text/html",
+            headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        )
 
     # --- Exam Conduction (SQLite) ---
     @app.get("/api/exam/questions")
