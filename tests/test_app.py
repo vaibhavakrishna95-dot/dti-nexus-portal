@@ -177,6 +177,63 @@ class DtiPortalTestCase(unittest.TestCase):
         ).get_json()
         self.assertTrue(news["ok"])
 
+    def test_courses_catalog_and_marks_calculation(self) -> None:
+        self._login()
+
+        home = self.client.get("/")
+        self.assertEqual(home.status_code, 200)
+        self.assertIn(b"sec-marks", home.data)
+        self.assertIn(b"How CGPA &amp; Grades Are Calculated", home.data)
+
+        # 1. Courses catalog endpoint
+        cat = self.client.get("/api/courses?q=CSE1035").get_json()
+        self.assertTrue(cat["ok"])
+        self.assertEqual(cat["matched_unique"], 1)
+        self.assertGreaterEqual(cat["total_unique"], 100)
+        self.assertEqual(cat["courses"][0]["code"], "CSE1035")
+
+        # 2. Semesters & SEM1 benchmark endpoint
+        sems = self.client.get("/api/marks/semesters").get_json()
+        self.assertTrue(sems["ok"])
+        self.assertEqual(sems["student_profile"]["enrollment_no"], "A866109525019")
+        self.assertIn("FALL 2026-27", sems["semesters"])
+        self.assertEqual(len(sems["sem1_benchmark"]["cohort"]), 13)
+
+        # 3. Video exact case: CSE1035 CA1 45/50 @ weightage 20 -> 18.00 / 100
+        video_calc = self.client.post(
+            "/api/marks/calculate",
+            json={
+                "components": [{"name": "CA1", "actual": 45, "max_marks": 50, "weightage": 20}],
+                "grading_type": "Relative",
+                "credits": 3,
+            },
+        ).get_json()
+        self.assertTrue(video_calc["ok"])
+        rep = video_calc["report"]
+        self.assertEqual(rep["components"][0]["converted"], 18.0)
+        self.assertEqual(rep["grand_total"], 18.0)
+        self.assertTrue(rep["is_partial"])
+        self.assertEqual(rep["current_pace_percent"], 90.0)
+
+        # 4. Full SEM1 Physics 150->60 + Lab(30) + Int(10) case: 112/150*60 + 28 + 7 = 79.8 -> 80
+        phy_calc = self.client.post(
+            "/api/marks/calculate",
+            json={
+                "components": [
+                    {"name": "CA1+CA2+FAT", "actual": 112, "max_marks": 150, "weightage": 60},
+                    {"name": "Lab", "actual": 28, "max_marks": 30, "weightage": 30},
+                    {"name": "Internal", "actual": 7, "max_marks": 10, "weightage": 10},
+                ],
+                "grading_type": "Absolute",
+                "credits": 3,
+            },
+        ).get_json()
+        self.assertTrue(phy_calc["ok"])
+        self.assertEqual(phy_calc["report"]["grand_total"], 79.8)
+        self.assertEqual(phy_calc["report"]["rounded_total"], 80)
+        self.assertEqual(phy_calc["report"]["active_grade"], "A")
+        self.assertFalse(phy_calc["report"]["is_partial"])
+
 
 if __name__ == "__main__":
     unittest.main()
