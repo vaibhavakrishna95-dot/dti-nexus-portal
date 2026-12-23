@@ -323,7 +323,6 @@
       profEl.innerHTML = `
         <div><span class="muted">Enrollment #</span><strong class="mono-accent">${esc(prof.enrollment_no)}</strong></div>
         <div><span class="muted">Student Name</span><strong>${esc(prof.name)}</strong></div>
-        <div><span class="muted">School</span><strong>${esc(prof.school)}</strong></div>
         <div><span class="muted">Program</span><strong>${esc(prof.program)}</strong></div>
         <div><span class="muted">Year Admitted</span><strong class="mono-num">${esc(prof.year_admitted)}</strong></div>
       `;
@@ -913,24 +912,12 @@
     sheetEl.innerHTML = `
       <div class="stmt-paper">
         <div class="stmt-serial">Sl. No.: ${esc(student.sl_no)}</div>
-        <div class="stmt-univ-header">
-          <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M32 4L56 14V32C56 46 45 55 32 60C19 55 8 46 8 32V14L32 4Z" fill="#0F2557" stroke="#D97706" stroke-width="3"/>
-            <path d="M32 15L47 22L32 29L17 22L32 15Z" fill="#FBBF24"/>
-            <path d="M22 27V37C22 41 26.5 44 32 44C37.5 44 42 41 42 37V27" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
-          </svg>
-          <div>
-            <div class="stmt-univ-title">${esc(student.university)}</div>
-            <div class="stmt-univ-sub">${esc(student.school)} &middot; ${esc(student.address)}</div>
-          </div>
-        </div>
 
         <div class="stmt-doc-title">SEMESTER GRADE STATEMENT</div>
 
         <table class="stmt-meta-table">
           <tr><td>Name of the Candidate</td><td>:</td><td><strong>${esc(student.name)}</strong></td></tr>
           <tr><td>Student Enrolment Number</td><td>:</td><td><strong>${esc(student.enrolment_no)}</strong></td></tr>
-          <tr><td>School / Institute</td><td>:</td><td>${esc(student.school)}</td></tr>
           <tr><td>Program</td><td>:</td><td><strong>${esc(student.program)}</strong></td></tr>
           <tr><td>Semester</td><td>:</td><td><strong>${esc(sem.semester_label)}</strong> &nbsp;&nbsp; Results Declared : <strong>${esc(sem.results_declared)}</strong></td></tr>
         </table>
@@ -979,8 +966,6 @@
         <div class="stmt-footer">
           <div>
             <p><strong>Date: ${esc(sem.date)}</strong></p>
-            <p style="margin-top:8px;"><strong>${esc(student.university)}</strong></p>
-            <p>${esc(student.address)}</p>
           </div>
           <div class="stmt-sign">
             <div class="stmt-sign-line">Controller of Examinations</div>

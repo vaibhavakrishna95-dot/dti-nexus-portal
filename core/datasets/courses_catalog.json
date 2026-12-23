@@ -2,7 +2,6 @@
   "student_profile": {
     "enrollment_no": "A866109525019",
     "name": "VAIBHAVA KRISHNA S K",
-    "school": "ASET",
     "program": "B.Tech. CSE (Data Analytics)",
     "year_admitted": 2025
   },
@@ -1088,7 +1087,7 @@
         "Fall 2026-27 (V.2)"
       ],
       "offerings_count": 1,
-      "sample_faculty": "ASET, UG",
+      "sample_faculty": "UG",
       "sample_slots": "-"
     },
     {
@@ -1102,7 +1101,7 @@
         "Fall 2026-27 (V.2)"
       ],
       "offerings_count": 1,
-      "sample_faculty": "ASET, UG",
+      "sample_faculty": "UG",
       "sample_slots": "-"
     },
     {
@@ -1228,7 +1227,7 @@
         "Fall 2026-27 (V.2)"
       ],
       "offerings_count": 1,
-      "sample_faculty": "ASET, PG",
+      "sample_faculty": "PG",
       "sample_slots": "-"
     },
     {
@@ -1242,7 +1241,7 @@
         "Fall 2026-27 (V.2)"
       ],
       "offerings_count": 1,
-      "sample_faculty": "ASET, PG",
+      "sample_faculty": "PG",
       "sample_slots": "-"
     },
     {
@@ -1256,7 +1255,7 @@
         "Fall 2026-27 (V.2)"
       ],
       "offerings_count": 1,
-      "sample_faculty": "ASET, PG",
+      "sample_faculty": "PG",
       "sample_slots": "-"
     },
     {
@@ -4790,7 +4789,7 @@
       "l": 0,
       "p": 0,
       "c": 4,
-      "theory_faculty": "ASET, UG",
+      "theory_faculty": "UG",
       "lab_faculty": "2023 ADMITTED BATCH ONLY",
       "theory_slot": "-",
       "lab_slot": "-"
@@ -4804,7 +4803,7 @@
       "l": 0,
       "p": 0,
       "c": 6,
-      "theory_faculty": "ASET, UG",
+      "theory_faculty": "UG",
       "lab_faculty": "2023 ADMITTED BATCH ONLY",
       "theory_slot": "-",
       "lab_slot": "-"
@@ -4818,7 +4817,7 @@
       "l": 0,
       "p": 0,
       "c": 2,
-      "theory_faculty": "ASET, PG",
+      "theory_faculty": "PG",
       "lab_faculty": "M.TECH 2ND YEAR STUDENTS ONLY",
       "theory_slot": "-",
       "lab_slot": "-"
@@ -4832,7 +4831,7 @@
       "l": 0,
       "p": 0,
       "c": 6,
-      "theory_faculty": "ASET, PG",
+      "theory_faculty": "PG",
       "lab_faculty": "M.TECH 2ND YEAR STUDENTS ONLY",
       "theory_slot": "-",
       "lab_slot": "-"
@@ -4846,7 +4845,7 @@
       "l": 0,
       "p": 0,
       "c": 4,
-      "theory_faculty": "ASET, PG",
+      "theory_faculty": "PG",
       "lab_faculty": "M.TECH 2ND YEAR STUDENTS ONLY",
       "theory_slot": "-",
       "lab_slot": "-"

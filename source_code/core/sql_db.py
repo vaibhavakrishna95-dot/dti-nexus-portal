@@ -137,7 +137,7 @@ class SQLAcademicDB:
                         ("DTI24CS001", "Aarav Sharma", "aarav.sharma@dti.edu", "CSE", 5, "FAANG & Distributed Systems", now),
                         ("DTI24AI014", "Ananya Nair", "ananya.nair@dti.edu", "AIDS", 4, "Applied GenAI & MLOps", now),
                         ("DTI24EC022", "Rohan Kulkarni", "rohan.k@dti.edu", "ECE", 6, "VLSI & Embedded Firmware", now),
-                        ("A866109525019", "Vaibhava Krishna S K", "vaibhava.k@aset.amity.edu", "AIDS", 3, "Data Analytics & AI Systems", now),
+                        ("A866109525019", "Vaibhava Krishna S K", "vaibhava.k@dti.edu", "AIDS", 3, "Data Analytics & AI Systems", now),
                     ],
                 )
 

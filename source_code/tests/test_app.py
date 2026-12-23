@@ -182,7 +182,8 @@ class DtiPortalTestCase(unittest.TestCase):
 
         home = self.client.get("/")
         self.assertEqual(home.status_code, 200)
-        self.assertIn(b"Sapthagiri NPS University", home.data)
+        self.assertNotIn(b"Sapthagiri", home.data)
+        self.assertNotIn(b"Bengaluru", home.data)
         self.assertIn(b"sec-courses", home.data)
         self.assertIn(b"sec-marks", home.data)
         self.assertIn(b"grade-statement-sheet", home.data)
@@ -197,7 +198,8 @@ class DtiPortalTestCase(unittest.TestCase):
         self.assertEqual(vaib["semesters"][1]["sgpa"], 8.62)
         dl = self.client.get("/api/statements/download?enrolment_no=A866109525019&sem=SEM2")
         self.assertEqual(dl.status_code, 200)
-        self.assertIn(b"SAPTHAGIRI NPS UNIVERSITY", dl.data)
+        self.assertIn(b"SEMESTER GRADE STATEMENT", dl.data)
+        self.assertNotIn(b"Sapthagiri", dl.data)
         self.assertIn(b"8.62", dl.data)
 
         # 1. Courses catalog endpoint

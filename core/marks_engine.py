@@ -2,7 +2,7 @@
 Marks Conversion, Course Catalog & Relative/Absolute Grading Engine.
 Supports:
   - Component-level conversion: Converted = (Actual / Max Marks) * Weightage
-  - Amity / Engineering presets: UG_INTEGRATED, UG_THEORY, UG_LAB, and SEM1 Excel schemes
+  - Standard presets: UG_INTEGRATED, UG_THEORY, UG_LAB, and SEM1 Excel schemes
   - Absolute 10-point grading (O, A+, A, B+, B, C, P, F)
   - Relative grading via class mean (mu) and standard deviation (sigma) z-score bands
   - Course catalog search & semester registration presets
@@ -365,9 +365,10 @@ def get_semesters_and_marks_payload() -> dict[str, Any]:
 
     return {
         "student_profile": {
-            **catalog["student_profile"],
-            "university": "Sapthagiri NPS University, Bengaluru",
-            "school": "School of Engineering & Technology (SET)",
+            "enrollment_no": catalog["student_profile"]["enrollment_no"],
+            "name": catalog["student_profile"]["name"],
+            "program": catalog["student_profile"]["program"],
+            "year_admitted": catalog["student_profile"]["year_admitted"],
         },
         "semesters": semesters,
         "schemes": SCHEME_PRESETS,
