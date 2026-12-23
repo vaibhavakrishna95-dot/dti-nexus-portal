@@ -581,34 +581,38 @@
           <!-- Reference Formula + Converter Strip (from video) -->
           <div class="two-col-equal mb-16">
             <details class="surface-card accordion-card" open>
-              <summary class="accordion-card-summary">How CGPA is calculated (10-scale)</summary>
+              <summary class="accordion-card-summary">How CGPA &amp; Grades Are Calculated (Complete Module Guide)</summary>
               <div class="formula-box">
-                <p><strong>SGPA</strong> = &Sigma;(credit &times; grade point) &divide; &Sigma; credits, for one semester.</p>
-                <p><strong>CGPA</strong> = &Sigma;(credit &times; grade point, all semesters) &divide; &Sigma; credits, all semesters.</p>
+                <p><strong>1. Component Conversion:</strong> <code>Converted = (Actual &divide; Max Marks) &times; Weightage</code><br />
+                  <span class="form-hint">Video example (CSE1035 CA1): 45 &divide; 50 &times; 20 = <strong>18.00 / 20</strong> &rarr; Grand Total 18.00 / 100 (90.0% pace).</span></p>
+                <p><strong>2. Course Total &amp; Rounding:</strong> <code>Grand Total = &Sigma; Converted</code> (out of 100), rounded via <code>ROUND(total, 0)</code>.<br />
+                  <span class="form-hint">SEM1.xlsx schemes: Physics <code>(CA1+CA2+FAT)&times;60/150 + Lab(30) + Int(10)</code> &middot; CSE <code>Total/180 &times; 100</code> &middot; Math <code>Total/240 &times; 100</code>.</span></p>
+                <p><strong>3. Earned Points &amp; SGPA:</strong> <code>Earned = Credits &times; Grade Point</code> &middot; <code>SGPA = &Sigma;(Credits &times; Grade Point) &divide; &Sigma; Credits</code></p>
+                <p><strong>4. Cumulative CGPA:</strong> <code>CGPA = &Sigma;(All-Sem Earned Points) &divide; &Sigma;(All-Sem Credits)</code></p>
               </div>
               <div class="table-wrap mt-12">
                 <table class="data-table compact-table">
                   <thead>
-                    <tr><th>Marks</th><th>Grade</th><th>Points</th></tr>
+                    <tr><th>Marks / Score</th><th>Absolute Grade</th><th>Grade Points</th><th>Relative Grading Rule (z = (x &minus; &mu;) &divide; &sigma;)</th></tr>
                   </thead>
                   <tbody>
-                    <tr><td>90&ndash;100</td><td><strong>O</strong></td><td class="mono-num">10</td></tr>
-                    <tr><td>80&ndash;89</td><td><strong>A+</strong></td><td class="mono-num">9</td></tr>
-                    <tr><td>70&ndash;79</td><td><strong>A</strong></td><td class="mono-num">8</td></tr>
-                    <tr><td>60&ndash;69</td><td><strong>B+</strong></td><td class="mono-num">7</td></tr>
-                    <tr><td>55&ndash;59</td><td><strong>B</strong></td><td class="mono-num">6</td></tr>
-                    <tr><td>50&ndash;54</td><td><strong>C</strong></td><td class="mono-num">5</td></tr>
-                    <tr><td>40&ndash;49</td><td><strong>P</strong></td><td class="mono-num">4</td></tr>
-                    <tr><td>&lt;40</td><td><strong>F</strong></td><td class="mono-num">0</td></tr>
+                    <tr><td>90&ndash;100</td><td><strong>O</strong></td><td class="mono-num">10</td><td>z &ge; +1.50 (Top percentile above class avg)</td></tr>
+                    <tr><td>80&ndash;89</td><td><strong>A+</strong></td><td class="mono-num">9</td><td>+0.80 &le; z &lt; +1.50</td></tr>
+                    <tr><td>70&ndash;79</td><td><strong>A</strong></td><td class="mono-num">8</td><td>+0.20 &le; z &lt; +0.80</td></tr>
+                    <tr><td>60&ndash;69</td><td><strong>B+</strong></td><td class="mono-num">7</td><td>&minus;0.40 &le; z &lt; +0.20 (Around class mean &mu;)</td></tr>
+                    <tr><td>55&ndash;59</td><td><strong>B</strong></td><td class="mono-num">6</td><td>&minus;1.00 &le; z &lt; &minus;0.40</td></tr>
+                    <tr><td>50&ndash;54</td><td><strong>C</strong></td><td class="mono-num">5</td><td>&minus;1.50 &le; z &lt; &minus;1.00</td></tr>
+                    <tr><td>40&ndash;49</td><td><strong>P</strong></td><td class="mono-num">4</td><td>Pass floor (&ge; 40.0, z &lt; &minus;1.50)</td></tr>
+                    <tr><td>&lt;40</td><td><strong>F</strong></td><td class="mono-num">0</td><td>Below passing floor (&lt; 40.0)</td></tr>
                   </tbody>
                 </table>
               </div>
-              <p class="form-hint mt-8">Bands vary by university. Use your university's official table.</p>
+              <p class="form-hint mt-8">In <strong>Relative Grading</strong> (used in CSE1035 &amp; SEM1.xlsx where Class Avg was 86.16 in CSE and 83.36 in PHY), your letter grade depends on both your score and the class mean &mu; &amp; spread &sigma;.</p>
             </details>
 
             <div class="surface-card">
-              <h3>CGPA &rarr; Percentage Converter</h3>
-              <p class="muted mb-12">Convert your 10-point CGPA using standard Indian university formulas.</p>
+              <h3>CGPA &rarr; Percentage &amp; Relative Grade Explorer</h3>
+              <p class="muted mb-12">Convert 10-point CGPA to percentage, or test how Relative vs. Absolute grading shifts your grade.</p>
               <div class="converter-grid">
                 <label>CGPA
                   <input type="number" id="pct-cgpa-input" min="0" max="10" step="0.01" value="7.80" />
@@ -626,6 +630,21 @@
                 <button type="button" class="btn-secondary" id="convert-pct-btn">Convert</button>
                 <div class="big-stat-value" id="pct-result">74.10%</div>
               </div>
+
+              <hr class="subtle-divider" />
+              <h4 style="margin-bottom:8px;">Quick Relative vs. Absolute Grade Check</h4>
+              <div class="form-grid-3">
+                <label>Your Score (/100)
+                  <input type="number" id="rel-exp-score" min="0" max="100" step="0.5" value="80" />
+                </label>
+                <label>Class Mean (&mu;)
+                  <input type="number" id="rel-exp-mean" min="20" max="95" step="0.5" value="72" />
+                </label>
+                <label>Std Dev (&sigma;)
+                  <input type="number" id="rel-exp-std" min="2" max="25" step="0.5" value="10" />
+                </label>
+              </div>
+              <div id="rel-exp-output" class="mt-12"></div>
             </div>
           </div>
 
