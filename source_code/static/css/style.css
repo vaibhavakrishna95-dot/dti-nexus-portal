@@ -1278,3 +1278,135 @@ input[type="range"] { accent-color: var(--accent); }
   font-size: 0.76rem;
   color: var(--text-muted);
 }
+
+
+/* Marks Calculation, Semester Portal & Course Catalog */
+.portal-student-card {
+  background: var(--bg-elevated);
+}
+
+.portal-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px 16px;
+}
+
+.portal-profile-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.85rem;
+}
+
+.portal-profile-grid .muted {
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.marks-tab-pane.hidden {
+  display: none;
+}
+
+.reg-course-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reg-course-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease;
+}
+
+.reg-course-row:hover {
+  border-color: var(--border-strong);
+}
+
+.reg-course-meta {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+.report-banner-header {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--accent-tint);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  margin-bottom: 14px;
+}
+
+.report-banner-header h3 {
+  margin-bottom: 4px;
+}
+
+.grand-total-row td {
+  background: var(--success-tint);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.grade-summary-row td {
+  background: var(--bg-elevated);
+  font-weight: 600;
+}
+
+.step-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.step-list li {
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.subtle-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 14px 0;
+}
+
+.rel-compare-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.rel-compare-card {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+
+.btn-danger-sm {
+  background: var(--danger-tint);
+  color: var(--danger);
+  border: 1px solid rgba(248, 81, 73, 0.35);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-danger-sm:hover {
+  border-color: var(--danger);
+}

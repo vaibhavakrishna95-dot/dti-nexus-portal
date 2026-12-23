@@ -1,0 +1,648 @@
+{
+  "title": "SEM1 Real Cohort Marks & Relative Grading Benchmark (SEM1.xlsx)",
+  "class_averages": {
+    "CSE": 86.16,
+    "PHY": 83.36,
+    "CSE_CA1_CA2_AVG_PCT": 84.38
+  },
+  "formulas_observed": [
+    {
+      "name": "30-Mark Internal Scaling (CA1+CA2)",
+      "formula": "(CA1 + CA2) * 30 / 100",
+      "example": "(47 + 39) * 30 / 100 = 25.80 / 30"
+    },
+    {
+      "name": "4-Subject 400-to-30 Scaling",
+      "formula": "(EC + MAT + PHY + CSE) * 30 / 400",
+      "example": "269 * 30 / 400 = 20.18 / 30"
+    },
+    {
+      "name": "Physics 150-to-60 + Lab(30) + Int(10)",
+      "formula": "ROUND((CA1 + CA2 + FAT) * 60 / 150 + Lab + Int, 0)",
+      "example": "112 * 60 / 150 + 28 + 7 = 79.8 -> 80"
+    },
+    {
+      "name": "CSE 180-Point Conversion",
+      "formula": "ROUND(((CA1 + CA2 + FAT) + Internal_30) / 180 * 100, 0)",
+      "example": "(113 + 28) / 180 * 100 = 78.33 -> 78"
+    },
+    {
+      "name": "Math 240-Point Theory + Lab",
+      "formula": "ROUND(((CA1 + CA2 + FAT) + Lab_90) / 240 * 100, 0)",
+      "example": "(86 + 13 + 70) / 240 * 100 = 70.42 -> 70"
+    }
+  ],
+  "cohort": [
+    {
+      "sl_no": 1,
+      "name": "Phyton",
+      "cse": {
+        "ca1": 35.0,
+        "ca2": 35.0,
+        "fat": 43.0,
+        "total_150": 113.0,
+        "grade": "-"
+      },
+      "phy": {
+        "ca1": 38.0,
+        "ca2": 28.0,
+        "fat": 43.0,
+        "total_150": 109.0,
+        "grade": "-"
+      },
+      "mat": {
+        "ca1": 39.0,
+        "ca2": 36.0,
+        "fat": 27.0,
+        "total_150": 102.0,
+        "grade": "-"
+      },
+      "ec": {
+        "ca1": 25.0,
+        "ca2": 33.0,
+        "fat": 42.0,
+        "total_150": 100.0,
+        "grade": "-"
+      },
+      "sgpa": null,
+      "grand_total_600": 424.0,
+      "phy_converted": {
+        "theory_150": 109,
+        "theory_60": 43.6,
+        "final_100": 79.6,
+        "rounded_100": 80
+      },
+      "cse_converted": {
+        "theory_150": 113,
+        "internal_30": 28,
+        "total_180": 141,
+        "pct_100": 78.33,
+        "rounded_100": 78
+      }
+    },
+    {
+      "sl_no": 2,
+      "name": "Moon",
+      "cse": {
+        "ca1": 30.0,
+        "ca2": 26.0,
+        "fat": 41.0,
+        "total_150": 97.0,
+        "grade": "-"
+      },
+      "phy": {
+        "ca1": 23.0,
+        "ca2": 45.0,
+        "fat": 44.0,
+        "total_150": 112.0,
+        "grade": "-"
+      },
+      "mat": {
+        "ca1": 29.0,
+        "ca2": 36.0,
+        "fat": 25.0,
+        "total_150": 90.0,
+        "grade": "-"
+      },
+      "ec": {
+        "ca1": 18.0,
+        "ca2": 26.0,
+        "fat": 46.0,
+        "total_150": 90.0,
+        "grade": "-"
+      },
+      "sgpa": null,
+      "grand_total_600": 389.0,
+      "phy_converted": {
+        "theory_150": 112,
+        "theory_60": 44.8,
+        "final_100": 79.8,
+        "rounded_100": 80
+      },
+      "cse_converted": {
+        "theory_150": 97,
+        "internal_30": 28,
+        "total_180": 125,
+        "pct_100": 69.44,
+        "rounded_100": 69
+      }
+    },
+    {
+      "sl_no": 3,
+      "name": "Tulasi",
+      "cse": {
+        "ca1": 28.0,
+        "ca2": 27.0,
+        "fat": 40.0,
+        "total_150": 95.0,
+        "grade": "-"
+      },
+      "phy": {
+        "ca1": 36.0,
+        "ca2": 33.0,
+        "fat": 32.0,
+        "total_150": 101.0,
+        "grade": "-"
+      },
+      "mat": {
+        "ca1": 45.0,
+        "ca2": 26.0,
+        "fat": 44.0,
+        "total_150": 115.0,
+        "grade": "-"
+      },
+      "ec": {
+        "ca1": 35.0,
+        "ca2": 30.0,
+        "fat": 0.0,
+        "total_150": 65.0,
+        "grade": "-"
+      },
+      "sgpa": null,
+      "grand_total_600": 376.0,
+      "phy_converted": {
+        "theory_150": 101,
+        "theory_60": 40.4,
+        "final_100": 76.4,
+        "rounded_100": 76
+      },
+      "cse_converted": {
+        "theory_150": 95,
+        "internal_30": 28,
+        "total_180": 123,
+        "pct_100": 68.33,
+        "rounded_100": 68
+      }
+    },
+    {
+      "sl_no": 4,
+      "name": "Rohan",
+      "cse": {
+        "ca1": 20.0,
+        "ca2": 24.0,
+        "fat": 35.0,
+        "total_150": 79.0,
+        "grade": "-"
+      },
+      "phy": {
+        "ca1": 7.0,
+        "ca2": 12.0,
+        "fat": 41.0,
+        "total_150": 60.0,
+        "grade": "-"
+      },
+      "mat": {
+        "ca1": 18.0,
+        "ca2": 17.0,
+        "fat": 25.0,
+        "total_150": 60.0,
+        "grade": "-"
+      },
+      "ec": {
+        "ca1": 14.0,
+        "ca2": 0.0,
+        "fat": 0.0,
+        "total_150": 14.0,
+        "grade": "-"
+      },
+      "sgpa": null,
+      "grand_total_600": 213.0,
+      "phy_converted": {
+        "theory_150": 60,
+        "theory_60": 24.0,
+        "final_100": 59.0,
+        "rounded_100": 59
+      },
+      "cse_converted": {
+        "theory_150": 79,
+        "internal_30": 29,
+        "total_180": 108,
+        "pct_100": 60.0,
+        "rounded_100": 60
+      }
+    },
+    {
+      "sl_no": 5,
+      "name": "R .L",
+      "cse": {
+        "ca1": 27.0,
+        "ca2": 20.0,
+        "fat": 45.0,
+        "total_150": 92.0,
+        "grade": "-"
+      },
+      "phy": {
+        "ca1": 19.0,
+        "ca2": 35.0,
+        "fat": 34.0,
+        "total_150": 88.0,
+        "grade": "-"
+      },
+      "mat": {
+        "ca1": 42.0,
+        "ca2": 37.0,
+        "fat": 26.0,
+        "total_150": 105.0,
+        "grade": "-"
+      },
+      "ec": {
+        "ca1": 18.0,
+        "ca2": 20.0,
+        "fat": 0.0,
+        "total_150": 38.0,
+        "grade": "-"
+      },
+      "sgpa": null,
+      "grand_total_600": 323.0,
+      "phy_converted": {
+        "theory_150": 88,
+        "theory_60": 35.2,
+        "final_100": 69.2,
+        "rounded_100": 69
+      },
+      "cse_converted": {
+        "theory_150": 92,
+        "internal_30": 28,
+        "total_180": 120,
+        "pct_100": 66.67,
+        "rounded_100": 67
+      }
+    },
+    {
+      "sl_no": 6,
+      "name": "Pranav",
+      "cse": {
+        "ca1": 35.0,
+        "ca2": 11.0,
+        "fat": 44.0,
+        "total_150": 90.0,
+        "grade": "B"
+      },
+      "phy": {
+        "ca1": 21.0,
+        "ca2": 27.0,
+        "fat": 33.0,
+        "total_150": 81.0,
+        "grade": "-"
+      },
+      "mat": {
+        "ca1": 33.0,
+        "ca2": 35.0,
+        "fat": 21.0,
+        "total_150": 89.0,
+        "grade": "-"
+      },
+      "ec": {
+        "ca1": 35.0,
+        "ca2": 41.0,
+        "fat": 38.0,
+        "total_150": 114.0,
+        "grade": "A"
+      },
+      "sgpa": 8.42,
+      "grand_total_600": 374.0,
+      "phy_converted": {
+        "theory_150": 81,
+        "theory_60": 32.4,
+        "final_100": 68.4,
+        "rounded_100": 68
+      },
+      "cse_converted": {
+        "theory_150": 90,
+        "internal_30": 28,
+        "total_180": 118,
+        "pct_100": 65.56,
+        "rounded_100": 66
+      }
+    },
+    {
+      "sl_no": 7,
+      "name": "Vaibhava",
+      "cse": {
+        "ca1": 28.0,
+        "ca2": 20.0,
+        "fat": 43.0,
+        "total_150": 91.0,
+        "grade": "B"
+      },
+      "phy": {
+        "ca1": 25.0,
+        "ca2": 18.0,
+        "fat": 36.0,
+        "total_150": 79.0,
+        "grade": "B"
+      },
+      "mat": {
+        "ca1": 47.0,
+        "ca2": 39.0,
+        "fat": 13.0,
+        "total_150": 99.0,
+        "grade": "B"
+      },
+      "ec": {
+        "ca1": 25.0,
+        "ca2": 35.0,
+        "fat": 36.0,
+        "total_150": 96.0,
+        "grade": "B"
+      },
+      "sgpa": null,
+      "grand_total_600": 365.0,
+      "phy_converted": {
+        "theory_150": 79,
+        "theory_60": 31.6,
+        "final_100": 65.6,
+        "rounded_100": 66
+      },
+      "cse_converted": {
+        "theory_150": 91,
+        "internal_30": 29,
+        "total_180": 120,
+        "pct_100": 66.67,
+        "rounded_100": 67
+      }
+    },
+    {
+      "sl_no": 8,
+      "name": "Iron",
+      "cse": {
+        "ca1": 25.0,
+        "ca2": 29.0,
+        "fat": 39.0,
+        "total_150": 93.0,
+        "grade": "-"
+      },
+      "phy": {
+        "ca1": 13.0,
+        "ca2": 44.0,
+        "fat": 43.0,
+        "total_150": 100.0,
+        "grade": "-"
+      },
+      "mat": {
+        "ca1": 25.0,
+        "ca2": 27.0,
+        "fat": 39.0,
+        "total_150": 91.0,
+        "grade": "-"
+      },
+      "ec": {
+        "ca1": 23.0,
+        "ca2": 28.0,
+        "fat": 45.0,
+        "total_150": 96.0,
+        "grade": "-"
+      },
+      "sgpa": null,
+      "grand_total_600": 380.0,
+      "phy_converted": {
+        "theory_150": 100,
+        "theory_60": 40.0,
+        "final_100": 76.0,
+        "rounded_100": 76
+      },
+      "cse_converted": {
+        "theory_150": 93,
+        "internal_30": 29,
+        "total_180": 122,
+        "pct_100": 67.78,
+        "rounded_100": 68
+      }
+    },
+    {
+      "sl_no": 9,
+      "name": "Kitten",
+      "cse": {
+        "ca1": 28.0,
+        "ca2": 12.0,
+        "fat": 34.0,
+        "total_150": 74.0,
+        "grade": "-"
+      },
+      "phy": {
+        "ca1": 27.0,
+        "ca2": 19.0,
+        "fat": 32.0,
+        "total_150": 78.0,
+        "grade": "-"
+      },
+      "mat": {
+        "ca1": 0.0,
+        "ca2": 32.0,
+        "fat": 17.0,
+        "total_150": 49.0,
+        "grade": "-"
+      },
+      "ec": {
+        "ca1": 12.0,
+        "ca2": 0.0,
+        "fat": 0.0,
+        "total_150": 12.0,
+        "grade": "-"
+      },
+      "sgpa": null,
+      "grand_total_600": 213.0,
+      "phy_converted": {
+        "theory_150": 78,
+        "theory_60": 31.2,
+        "final_100": 64.2,
+        "rounded_100": 64
+      },
+      "cse_converted": {
+        "theory_150": 74,
+        "internal_30": 28,
+        "total_180": 102,
+        "pct_100": 56.67,
+        "rounded_100": 57
+      }
+    },
+    {
+      "sl_no": 10,
+      "name": "Panda",
+      "cse": {
+        "ca1": 29.0,
+        "ca2": 5.0,
+        "fat": 40.0,
+        "total_150": 74.0,
+        "grade": "-"
+      },
+      "phy": {
+        "ca1": 9.0,
+        "ca2": 29.0,
+        "fat": 28.0,
+        "total_150": 66.0,
+        "grade": "-"
+      },
+      "mat": {
+        "ca1": 35.0,
+        "ca2": 29.0,
+        "fat": 10.0,
+        "total_150": 74.0,
+        "grade": "-"
+      },
+      "ec": {
+        "ca1": 0.0,
+        "ca2": 27.0,
+        "fat": 0.0,
+        "total_150": 27.0,
+        "grade": "-"
+      },
+      "sgpa": null,
+      "grand_total_600": 241.0,
+      "phy_converted": {
+        "theory_150": 66,
+        "theory_60": 26.4,
+        "final_100": 61.4,
+        "rounded_100": 61
+      },
+      "cse_converted": {
+        "theory_150": 74,
+        "internal_30": 29,
+        "total_180": 103,
+        "pct_100": 57.22,
+        "rounded_100": 57
+      }
+    },
+    {
+      "sl_no": 11,
+      "name": "Sanjana",
+      "cse": {
+        "ca1": 24.0,
+        "ca2": 16.0,
+        "fat": 30.0,
+        "total_150": 70.0,
+        "grade": "-"
+      },
+      "phy": {
+        "ca1": 30.0,
+        "ca2": 29.0,
+        "fat": 39.0,
+        "total_150": 98.0,
+        "grade": "-"
+      },
+      "mat": {
+        "ca1": 35.0,
+        "ca2": 30.0,
+        "fat": 25.0,
+        "total_150": 90.0,
+        "grade": "-"
+      },
+      "ec": {
+        "ca1": 29.0,
+        "ca2": 30.0,
+        "fat": 0.0,
+        "total_150": 59.0,
+        "grade": "-"
+      },
+      "sgpa": null,
+      "grand_total_600": 317.0,
+      "phy_converted": {
+        "theory_150": 99,
+        "theory_60": 39.6,
+        "final_100": 75.6,
+        "rounded_100": 76
+      },
+      "cse_converted": {
+        "theory_150": 70,
+        "internal_30": 29,
+        "total_180": 99,
+        "pct_100": 55.0,
+        "rounded_100": 55
+      }
+    },
+    {
+      "sl_no": 12,
+      "name": "Kushal",
+      "cse": {
+        "ca1": 25.0,
+        "ca2": 13.0,
+        "fat": 28.0,
+        "total_150": 66.0,
+        "grade": "E"
+      },
+      "phy": {
+        "ca1": 18.0,
+        "ca2": 17.0,
+        "fat": 26.0,
+        "total_150": 61.0,
+        "grade": "B"
+      },
+      "mat": {
+        "ca1": 42.0,
+        "ca2": 25.0,
+        "fat": 11.0,
+        "total_150": 78.0,
+        "grade": "D"
+      },
+      "ec": {
+        "ca1": 31.0,
+        "ca2": 28.0,
+        "fat": 36.0,
+        "total_150": 95.0,
+        "grade": "B"
+      },
+      "sgpa": 7.53,
+      "grand_total_600": 300.0,
+      "phy_converted": {
+        "theory_150": 61,
+        "theory_60": 24.4,
+        "final_100": 58.4,
+        "rounded_100": 58
+      },
+      "cse_converted": {
+        "theory_150": 66,
+        "internal_30": 27,
+        "total_180": 93,
+        "pct_100": 51.67,
+        "rounded_100": 52
+      }
+    },
+    {
+      "sl_no": 13,
+      "name": "Aruna",
+      "cse": {
+        "ca1": 15.0,
+        "ca2": 4.0,
+        "fat": 44.0,
+        "total_150": 63.0,
+        "grade": "-"
+      },
+      "phy": {
+        "ca1": 13.0,
+        "ca2": 16.0,
+        "fat": 31.0,
+        "total_150": 60.0,
+        "grade": "-"
+      },
+      "mat": {
+        "ca1": 0.0,
+        "ca2": 0.0,
+        "fat": 0.0,
+        "total_150": 0.0,
+        "grade": "-"
+      },
+      "ec": {
+        "ca1": 0.0,
+        "ca2": 18.0,
+        "fat": 0.0,
+        "total_150": 18.0,
+        "grade": "-"
+      },
+      "sgpa": null,
+      "grand_total_600": 141.0,
+      "phy_converted": {
+        "theory_150": 60,
+        "theory_60": 24.0,
+        "final_100": 59.0,
+        "rounded_100": 59
+      },
+      "cse_converted": {
+        "theory_150": 63,
+        "internal_30": 27,
+        "total_180": 90,
+        "pct_100": 50.0,
+        "rounded_100": 50
+      }
+    }
+  ]
+}

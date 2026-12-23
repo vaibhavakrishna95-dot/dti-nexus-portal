@@ -137,6 +137,7 @@ class SQLAcademicDB:
                         ("DTI24CS001", "Aarav Sharma", "aarav.sharma@dti.edu", "CSE", 5, "FAANG & Distributed Systems", now),
                         ("DTI24AI014", "Ananya Nair", "ananya.nair@dti.edu", "AIDS", 4, "Applied GenAI & MLOps", now),
                         ("DTI24EC022", "Rohan Kulkarni", "rohan.k@dti.edu", "ECE", 6, "VLSI & Embedded Firmware", now),
+                        ("A866109525019", "Vaibhava Krishna S K", "vaibhava.k@aset.amity.edu", "AIDS", 3, "Data Analytics & AI Systems", now),
                     ],
                 )
 
@@ -161,6 +162,13 @@ class SQLAcademicDB:
                         ("AI401", "Generative AI & Vector Databases", "AIDS", 4, 4.0),
                         ("EC301", "Digital VLSI Design", "ECE", 3, 4.0),
                         ("EC401", "Embedded Systems & RTOS", "ECE", 4, 4.0),
+                        ("CSE1035", "Fundamentals of Artificial Intelligence and Machine Learning", "AIDS", 3, 3.0),
+                        ("CSE1041", "Programming in C and C++", "CSE", 1, 4.0),
+                        ("CSE2001", "Data Structures and Algorithms (Fall 2026-27)", "CSE", 2, 4.0),
+                        ("CSE2007", "Relational Database Management System", "CSE", 3, 3.0),
+                        ("ECE1001", "Fundamentals of Electrical and Electronics Engineering", "ECE", 1, 4.0),
+                        ("MAT1013", "Statistics and Probability", "AIDS", 1, 3.0),
+                        ("PHY1004", "Engineering Physics", "CSE", 1, 3.0),
                     ],
                 )
 
@@ -169,6 +177,7 @@ class SQLAcademicDB:
                 aarav_id = conn.execute("SELECT id FROM students WHERE roll_number='DTI24CS001'").fetchone()[0]
                 ananya_id = conn.execute("SELECT id FROM students WHERE roll_number='DTI24AI014'").fetchone()[0]
                 rohan_id = conn.execute("SELECT id FROM students WHERE roll_number='DTI24EC022'").fetchone()[0]
+                vaibhava_id = conn.execute("SELECT id FROM students WHERE roll_number='A866109525019'").fetchone()[0]
 
                 subj_map = {r["code"]: r["id"] for r in conn.execute("SELECT id, code FROM subjects")}
                 seed_grades = [
@@ -184,6 +193,13 @@ class SQLAcademicDB:
                     (ananya_id, subj_map["AI401"], "O", now),
                     (rohan_id, subj_map["EC301"], "A+", now),
                     (rohan_id, subj_map["EC401"], "A", now),
+                    (vaibhava_id, subj_map["CSE1041"], "A+", now),
+                    (vaibhava_id, subj_map["ECE1001"], "A+", now),
+                    (vaibhava_id, subj_map["MAT1013"], "A+", now),
+                    (vaibhava_id, subj_map["PHY1004"], "A", now),
+                    (vaibhava_id, subj_map["CSE2001"], "A+", now),
+                    (vaibhava_id, subj_map["CSE1035"], "O", now),
+                    (vaibhava_id, subj_map["CSE2007"], "A", now),
                 ]
                 conn.executemany(
                     "INSERT INTO grades (student_id, subject_id, grade, updated_at) VALUES (?, ?, ?, ?)",

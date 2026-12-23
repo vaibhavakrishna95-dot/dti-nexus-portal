@@ -26,6 +26,11 @@ from core.advanced_python import (
     run_concurrent_tasks,
 )
 from core.doc_store import MongoDocumentStore
+from core.marks_engine import (
+    calculate_course_marks,
+    get_semesters_and_marks_payload,
+    query_courses,
+)
 from core.sql_db import SQLAcademicDB
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -139,6 +144,8 @@ def create_app(data_dir: Path | None = None) -> Flask:
                 "companies": lambda: doc_store.collection("companies").find(),
                 "interview_levels": lambda: doc_store.collection("interview_levels").find(),
                 "higher_studies": lambda: doc_store.collection("higher_studies").find(),
+                "marks_portal": get_semesters_and_marks_payload,
+                "course_catalog": lambda: query_courses(limit=150),
                 "system": lambda: {
                     "sql": sql_db.health_check(),
                     "docstore": doc_store.health_check(),
@@ -271,6 +278,35 @@ def create_app(data_dir: Path | None = None) -> Flask:
         ]
         report = java_bridge.compute_cgpa_via_java_or_python(0, "Simulation", "ALL", items)
         return jsonify({"ok": True, "report": report.to_dict(), "classification": classify_cgpa(report.cgpa)})
+
+    # --- Course Catalog & Marks Calculation Engine ---
+    @app.get("/api/courses")
+    def list_courses_catalog() -> Any:
+        q = request.args.get("q", "")
+        category = request.args.get("category", "ALL")
+        dataset = request.args.get("dataset", "ALL")
+        limit = min(600, max(10, int(request.args.get("limit", 200))))
+        return jsonify({"ok": True, **query_courses(query=q, category=category, dataset=dataset, limit=limit)})
+
+    @app.get("/api/marks/semesters")
+    def marks_semesters() -> Any:
+        return jsonify({"ok": True, **get_semesters_and_marks_payload()})
+
+    @app.post("/api/marks/calculate")
+    @require_json_fields("components")
+    def calculate_marks_route() -> Any:
+        p = request.get_json()
+        try:
+            report = calculate_course_marks(
+                raw_components=list(p["components"]),
+                grading_type=str(p.get("grading_type", "Relative")),
+                class_mean=float(p.get("class_mean", 75.0)),
+                class_std=float(p.get("class_std", 10.0)),
+                credits=float(p.get("credits", 3.0)),
+            )
+            return jsonify({"ok": True, "report": report})
+        except (TypeError, ValueError) as exc:
+            return jsonify({"ok": False, "error": str(exc)}), 400
 
     # --- Exam Conduction (SQLite) ---
     @app.get("/api/exam/questions")
