@@ -12,10 +12,14 @@
     examQuestions: [],
     examTimerId: null,
     examSeconds: 0,
+    marksTab: "semester-view",
+    catalogMode: "unique",
+    calcComponents: [],
   };
 
   const MODULE_CARDS = [
-    { id: "sec-cgpa", title: "CGPA & Grade Ledger", desc: "Semester SGPA/CGPA tracker, 10-point table, and percentage converter" },
+    { id: "sec-marks", title: "Marks & Courses Portal", desc: "Consolidated marks report, component conversion, 115-course catalog & SEM1 benchmark" },
+    { id: "sec-cgpa", title: "CGPA & Grade Ledger", desc: "Semester SGPA/CGPA tracker, relative/absolute grade guide, and converter" },
     { id: "sec-companies", title: "Companies & Pay", desc: "CGPA & backlog eligibility check plus fresher salary tiers" },
     { id: "sec-exam", title: "IA & Mock Exams", desc: "Timed technical MCQs with instant review and attempt history" },
     { id: "sec-branch-select", title: "Branch Finder", desc: "Interest-based branch match and alternatives to regular B.E." },
@@ -147,6 +151,7 @@
   function renderAll() {
     renderTelemetry();
     renderOverview();
+    renderMarksPortal();
     renderFlashNews();
     renderFutureScope();
     renderBranchIdeas();
@@ -245,6 +250,611 @@
           </div>`;
       });
     }
+
+    // 4. Relative vs Absolute Grade Explorer in CGPA module
+    ["rel-exp-score", "rel-exp-mean", "rel-exp-std"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", updateRelativeExplorer);
+    });
+    updateRelativeExplorer();
+  }
+
+  function updateRelativeExplorer() {
+    const sEl = document.getElementById("rel-exp-score");
+    const mEl = document.getElementById("rel-exp-mean");
+    const sdEl = document.getElementById("rel-exp-std");
+    const out = document.getElementById("rel-exp-output");
+    if (!sEl || !mEl || !sdEl || !out) return;
+
+    const score = Math.max(0, Math.min(100, parseFloat(sEl.value) || 0));
+    const mean = parseFloat(mEl.value) || 72;
+    const std = Math.max(1, parseFloat(sdEl.value) || 10);
+    const z = (score - mean) / std;
+
+    const absBand = [
+      [90, "O", 10],
+      [80, "A+", 9],
+      [70, "A", 8],
+      [60, "B+", 7],
+      [55, "B", 6],
+      [50, "C", 5],
+      [40, "P", 4],
+      [0, "F", 0],
+    ].find(([t]) => score >= t);
+
+    let relGrade = "P";
+    let relPts = 4;
+    if (score < 40) { relGrade = "F"; relPts = 0; }
+    else if (z >= 1.5) { relGrade = "O"; relPts = 10; }
+    else if (z >= 0.8) { relGrade = "A+"; relPts = 9; }
+    else if (z >= 0.2) { relGrade = "A"; relPts = 8; }
+    else if (z >= -0.4) { relGrade = "B+"; relPts = 7; }
+    else if (z >= -1.0) { relGrade = "B"; relPts = 6; }
+    else if (z >= -1.5) { relGrade = "C"; relPts = 5; }
+
+    out.innerHTML = `
+      <div class="rel-compare-box">
+        <div class="rel-compare-card">
+          <div class="muted">Absolute Grade</div>
+          <div style="font-size:1.15rem; font-weight:700; margin-top:2px;">${absBand[1]} <span class="mono-accent">(${absBand[2]} pts)</span></div>
+          <div class="form-hint">Fixed 10-point score band</div>
+        </div>
+        <div class="rel-compare-card">
+          <div class="muted">Relative Grade (z = ${z >= 0 ? "+" : ""}${z.toFixed(2)})</div>
+          <div style="font-size:1.15rem; font-weight:700; margin-top:2px;">${relGrade} <span class="mono-accent">(${relPts} pts)</span></div>
+          <div class="form-hint">&mu;=${mean.toFixed(1)}, &sigma;=${std.toFixed(1)}</div>
+        </div>
+      </div>`;
+  }
+
+  // --- 7B. Marks Calculation, Registered Semesters, Course Catalog & SEM1 Benchmark ---
+  function renderMarksPortal() {
+    const mp = state.data.marks_portal;
+    const cat = state.data.course_catalog;
+    if (!mp || !cat) return;
+
+    // Profile
+    const prof = mp.student_profile;
+    const profEl = document.getElementById("portal-student-profile");
+    if (profEl && prof) {
+      profEl.innerHTML = `
+        <div><span class="muted">Enrollment #</span><strong class="mono-accent">${esc(prof.enrollment_no)}</strong></div>
+        <div><span class="muted">Student Name</span><strong>${esc(prof.name)}</strong></div>
+        <div><span class="muted">School</span><strong>${esc(prof.school)}</strong></div>
+        <div><span class="muted">Program</span><strong>${esc(prof.program)}</strong></div>
+        <div><span class="muted">Year Admitted</span><strong class="mono-num">${esc(prof.year_admitted)}</strong></div>
+      `;
+    }
+
+    // Tabs
+    document.querySelectorAll("[data-marks-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchMarksTab(btn.dataset.marksTab));
+    });
+
+    // Semester selector
+    const semSel = document.getElementById("portal-semester-select");
+    const semKeys = Object.keys(mp.semesters || {});
+    if (semSel && semKeys.length > 0) {
+      semSel.innerHTML = semKeys.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+      semSel.addEventListener("change", () => renderRegisteredCourses(semSel.value));
+      renderRegisteredCourses(semSel.value);
+    }
+
+    // Calculator
+    initMarksCalculator();
+
+    // Course Catalog
+    initCourseCatalog();
+
+    // SEM1 Benchmark
+    renderSem1Benchmark();
+  }
+
+  function switchMarksTab(tabId) {
+    state.marksTab = tabId;
+    document.querySelectorAll("[data-marks-tab]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.marksTab === tabId);
+    });
+    document.querySelectorAll(".marks-tab-pane").forEach((p) => {
+      const match = p.id === `marks-tab-${tabId}`;
+      p.classList.toggle("hidden", !match);
+      p.classList.toggle("active", match);
+    });
+  }
+
+  function renderRegisteredCourses(semesterName) {
+    const mp = state.data.marks_portal;
+    const list = (mp.semesters || {})[semesterName] || [];
+    const panel = document.getElementById("registered-courses-panel");
+    const reportPanel = document.getElementById("consolidated-report-panel");
+    if (!panel) return;
+    if (reportPanel) reportPanel.classList.add("hidden");
+
+    panel.innerHTML = `
+      <div class="toolbar-row" style="margin-bottom:10px;">
+        <h4>Registered Courses (${esc(semesterName)})</h4>
+        <span class="chip">${list.length} Course Entries</span>
+      </div>
+      <div class="reg-course-list">
+        ${list
+          .map(
+            (c) => `
+          <div class="reg-course-row">
+            <div>
+              <div><strong class="mono-accent">${esc(c.code)}</strong> &mdash; <strong>${esc(c.title)}</strong></div>
+              <div class="reg-course-meta">${esc(c.slot)} | ${esc(c.room)} | ${esc(c.faculty)} &middot; <span class="chip">${esc(c.course_type)}</span> <span class="chip chip-blue">${esc(c.grading_type)}</span></div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span class="mono-num" style="font-size:0.84rem;">${Number(c.report.grand_total).toFixed(2)} / 100</span>
+              <button type="button" class="btn-primary btn-sm" data-view-course="${esc(c.id)}">View Marks</button>
+            </div>
+          </div>`
+          )
+          .join("")}
+      </div>`;
+
+    panel.querySelectorAll("[data-view-course]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const course = list.find((item) => item.id === btn.dataset.viewCourse);
+        if (course) openConsolidatedReport(course);
+      });
+    });
+  }
+
+  function openConsolidatedReport(course) {
+    const panel = document.getElementById("consolidated-report-panel");
+    const regPanel = document.getElementById("registered-courses-panel");
+    if (!panel) return;
+
+    const rep = course.report;
+    if (regPanel) regPanel.classList.add("hidden");
+    panel.classList.remove("hidden");
+
+    panel.innerHTML = `
+      <div class="toolbar-row mb-12">
+        <button type="button" class="btn-secondary btn-sm" id="back-to-reg-courses-btn">&larr; Back to Courses</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-primary btn-sm" id="edit-in-calc-btn">Customize in Calculator</button>
+        </div>
+      </div>
+
+      <div class="report-banner-header">
+        <h3>Consolidated Marks &amp; Grade Report</h3>
+        <p style="font-size:0.83rem;">
+          <strong>Course:</strong> ${esc(course.code)} &mdash; ${esc(course.title)} |
+          <strong>Slot:</strong> ${esc(course.slot)} |
+          <strong>Faculty:</strong> ${esc(course.faculty)} |
+          <strong>Type:</strong> ${esc(course.course_type)} |
+          <strong>Grading Type:</strong> ${esc(course.grading_type)}
+        </p>
+      </div>
+
+      <div class="table-wrap mb-16">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Actual</th>
+              <th>Converted</th>
+              <th>Weightage / Max</th>
+              <th>Conversion Formula</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rep.components
+              .map(
+                (comp) => `
+              <tr>
+                <td><strong>${esc(comp.name)}</strong></td>
+                <td class="mono-num">${comp.actual}</td>
+                <td class="mono-accent">${Number(comp.converted).toFixed(2)}</td>
+                <td class="mono-num">${comp.weightage}</td>
+                <td><code>${esc(comp.formula)}</code></td>
+              </tr>`
+              )
+              .join("")}
+            <tr class="grand-total-row">
+              <td>GRAND TOTAL</td>
+              <td>&mdash;</td>
+              <td class="mono-num" style="font-size:1.05rem;">${Number(rep.grand_total).toFixed(2)}</td>
+              <td class="mono-num">100</td>
+              <td>Pace: ${Number(rep.current_pace_percent).toFixed(1)}% (Projected: ${esc(rep.grading_type === "Relative" ? rep.relative.projected_grade : rep.absolute.projected_grade)})</td>
+            </tr>
+            <tr class="grade-summary-row">
+              <td>GRADE</td>
+              <td colspan="4">
+                <span class="chip chip-blue">${rep.is_partial ? "[—] Pending full components" : `${esc(rep.active_grade)} (${rep.active_grade_point} pts)`}</span>
+                <span class="muted" style="margin-left:8px;">All ${rep.components.length} component${rep.components.length === 1 ? "" : "s"} entered &middot; Grand Total is out of 100.</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4 style="margin-bottom:8px;">${esc(course.code)} &mdash; ${esc(course.title)} (${esc(course.slot)})</h4>
+      <div class="table-wrap mb-16">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Marks Obtained</th>
+              <th>Max Marks</th>
+              <th>Percentage</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rep.components
+              .map(
+                (comp) => `
+              <tr>
+                <td>${esc(comp.name)}</td>
+                <td class="mono-num">${Number(comp.actual).toFixed(2)}</td>
+                <td class="mono-num">${comp.max_marks}</td>
+                <td class="mono-accent">${Number(comp.percentage).toFixed(1)}%</td>
+              </tr>`
+              )
+              .join("")}
+            <tr class="grand-total-row">
+              <td>Total</td>
+              <td class="mono-num">${Number(rep.actual_total).toFixed(2)}</td>
+              <td class="mono-num">${rep.max_total}</td>
+              <td class="mono-accent">${Number(rep.overall_raw_percentage).toFixed(1)}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4 style="margin-bottom:8px;">Step-by-Step Marks &amp; Grade Calculation</h4>
+      <ul class="step-list">
+        ${rep.explanation_steps.map((s) => `<li>${esc(s)}</li>`).join("")}
+      </ul>
+    `;
+
+    document.getElementById("back-to-reg-courses-btn").addEventListener("click", () => {
+      panel.classList.add("hidden");
+      if (regPanel) regPanel.classList.remove("hidden");
+    });
+
+    document.getElementById("edit-in-calc-btn").addEventListener("click", () => {
+      loadComponentsIntoCalculator(course.components, course.grading_type, course.credits, course.scheme);
+      switchMarksTab("calculator-view");
+    });
+  }
+
+  function initMarksCalculator() {
+    const mp = state.data.marks_portal;
+    const schemeSel = document.getElementById("calc-scheme-select");
+    const addBtn = document.getElementById("add-comp-row-btn");
+    const runBtn = document.getElementById("run-marks-calc-btn");
+    const videoBtn = document.getElementById("load-video-example-btn");
+    const gradingSel = document.getElementById("calc-grading-type");
+    if (!mp || !schemeSel) return;
+
+    const schemes = mp.schemes || {};
+    schemeSel.innerHTML = Object.entries(schemes)
+      .map(([k, v]) => `<option value="${esc(k)}">${esc(v.label)}</option>`)
+      .join("");
+
+    schemeSel.addEventListener("change", () => {
+      const preset = schemes[schemeSel.value];
+      if (preset) {
+        state.calcComponents = preset.components.map((c) => ({ ...c }));
+        renderCalcComponentRows();
+        runMarksCalculation();
+      }
+    });
+
+    if (addBtn) {
+      addBtn.addEventListener("click", () => {
+        state.calcComponents.push({ name: `Component ${state.calcComponents.length + 1}`, actual: 40, max_marks: 50, weightage: 20 });
+        renderCalcComponentRows();
+      });
+    }
+
+    if (runBtn) runBtn.addEventListener("click", runMarksCalculation);
+    if (gradingSel) gradingSel.addEventListener("change", runMarksCalculation);
+
+    if (videoBtn) {
+      videoBtn.addEventListener("click", () => {
+        loadComponentsIntoCalculator([{ name: "CA1", actual: 45, max_marks: 50, weightage: 20 }], "Relative", 3, "ug_integrated");
+        toast("Loaded video example: CSE1035 CA1 (45/50 -> 18.00/20).");
+      });
+    }
+
+    const firstScheme = schemes.ug_integrated;
+    if (firstScheme) {
+      state.calcComponents = firstScheme.components.map((c) => ({ ...c }));
+      renderCalcComponentRows();
+      runMarksCalculation();
+    }
+  }
+
+  function loadComponentsIntoCalculator(components, gradingType = "Relative", credits = 3, schemeKey = "") {
+    const schemeSel = document.getElementById("calc-scheme-select");
+    const gradingSel = document.getElementById("calc-grading-type");
+    const creditsIn = document.getElementById("calc-credits-input");
+    if (schemeSel && schemeKey && state.data.marks_portal.schemes[schemeKey]) {
+      schemeSel.value = schemeKey;
+    }
+    if (gradingSel) gradingSel.value = gradingType;
+    if (creditsIn) creditsIn.value = credits;
+    state.calcComponents = components.map((c) => ({ ...c }));
+    renderCalcComponentRows();
+    runMarksCalculation();
+  }
+
+  function renderCalcComponentRows() {
+    const tbody = document.getElementById("calc-components-tbody");
+    if (!tbody) return;
+    tbody.innerHTML = state.calcComponents
+      .map((c, idx) => {
+        const conv = c.max_marks > 0 ? ((c.actual / c.max_marks) * c.weightage).toFixed(2) : "0.00";
+        return `
+        <tr>
+          <td><input type="text" data-c-idx="${idx}" data-c-field="name" value="${esc(c.name)}" /></td>
+          <td><input type="number" step="0.5" min="0" data-c-idx="${idx}" data-c-field="actual" value="${c.actual}" /></td>
+          <td><input type="number" step="1" min="1" data-c-idx="${idx}" data-c-field="max_marks" value="${c.max_marks}" /></td>
+          <td><input type="number" step="0.5" min="0" data-c-idx="${idx}" data-c-field="weightage" value="${c.weightage}" /></td>
+          <td class="mono-accent" id="calc-row-conv-${idx}">${conv}</td>
+          <td><button type="button" class="btn-danger-sm" data-c-del="${idx}">Remove</button></td>
+        </tr>`;
+      })
+      .join("");
+
+    tbody.querySelectorAll("input[data-c-idx]").forEach((inp) => {
+      inp.addEventListener("input", () => {
+        const idx = Number(inp.dataset.cIdx);
+        const field = inp.dataset.cField;
+        state.calcComponents[idx][field] = field === "name" ? inp.value : parseFloat(inp.value) || 0;
+        const c = state.calcComponents[idx];
+        const cell = document.getElementById(`calc-row-conv-${idx}`);
+        if (cell) {
+          cell.textContent = c.max_marks > 0 ? ((c.actual / c.max_marks) * c.weightage).toFixed(2) : "0.00";
+        }
+      });
+    });
+
+    tbody.querySelectorAll("[data-c-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (state.calcComponents.length <= 1) {
+          toast("Keep at least one component.");
+          return;
+        }
+        state.calcComponents.splice(Number(btn.dataset.cDel), 1);
+        renderCalcComponentRows();
+        runMarksCalculation();
+      });
+    });
+  }
+
+  async function runMarksCalculation() {
+    const out = document.getElementById("calc-live-result-body");
+    if (!out) return;
+    const gradingType = document.getElementById("calc-grading-type")?.value || "Relative";
+    const classMean = parseFloat(document.getElementById("calc-mean-input")?.value) || 75;
+    const classStd = parseFloat(document.getElementById("calc-std-input")?.value) || 10;
+    const credits = parseFloat(document.getElementById("calc-credits-input")?.value) || 3;
+
+    try {
+      const res = await api("/api/marks/calculate", {
+        method: "POST",
+        body: JSON.stringify({
+          components: state.calcComponents,
+          grading_type: gradingType,
+          class_mean: classMean,
+          class_std: classStd,
+          credits,
+        }),
+      });
+      const r = res.report;
+      out.innerHTML = `
+        <div class="cgpa-kpi-row" style="margin-bottom:12px;">
+          <div class="metric-box"><div class="metric-val">${Number(r.grand_total).toFixed(2)}</div><div class="metric-lbl">Grand Total (/100)</div></div>
+          <div class="metric-box"><div class="metric-val">${esc(r.active_grade)}</div><div class="metric-lbl">Active (${esc(r.grading_type)})</div></div>
+          <div class="metric-box"><div class="metric-val">${esc(r.absolute.grade)}</div><div class="metric-lbl">Absolute (${r.absolute.grade_point} pts)</div></div>
+          <div class="metric-box"><div class="metric-val">${esc(r.relative.grade)}</div><div class="metric-lbl">Relative (z=${r.relative.z_score >= 0 ? "+" : ""}${r.relative.z_score})</div></div>
+        </div>
+        <h4 style="margin-bottom:8px;">Step-by-Step Calculation</h4>
+        <ul class="step-list">
+          ${r.explanation_steps.map((step) => `<li>${esc(step)}</li>`).join("")}
+        </ul>`;
+    } catch (err) {
+      out.innerHTML = `<p class="muted" style="color:var(--danger);">${esc(err.message)}</p>`;
+    }
+  }
+
+  function initCourseCatalog() {
+    const cat = state.data.course_catalog;
+    if (!cat) return;
+
+    const catSel = document.getElementById("catalog-category-select");
+    const dsSel = document.getElementById("catalog-dataset-select");
+    const searchIn = document.getElementById("catalog-search-input");
+
+    if (catSel) {
+      catSel.innerHTML = `<option value="ALL">All Categories</option>` + (cat.categories || []).map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      catSel.addEventListener("change", fetchAndRenderCatalog);
+    }
+    if (dsSel) {
+      dsSel.innerHTML = `<option value="ALL">All Datasets</option>` + (cat.datasets || []).map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+      dsSel.addEventListener("change", fetchAndRenderCatalog);
+    }
+    if (searchIn) {
+      searchIn.addEventListener("input", fetchAndRenderCatalog);
+    }
+
+    document.querySelectorAll("[data-catalog-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.catalogMode = btn.dataset.catalogMode;
+        document.querySelectorAll("[data-catalog-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderCatalogTable(state.data.course_catalog);
+      });
+    });
+
+    renderCatalogTable(cat);
+  }
+
+  async function fetchAndRenderCatalog() {
+    const q = document.getElementById("catalog-search-input")?.value || "";
+    const category = document.getElementById("catalog-category-select")?.value || "ALL";
+    const dataset = document.getElementById("catalog-dataset-select")?.value || "ALL";
+    const url = `/api/courses?q=${encodeURIComponent(q)}&category=${encodeURIComponent(category)}&dataset=${encodeURIComponent(dataset)}&limit=250`;
+    try {
+      const res = await api(url);
+      state.data.course_catalog = res;
+      renderCatalogTable(res);
+    } catch (err) {
+      toast(`Catalog filter error: ${err.message}`);
+    }
+  }
+
+  function renderCatalogTable(cat) {
+    const wrap = document.getElementById("catalog-table-wrap");
+    const stats = document.getElementById("catalog-stats-line");
+    if (!wrap || !cat) return;
+
+    if (stats) {
+      stats.textContent = `Showing ${state.catalogMode === "unique" ? `${cat.courses.length} of ${cat.matched_unique} unique courses` : `${cat.offerings.length} of ${cat.matched_offerings} faculty/slot offerings`} (Total dataset: ${cat.total_unique} unique courses, ${cat.total_offerings} offerings).`;
+    }
+
+    if (state.catalogMode === "unique") {
+      wrap.innerHTML = `
+        <table class="data-table">
+          <thead>
+            <tr><th>Code</th><th>Course Title</th><th>Category</th><th>L-P-C</th><th>Sample Faculty</th><th>Sample Slots</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            ${cat.courses
+              .map(
+                (c) => `
+              <tr>
+                <td class="mono-accent">${esc(c.code)}</td>
+                <td><strong>${esc(c.title)}</strong></td>
+                <td><span class="chip">${esc(c.category)}</span></td>
+                <td class="mono-num">${c.l}-${c.p}-${c.c}</td>
+                <td>${esc(c.sample_faculty)}</td>
+                <td class="mono-num">${esc(c.sample_slots)}</td>
+                <td style="white-space:nowrap;">
+                  <button type="button" class="btn-ghost btn-sm" data-cat-calc="${esc(c.code)}" data-cat-credits="${c.c || 3}" data-cat-p="${c.p || 0}" data-cat-l="${c.l || 0}">Marks Calc</button>
+                  <button type="button" class="btn-secondary btn-sm" data-cat-ledger="${esc(c.code)}" data-cat-title="${esc(c.title)}" data-cat-credits="${c.c || 3}">+ Ledger</button>
+                </td>
+              </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>`;
+    } else {
+      wrap.innerHTML = `
+        <table class="data-table">
+          <thead>
+            <tr><th>Code</th><th>Course Title</th><th>Category</th><th>L-P-C</th><th>Theory Faculty (Slot)</th><th>Lab Faculty (Slot)</th><th>Source</th></tr>
+          </thead>
+          <tbody>
+            ${cat.offerings
+              .map(
+                (o) => `
+              <tr>
+                <td class="mono-accent">${esc(o.code)}</td>
+                <td>${esc(o.title)}</td>
+                <td><span class="chip">${esc(o.category)}</span></td>
+                <td class="mono-num">${o.l}-${o.p}-${o.c}</td>
+                <td>${esc(o.theory_faculty)} <span class="mono-accent">(${esc(o.theory_slot)})</span></td>
+                <td>${esc(o.lab_faculty)} <span class="mono-accent">(${esc(o.lab_slot)})</span></td>
+                <td><span class="chip chip-blue">${esc(o.dataset)}</span></td>
+              </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>`;
+    }
+
+    wrap.querySelectorAll("[data-cat-calc]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const l = Number(btn.dataset.catL);
+        const p = Number(btn.dataset.catP);
+        const credits = Number(btn.dataset.catCredits) || 3;
+        const schemeKey = l === 0 && p > 0 ? "ug_lab" : p === 0 ? "ug_theory" : "ug_integrated";
+        const preset = state.data.marks_portal.schemes[schemeKey];
+        loadComponentsIntoCalculator(preset.components, "Relative", credits, schemeKey);
+        switchMarksTab("calculator-view");
+        toast(`Loaded ${btn.dataset.catCalc} into Marks Calculator (${preset.course_type}).`);
+      });
+    });
+
+    wrap.querySelectorAll("[data-cat-ledger]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const form = document.getElementById("add-grade-form");
+        if (form) {
+          form.subject_code.value = btn.dataset.catLedger;
+          form.subject_name.value = btn.dataset.catTitle;
+          form.credits.value = btn.dataset.catCredits;
+        }
+        switchSection("sec-cgpa");
+        toast(`Prefilled ${btn.dataset.catLedger} in Grade Ledger.`);
+      });
+    });
+  }
+
+  function renderSem1Benchmark() {
+    const sem1 = state.data.marks_portal?.sem1_benchmark;
+    const kpiEl = document.getElementById("sem1-avg-kpis");
+    const frmEl = document.getElementById("sem1-formula-cards");
+    const tblEl = document.getElementById("sem1-cohort-table-wrap");
+    if (!sem1 || !kpiEl || !frmEl || !tblEl) return;
+
+    const avgs = sem1.class_averages || {};
+    kpiEl.innerHTML = `
+      <div class="metric-box"><div class="metric-val">${avgs.CSE}</div><div class="metric-lbl">CSE Class Avg (CLSAVG)</div></div>
+      <div class="metric-box"><div class="metric-val">${avgs.PHY}</div><div class="metric-lbl">PHY Class Avg (CLSAVG)</div></div>
+      <div class="metric-box"><div class="metric-val">${avgs.CSE_CA1_CA2_AVG_PCT}%</div><div class="metric-lbl">CSE CA1+CA2 Avg %</div></div>
+      <div class="metric-box"><div class="metric-val">${(sem1.cohort || []).length}</div><div class="metric-lbl">SEM1 Cohort Students</div></div>
+    `;
+
+    frmEl.innerHTML = (sem1.formulas_observed || [])
+      .map(
+        (f) => `
+        <div class="surface-card" style="background:var(--bg-elevated);">
+          <h4>${esc(f.name)}</h4>
+          <p class="mt-8"><code>${esc(f.formula)}</code></p>
+          <p class="form-hint mt-8">Example: ${esc(f.example)}</p>
+        </div>`
+      )
+      .join("");
+
+    tblEl.innerHTML = `
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Student</th>
+            <th>CSE (CA1/CA2/FAT &rarr; 150)</th>
+            <th>CSE /100 (180-pt)</th>
+            <th>PHY (150 &rarr; 100)</th>
+            <th>MAT (150)</th>
+            <th>EC (150)</th>
+            <th>Total /600</th>
+            <th>SGPA</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${(sem1.cohort || [])
+            .map(
+              (s) => `
+            <tr>
+              <td class="mono-num">${s.sl_no}</td>
+              <td><strong>${esc(s.name)}</strong></td>
+              <td class="mono-num">${s.cse.ca1}/${s.cse.ca2}/${s.cse.fat} &rarr; <strong>${s.cse.total_150}</strong> <span class="chip chip-blue">${esc(s.cse.grade)}</span></td>
+              <td class="mono-accent">${s.cse_converted?.rounded_100 ?? "-"} (${s.cse_converted?.pct_100 ?? "-"}%)</td>
+              <td class="mono-num">${s.phy.total_150} &rarr; <strong>${s.phy_converted?.rounded_100 ?? "-"}</strong> <span class="chip">${esc(s.phy.grade)}</span></td>
+              <td class="mono-num">${s.mat.total_150} <span class="chip">${esc(s.mat.grade)}</span></td>
+              <td class="mono-num">${s.ec.total_150} <span class="chip">${esc(s.ec.grade)}</span></td>
+              <td class="mono-num"><strong>${s.grand_total_600}</strong></td>
+              <td class="mono-accent">${s.sgpa ?? "-"}</td>
+            </tr>`
+            )
+            .join("")}
+        </tbody>
+      </table>`;
   }
 
   function evaluateEligibility() {
