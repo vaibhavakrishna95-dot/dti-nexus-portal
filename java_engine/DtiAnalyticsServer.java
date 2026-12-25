@@ -37,7 +37,7 @@ public final class DtiAnalyticsServer {
     public record CgpaSummary(
         double totalCredits,
         double cgpa,
-        Map<Integer, Double> semesterSgpa,4
+        Map<Integer, Double> semesterSgpa,
         String classification
     ) {}
 
