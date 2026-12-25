@@ -49,7 +49,7 @@ public final class DtiAnalyticsServer {
             return;
         }
 
-        int port = Integer.parseInt(System.getProperty("dti.java.port", "8090"));4
+        int port = Integer.parseInt(System.getProperty("dti.java.port", "8090"));
         ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor();
         HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 0);
         server.setExecutor(pool);
