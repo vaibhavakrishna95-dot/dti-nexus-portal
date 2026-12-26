@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 public final class DtiAnalyticsServer {
 
     private static final Map<String, Double> GRADE_POINTS = Map.of(
-        "O", 10.0,
+        "O", 10.0,u
         "A+", 9.0,
         "A", 8.0,
         "B+", 7.0,
