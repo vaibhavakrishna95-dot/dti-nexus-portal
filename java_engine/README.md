@@ -8,7 +8,7 @@ This module implements an asynchronous Java 21 analytics microservice using:
 
 ## Compile & Run (when JDK 21+ is installed)
 ```powershell
-cd java_engineg
+cd java_engine
 javac DtiAnalyticsServer.java
 java DtiAnalyticsServer
 ```
