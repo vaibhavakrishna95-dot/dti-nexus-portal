@@ -1,6 +1,6 @@
 # DTI Nexus — Project Deliverables Bundle
 
-## Folder Structure
+## Folder Structurek
 - `source_code/` — Complete Flask + Advanced Python + Advanced Java + SQLite + Document Store + CSS/JS website source code.
 - `screenshots/` — Captured live browser screenshots of the running portal:
   - `01_command_overview.png` — Command Overview & 14 DTI Modules Bento Grid
