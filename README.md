@@ -7,7 +7,7 @@
   - `02_cgpa_sql_ledger.png` — SQLite Student/Subject/Grade Ledger & SGPA/CGPA Analytics
   - `03_exam_conduction.png` — Timed Exam Conduction & Mock Test Simulator
   - `04_branch_selector.png` — 5-Axis Branch Compatibility Scorer
-- `presentation/` — Complete 10-slide widescreen presentation:
+- `presentation/` — Complete 10-slide widescreen presentation: 
   - `DTI_Nexus_Presentation.pptx` — Obsidian/Cyan/Gold presentation deck embedding all 4 live screenshots.
 
 ## Live Portal
