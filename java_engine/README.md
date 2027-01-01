@@ -3,7 +3,7 @@
 This module implements an asynchronous Java 21 analytics microservice using:
 - Immutable Java `record` types (`SubjectInput`, `CgpaSummary`)
 - `CompletableFuture` + `Executors.newVirtualThreadPerTaskExecutor()`
-- Java Streams grouping & weighted GPA aggregation
+- Java Streams grouping & weighted GPA aggregation 
 - Built-in `com.sun.net.httpserver.HttpServer` (no external Maven/Gradle dependencies)
 
 ## Compile & Run (when JDK 21+ is installed)
