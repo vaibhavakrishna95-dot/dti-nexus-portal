@@ -1,4 +1,4 @@
-# DTI Advanced Java Analytics Engine
+# DTI Advance d Java Analytics Engine
 
 This module implements an asynchronous Java 21 analytics microservice using:
 - Immutable Java `record` types (`SubjectInput`, `CgpaSummary`)
